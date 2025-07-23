@@ -3,9 +3,11 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:Bingoly.Views"
         xmlns:vm="clr-namespace:Bingoly.ViewModels"
         Width="1350"
         Height="800"
+        Background="Black"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None"
@@ -15,7 +17,32 @@
         <vm:MainViewModel />
     </Window.DataContext>
 
-    <Border BorderBrush="#5E00FF" BorderThickness="1">
+    <Window.Resources>
+        <!--  Màu viền thay đổi thay max/min  -->
+        <Style x:Key="MainBorderStyle" TargetType="Border">
+            <Setter Property="BorderThickness" Value="1" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=WindowState}" Value="Maximized">
+                    <Setter Property="BorderThickness" Value="1,0,1,0" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--  Hiện thanh Drag nếu KHÔNG phải Maximized  -->
+        <Style x:Key="DragBarVisibilityStyle" TargetType="Border">
+            <Setter Property="Visibility" Value="Visible" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=WindowState}" Value="Maximized">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+
+    <Border MaxWidth="1350"
+            BorderBrush="#5E00FF"
+            Style="{StaticResource MainBorderStyle}">
         <Grid>
             <!--  Background gradient  -->
             <Grid.Background>
@@ -34,6 +61,275 @@
                 </LinearGradientBrush>
             </Grid.Background>
 
+            <!--  Grid Layout  -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Left SideBar  -->
+            <Grid Grid.Column="0" Background="#121628">
+                <StackPanel>
+                    <!--  Logo  -->
+                    <StackPanel Height="70" Orientation="Horizontal">
+                        <Image Width="40"
+                               Height="40"
+                               Margin="40,0,0,0"
+                               RenderOptions.BitmapScalingMode="Fant"
+                               Source="/Images/islam.png" />
+                        <TextBlock Margin="16,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="#FFFFFF"
+                                   Text="Bingoly" />
+                    </StackPanel>
+                    <Rectangle Height="1" Fill="#262456" />
+                    <!--  Từ vựng  -->
+                    <StackPanel Height="50"
+                                Margin="0,20,0,0"
+                                Cursor="Hand"
+                                Orientation="Horizontal">
+                        <!--  Gán lệnh click  -->
+                        <StackPanel.InputBindings>
+                            <MouseBinding Command="{Binding VocabularyViewCommand}" Gesture="LeftClick" />
+                        </StackPanel.InputBindings>
+                        <!--  Hover + active  -->
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Style.Triggers>
+                                    <!--  Hover  -->
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Offset="0.0" Color="#080F31" />
+                                                    <GradientStop Offset="1.0" Color="#0F1CAD" />
+                                                </LinearGradientBrush>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Trigger>
+                                    <!--  Active  -->
+                                    <DataTrigger Binding="{Binding SelectedMenu}" Value="VocabularyView">
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Offset="0.0" Color="#FF140D4E" />
+                                                    <GradientStop Offset="1.0" Color="#FF3B15B8" />
+                                                </LinearGradientBrush>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <Image Width="35"
+                               Height="35"
+                               Margin="22,0,0,0"
+                               RenderOptions.BitmapScalingMode="Fant"
+                               Source="/Images/ListWord.png" />
+                        <TextBlock Margin="16,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="#FFFFFF"
+                                   Text="Từ vựng" />
+                    </StackPanel>
+                    <!--  Luyện tập  -->
+                    <StackPanel Height="50"
+                                Margin="0,20,0,0"
+                                Cursor="Hand"
+                                Orientation="Horizontal">
+                        <!--  Gán lệnh click  -->
+                        <StackPanel.InputBindings>
+                            <MouseBinding Command="{Binding PracticeViewCommand}" Gesture="LeftClick" />
+                        </StackPanel.InputBindings>
+                        <!--  Hover + active  -->
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Style.Triggers>
+                                    <!--  Hover  -->
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Offset="0.0" Color="#080F31" />
+                                                    <GradientStop Offset="1.0" Color="#0F1CAD" />
+                                                </LinearGradientBrush>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Trigger>
+                                    <!--  Active  -->
+                                    <DataTrigger Binding="{Binding SelectedMenu}" Value="PracticeView">
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Offset="0.0" Color="#FF140D4E" />
+                                                    <GradientStop Offset="1.0" Color="#FF3B15B8" />
+                                                </LinearGradientBrush>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <Image Width="40"
+                               Height="40"
+                               Margin="20,0,0,0"
+                               RenderOptions.BitmapScalingMode="Fant"
+                               Source="/Images/ta.png" />
+                        <TextBlock Margin="16,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="#FFFFFF"
+                                   Text="Luyện tập" />
+                    </StackPanel>
+                    <!--  Thống kê  -->
+                    <StackPanel Height="50"
+                                Margin="0,20,0,0"
+                                Cursor="Hand"
+                                Orientation="Horizontal">
+                        <!--  Gán lệnh click  -->
+                        <StackPanel.InputBindings>
+                            <MouseBinding Command="{Binding StatisticsViewCommand}" Gesture="LeftClick" />
+                        </StackPanel.InputBindings>
+                        <!--  Hover + active  -->
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Style.Triggers>
+                                    <!--  Hover  -->
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Offset="0.0" Color="#080F31" />
+                                                    <GradientStop Offset="1.0" Color="#0F1CAD" />
+                                                </LinearGradientBrush>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Trigger>
+                                    <!--  Active  -->
+                                    <DataTrigger Binding="{Binding SelectedMenu}" Value="StatisticsView">
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Offset="0.0" Color="#FF140D4E" />
+                                                    <GradientStop Offset="1.0" Color="#FF3B15B8" />
+                                                </LinearGradientBrush>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <Image Width="40"
+                               Height="40"
+                               Margin="20,0,0,0"
+                               RenderOptions.BitmapScalingMode="Fant"
+                               Source="/Images/analysis.png" />
+                        <TextBlock Margin="16,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="#FFFFFF"
+                                   Text="Thống kê" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!--  Right content  -->
+            <Grid Grid.Column="1">
+                <!--  Grid Layout  -->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!--  Title Bar close/max/min  -->
+                <Grid Grid.Row="0">
+                    <Border Width="105"
+                            Height="30"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Background="#050505"
+                            BorderBrush="#5E00FF"
+                            BorderThickness="2,0,0,2"
+                            CornerRadius="0,0,0,10">
+
+                        <StackPanel HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                            <Image Width="24"
+                                   Height="24"
+                                   Margin="5.1,0"
+                                   Cursor="Hand"
+                                   RenderOptions.BitmapScalingMode="Fant"
+                                   Source="/Images/minus (1).png">
+                                <Image.InputBindings>
+                                    <MouseBinding Command="{Binding MinimizeCommand}" Gesture="LeftClick" />
+                                </Image.InputBindings>
+                            </Image>
+                            <Image Width="24"
+                                   Height="24"
+                                   Margin="5.1,0"
+                                   Cursor="Hand"
+                                   RenderOptions.BitmapScalingMode="Fant"
+                                   Source="/Images/maximize.png">
+                                <Image.InputBindings>
+                                    <MouseBinding Command="{Binding MaximizeCommand}" Gesture="LeftClick" />
+                                </Image.InputBindings>
+                            </Image>
+                            <Image Width="24"
+                                   Height="24"
+                                   Margin="5.1,0"
+                                   Cursor="Hand"
+                                   RenderOptions.BitmapScalingMode="Fant"
+                                   Source="/Images/delete.png">
+                                <Image.InputBindings>
+                                    <MouseBinding Command="{Binding CloseCommand}" Gesture="LeftClick" />
+                                </Image.InputBindings>
+                            </Image>
+                        </StackPanel>
+                    </Border>
+
+                    <!--  Drag Move Window  -->
+                    <Border Width="250"
+                            Height="30"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Background="#121628"
+                            BorderBrush="#5E00FF"
+                            BorderThickness="1,0,1,1"
+                            CornerRadius="0,0,10,10"
+                            Style="{StaticResource DragBarVisibilityStyle}">
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding DragMoveCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
+                    </Border>
+
+                </Grid>
+
+
+                <!--  Main Content  -->
+                <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}">
+                    <ContentControl.Resources>
+                        <DataTemplate DataType="{x:Type vm:VocabularyViewModel}">
+                            <views:VocabularyView />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type vm:PracticeViewModel}">
+                            <views:PracticeView />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type vm:StatisticsViewModel}">
+                            <views:StatisticsView />
+                        </DataTemplate>
+                    </ContentControl.Resources>
+                </ContentControl>
+
+            </Grid>
         </Grid>
     </Border>
 </Window>
