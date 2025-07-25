@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Windows;
+using Bingoly.Enums;
 
 namespace Bingoly.ViewModels
 {
@@ -11,7 +12,7 @@ namespace Bingoly.ViewModels
         private ObservableObject currentViewModel; // ViewModel hiện tại
 
         [ObservableProperty]
-        private string? selectedMenu; // Biến để lưu trạng thái menu đã chọn
+        private string? selectedMenu;// Biến để lưu trạng thái menu đã chọn
 
         private readonly VocabularyViewModel VocabularyViewModel = new();
         private readonly PracticeViewModel PracticeViewModel = new();
@@ -22,27 +23,26 @@ namespace Bingoly.ViewModels
             CurrentViewModel = StatisticsViewModel; // Mặc định hiển thị VocabularyViewModel
         }
 
-
         // 5. Chuyển đổi giữa các ViewModel
         [RelayCommand]
         private void VocabularyView()
         {
             CurrentViewModel = VocabularyViewModel;
-            SelectedMenu = "VocabularyView";
+            SelectedMenu = MenuType.VocabularyView.ToString(); 
         }
 
         [RelayCommand]
         private void PracticeView()
         {
             CurrentViewModel = PracticeViewModel;
-            SelectedMenu = "PracticeView";
+            SelectedMenu = MenuType.PracticeView.ToString();
         }
 
         [RelayCommand]
         private void StatisticsView()
         {
             CurrentViewModel = StatisticsViewModel;
-            SelectedMenu = "StatisticsView";
+            SelectedMenu = MenuType.StatisticsView.ToString();
         }
 
       
