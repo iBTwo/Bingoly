@@ -83,7 +83,7 @@ namespace Bingoly.ViewModels
             }
 
             // Sắp xếp lại theo thứ tự chuẩn
-            var order = new[] { "Noun", "Verb", "Adjective", "Adverb" };
+            var order = new[] { VocabularyType.Noun.ToString(), VocabularyType.Verb.ToString(), VocabularyType.Adjective.ToString(), VocabularyType.Adverb.ToString()};
             
             SelectedTypeOfWords = string.Join(", ", _selectedTypeSet.OrderBy(x => Array.IndexOf(order, x)));
         }
