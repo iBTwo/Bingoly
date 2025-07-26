@@ -57,7 +57,7 @@
     <Style x:Key="5" TargetType="TextBlock">
         <Setter Property="FontSize" Value="20" />
         <Setter Property="Margin" Value="0,25,0,0" />
-        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="White" />
     </Style>
 
@@ -94,7 +94,7 @@
     <Style x:Key="7" TargetType="Border">
         <Setter Property="Width" Value="60" />
         <Setter Property="Height" Value="40" />
-        <Setter Property="Margin" Value="0,8,7,9" />
+        <Setter Property="Margin" Value="0,8,7,3" />
         <Setter Property="CornerRadius" Value="20" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="BorderThickness" Value="2" />
@@ -124,7 +124,7 @@
     <!--  9  -->
     <Style x:Key="9" TargetType="Border">
         <Setter Property="Padding" Value="15,8" />
-        <Setter Property="Margin" Value="0,8,10,9" />
+        <Setter Property="Margin" Value="0,8,10,3" />
         <Setter Property="CornerRadius" Value="20" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="BorderThickness" Value="2" />
@@ -142,7 +142,123 @@
         </Style.Triggers>
     </Style>
 
+    <!--  10  -->
+    <Style x:Key="10"
+           BasedOn="{StaticResource 5}"
+           TargetType="TextBlock">
+        <Setter Property="Margin" Value="20,20,0,3" />
+    </Style>
 
+    <!--  11  -->
+    <Style x:Key="11" TargetType="TextBox">
+        <Setter Property="Margin" Value="20,0" />
+        <Setter Property="Padding" Value="5,5" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Height" Value="122" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="CaretBrush" Value="White" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="AcceptsReturn" Value="True" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Border"
+                            BorderBrush="#A2B3CC"
+                            BorderThickness="2"
+                            CornerRadius="5">
+                        <ScrollViewer x:Name="PART_ContentHost" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Border" Property="BorderBrush" Value="#138DE4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  12  -->
+    <Style x:Key="12" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Margin" Value="0,25,20,0" />
+    </Style>
+
+    <!--  13  -->
+    <Style x:Key="13" TargetType="Border">
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Padding" Value="15,8" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0.0" Color="#5B759D" />
+                    <GradientStop Offset="1.0" Color="#405B84" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  14  -->
+    <Style x:Key="14" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+
+    <!--  15  -->
+    <Style x:Key="15" TargetType="Border">
+        <Setter Property="Margin" Value="17,0,0,0" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Padding" Value="31,8" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0.0" Color="#0091EA" />
+                    <GradientStop Offset="1.0" Color="#0F9AA9" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  16  -->
+    <Style x:Key="16" TargetType="Border">
+        <Setter Property="CornerRadius" Value="16,16,0,0" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="BorderBrush" Value="#A2B3CC" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0.0" Color="#0A3D82" />
+                    <GradientStop Offset="1.0" Color="#031D45" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  17  -->
+    <Style x:Key="17"
+           BasedOn="{StaticResource 6}"
+           TargetType="TextBox">
+        <Setter Property="Width" Value="220" />
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <!--  18  -->
+    <Style x:Key="18" TargetType="Image">
+        <Setter Property="Source" Value="/Images/Add.png" />
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Margin" Value="11,0,0,0" />
+    </Style>
 
 
 </ResourceDictionary>
