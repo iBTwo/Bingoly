@@ -1,0 +1,270 @@
+﻿<UserControl x:Class="Bingoly.Views.VocabularyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:Bingoly.Views"
+             xmlns:vm="clr-namespace:Bingoly.ViewModels"
+             d:DesignHeight="770"
+             d:DesignWidth="1100"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/VocabularyStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Width="1100" Background="Transparent">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="25" />
+            <ColumnDefinition Width="718" />
+            <ColumnDefinition Width="22" />
+            <ColumnDefinition Width="310" />
+            <ColumnDefinition Width="25" />
+        </Grid.ColumnDefinitions>
+
+        <!--  Kho từ vựng  -->
+        <Border Grid.Column="1" Style="{StaticResource 1}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!--  Tile + thêm từ vựng  -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               Style="{StaticResource 2}"
+                               Text="Kho từ vựng" />
+                    <!--  Button thêm từ vựng  -->
+                    <Border Grid.Column="1" Style="{StaticResource 3}">
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding AddVocabCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
+                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                            <Image Style="{StaticResource 4}" />
+                            <TextBlock Style="{StaticResource 5}" Text="Thêm từ vựng" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!--  Search  -->
+                <Border Grid.Row="1" Style="{StaticResource 6}">
+                    <StackPanel Style="{StaticResource 7}">
+                        <Grid Style="{StaticResource 8}">
+                            <TextBox Style="{StaticResource 9}" />
+                        </Grid>
+                        <Image Style="{StaticResource 10}" />
+                    </StackPanel>
+                </Border>
+
+                <!--  Filter  -->
+                <Border Grid.Row="2" Style="{StaticResource 11}">
+                </Border>
+
+                <!--  Vocabulary list  -->
+                <Border Grid.Row="3" Style="{StaticResource 12}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <!--  Danh sách từ vựng  -->
+                        <Border Grid.Row="0" Style="{StaticResource 13}">
+                            <TextBlock Style="{StaticResource 14}" Text="Danh sách từ vựng" />
+                        </Border>
+                        <!--  List từ  -->
+                        <ListView Grid.Row="1"
+                                  HorizontalContentAlignment="Center"
+                                  Background="Transparent"
+                                  BorderThickness="0"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+                            <!--  Xóa hover default  -->
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="BorderThickness" Value="0" />
+                                    <Setter Property="Padding" Value="0" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListViewItem">
+                                                <ContentPresenter />
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListView.ItemContainerStyle>
+
+                            <!--  Item 1: Happy  -->
+                            <ListViewItem Margin="0,10,0,0" BorderThickness="0">
+                                <Border Width="640"
+                                        Height="64"
+                                        Background="#223043"
+                                        CornerRadius="10">
+                                    <Border.Clip>
+                                        <RectangleGeometry RadiusX="10"
+                                                           RadiusY="10"
+                                                           Rect="0,0,640,64" />
+                                    </Border.Clip>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="5" />
+                                            <ColumnDefinition Width="180" />
+                                            <ColumnDefinition Width="255" />
+                                            <ColumnDefinition Width="65" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!--  Thanh màu  -->
+                                        <Rectangle Grid.Column="0" Fill="#7E25F3" />
+
+                                        <!--  world + phiên âm  (same)  -->
+                                        <StackPanel Grid.Column="1"
+                                                    Margin="15,0,0,0"
+                                                    VerticalAlignment="Center">
+                                            <TextBlock FontSize="16"
+                                                       FontWeight="Medium"
+                                                       Foreground="White"
+                                                       Text="Happy" />
+                                            <TextBlock Margin="0,6,0,0"
+                                                       FontSize="16"
+                                                       FontWeight="Medium"
+                                                       Foreground="#9CA3AF"
+                                                       Text="/ˈhæpi/" />
+                                        </StackPanel>
+
+                                        <!--  Nghĩa + CEFR  -->
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                            <TextBlock FontSize="16"
+                                                       FontWeight="Medium"
+                                                       Foreground="White"
+                                                       Text="Vui mừng, hạnh phúc" />
+                                            <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
+                                                <!--  CEFR  -->
+                                                <Border Margin="0,0,5,0"
+                                                        Padding="9,0"
+                                                        Background="#1857B4"
+                                                        CornerRadius="10">
+                                                    <TextBlock FontSize="15"
+                                                               FontWeight="Medium"
+                                                               Foreground="White"
+                                                               Text="A1" />
+                                                </Border>
+                                                <Border Padding="9,0"
+                                                        Background="#7509B3"
+                                                        CornerRadius="10">
+                                                    <TextBlock FontSize="15"
+                                                               FontWeight="Medium"
+                                                               Foreground="White"
+                                                               Text="Adj" />
+                                                </Border>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <!--  Correct/incorrect  (same)  -->
+                                        <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                                            <Border Height="20"
+                                                    BorderBrush="#0F8618"
+                                                    BorderThickness="1"
+                                                    CornerRadius="9">
+                                                <Border.Background>
+                                                    <SolidColorBrush Opacity="0.2" Color="#0F8618" />
+                                                </Border.Background>
+                                                <TextBlock HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           FontSize="15"
+                                                           FontWeight="Medium"
+                                                           Foreground="White"
+                                                           Text="15" />
+                                            </Border>
+                                            <Border Height="20"
+                                                    Margin="0,5,0,0"
+                                                    BorderBrush="#860F0F"
+                                                    BorderThickness="1"
+                                                    CornerRadius="9">
+                                                <Border.Background>
+                                                    <SolidColorBrush Opacity="0.2" Color="#860F0F" />
+                                                </Border.Background>
+                                                <TextBlock HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           FontSize="15"
+                                                           FontWeight="Medium"
+                                                           Foreground="White"
+                                                           Text="3" />
+                                            </Border>
+                                        </StackPanel>
+
+                                        <!--  Sound + favorite + detail (icon)  (same)  -->
+                                        <StackPanel Grid.Column="4">
+                                            <StackPanel Height="30"
+                                                        Margin="0,6,0,0"
+                                                        Orientation="Horizontal">
+                                                <Image Width="30"
+                                                       Height="25"
+                                                       Margin="20,0,0,0"
+                                                       Cursor="Hand"
+                                                       RenderOptions.BitmapScalingMode="Fant"
+                                                       Source="/Images/Sound.png" />
+                                                <Image Width="25"
+                                                       Height="25"
+                                                       Margin="10,-2,0,0"
+                                                       Cursor="Hand"
+                                                       RenderOptions.BitmapScalingMode="Fant"
+                                                       Source="/Images/favorite_white_outline.png" />
+                                                <Image Width="30"
+                                                       Height="30"
+                                                       Margin="10,-1,0,0"
+                                                       Cursor="Hand"
+                                                       RenderOptions.BitmapScalingMode="Fant"
+                                                       Source="/Images/Detail.png" />
+
+                                            </StackPanel>
+                                            <TextBlock Margin="0,5.5,12,0"
+                                                       HorizontalAlignment="Right"
+                                                       FontSize="12"
+                                                       FontStyle="Italic"
+                                                       FontWeight="Regular"
+                                                       Foreground="#9CA3AF"
+                                                       Text="8 lần" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </ListViewItem>
+                        </ListView>
+                    </Grid>
+
+                </Border>
+            </Grid>
+        </Border>
+
+        <!--  Chi tiết từ vựng  -->
+        <Border Grid.Column="3"
+                Margin="0,14"
+                BorderBrush="#A2B3CC"
+                BorderThickness="1"
+                CornerRadius="15">
+
+        </Border>
+
+        <!--  Hiển thị dialog  -->
+        <ContentControl Grid.ColumnSpan="5" Content="{Binding DialogOfVocabularyViewModel}">
+            <ContentControl.Resources>
+                <DataTemplate DataType="{x:Type vm:DialogOfVocabularyViewModel}">
+                    <views:DialogOfVocabularyView />
+                </DataTemplate>
+            </ContentControl.Resources>
+        </ContentControl>
+    </Grid>
+</UserControl>
