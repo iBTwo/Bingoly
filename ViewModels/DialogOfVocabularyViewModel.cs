@@ -27,6 +27,9 @@ namespace Bingoly.ViewModels
 
         private readonly HashSet<string> _selectedTypeSet = new();
 
+        [ObservableProperty]
+        private DialogOfCategoryViewModel? dialogOfCategoryViewModel;
+
         public DialogOfVocabularyViewModel(Action close)
         {
             _closeDialogAction = close;
@@ -36,16 +39,7 @@ namespace Bingoly.ViewModels
                 return new CefrItem
                 {
                     CEFR = level.ToString(),
-                    Color = level switch
-                    {
-                        CEFR.A1 => "#1857B4",
-                        CEFR.A2 => "#0F9273",
-                        CEFR.B1 => "#AFAA05",
-                        CEFR.B2 => "#B44A13",
-                        CEFR.C1 => "#81185E",
-                        CEFR.C2 => "#8F0B0B",
-                        _ => "#FFFFFF"
-                    },
+                    Color = GetColorBy_CEFR(level)
                 };
             }));
 
@@ -54,18 +48,41 @@ namespace Bingoly.ViewModels
                 return new TypeOfWord
                 {
                     Type = type.ToString(),
-                    Color = type switch
-                    {
-                        VocabularyType.Noun => "#0074D9",
-                        VocabularyType.Verb => "#0E8D1C",
-                        VocabularyType.Adjective => "#7509B3",
-                        VocabularyType.Adverb => "#965D0E",
-                        _ => "#FFFFFF"
-                    },
+                    Color = GetColorBy_TypeOfWord(type)
                 };
             }));
 
         }
+
+        // 6. open dialog category
+        [RelayCommand]
+        private void AddCategory()
+        {
+            DialogOfCategoryViewModel = new DialogOfCategoryViewModel(() => DialogOfCategoryViewModel = null);
+         
+        }
+
+        // 5. get color of Type of word
+        private static string GetColorBy_TypeOfWord(VocabularyType type) => type switch
+        {
+            VocabularyType.Noun => "#0074D9",
+            VocabularyType.Verb => "#0E8D1C",
+            VocabularyType.Adjective => "#7509B3",
+            VocabularyType.Adverb => "#965D0E",
+            _ => "#FFFFFF"
+        };
+
+        // 4. get color of CEFR item
+        private static string GetColorBy_CEFR(CEFR level) => level switch
+        {
+            CEFR.A1 => "#1857B4",
+            CEFR.A2 => "#0F9273",
+            CEFR.B1 => "#AFAA05",
+            CEFR.B2 => "#B44A13",
+            CEFR.C1 => "#81185E",
+            CEFR.C2 => "#8F0B0B",
+            _ => "#FFFFFF"
+        };
 
         // 3.Select Type of word
         [RelayCommand]
