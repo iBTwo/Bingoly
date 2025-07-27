@@ -41,7 +41,7 @@
 
     <!--  4  -->
     <Style x:Key="4" TargetType="Image">
-        <Setter Property="Source" Value="/Images/Add.png" />
+        <Setter Property="Source" Value="/Assets/Images/Add.png" />
         <Setter Property="Width" Value="35" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
         <Setter Property="Margin" Value="17,0,6,0" />
@@ -58,7 +58,7 @@
 
     <!--  6  -->
     <Style x:Key="6" TargetType="Image">
-        <Setter Property="Source" Value="/Images/cancel.png" />
+        <Setter Property="Source" Value="/Assets/Images/cancel.png" />
         <Setter Property="Width" Value="30" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
         <Setter Property="Margin" Value="211,0,0,0" />

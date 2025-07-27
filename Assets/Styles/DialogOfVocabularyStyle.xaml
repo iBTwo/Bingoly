@@ -50,7 +50,7 @@
         <Setter Property="HorizontalAlignment" Value="Right" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Source" Value="/Images/cancel.png" />
+        <Setter Property="Source" Value="/Assets/Images/cancel.png" />
     </Style>
 
     <!--  5  -->
@@ -252,7 +252,7 @@
 
     <!--  18  -->
     <Style x:Key="18" TargetType="Image">
-        <Setter Property="Source" Value="/Images/Add.png" />
+        <Setter Property="Source" Value="/Assets/Images/Add.png" />
         <Setter Property="Width" Value="40" />
         <Setter Property="Height" Value="40" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />

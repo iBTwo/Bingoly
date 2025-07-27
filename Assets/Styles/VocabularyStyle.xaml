@@ -39,7 +39,7 @@
         <Setter Property="Height" Value="20" />
         <Setter Property="Margin" Value="0,0,9,0" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
-        <Setter Property="Source" Value="/Images/add2.png" />
+        <Setter Property="Source" Value="/Assets/Images/add2.png" />
     </Style>
 
     <!--  5  -->
@@ -117,7 +117,7 @@
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
         <Setter Property="Stretch" Value="Uniform" />
-        <Setter Property="Source" Value="/Images/search (3).png" />
+        <Setter Property="Source" Value="/Assets/Images/search (3).png" />
     </Style>
 
     <!--  11  -->

@@ -12,7 +12,10 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
   </ItemGroup>
 <ItemGroup>
-    <Resource Include="Images\**\*.*" />
+    <Resource Include="Assets\Images\**\*.*" />
   </ItemGroup>
+<ItemGroup>
+  <Folder Include="Models\" />
+</ItemGroup>
 
 </Project>

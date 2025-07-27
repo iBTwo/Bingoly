@@ -12,7 +12,7 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/Styles/VocabularyStyle.xaml" />
+                <ResourceDictionary Source="/Assets/Styles/VocabularyStyle.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
@@ -216,19 +216,19 @@
                                                        Margin="20,0,0,0"
                                                        Cursor="Hand"
                                                        RenderOptions.BitmapScalingMode="Fant"
-                                                       Source="/Images/Sound.png" />
+                                                       Source="/Assets/Images/Sound.png" />
                                                 <Image Width="25"
                                                        Height="25"
                                                        Margin="10,-2,0,0"
                                                        Cursor="Hand"
                                                        RenderOptions.BitmapScalingMode="Fant"
-                                                       Source="/Images/favorite_white_outline.png" />
+                                                       Source="/Assets/Images/favorite_white_outline.png" />
                                                 <Image Width="30"
                                                        Height="30"
                                                        Margin="10,-1,0,0"
                                                        Cursor="Hand"
                                                        RenderOptions.BitmapScalingMode="Fant"
-                                                       Source="/Images/Detail.png" />
+                                                       Source="/Assets/Images/Detail.png" />
 
                                             </StackPanel>
                                             <TextBlock Margin="0,5.5,12,0"

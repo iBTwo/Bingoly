@@ -1,7 +1,7 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Bingoly.Assets;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Windows;
-using Bingoly.Enums;
 
 namespace Bingoly.ViewModels
 {
@@ -28,7 +28,7 @@ namespace Bingoly.ViewModels
         private void VocabularyView()
         {
             CurrentViewModel = VocabularyViewModel;
-            SelectedMenu = MenuType.VocabularyView.ToString(); 
+            SelectedMenu = MenuType.VocabularyView.ToString();
         }
 
         [RelayCommand]
@@ -45,7 +45,7 @@ namespace Bingoly.ViewModels
             SelectedMenu = MenuType.StatisticsView.ToString();
         }
 
-      
+
         // 4. Drag cửa sổ
         [RelayCommand]
         private void DragMove()

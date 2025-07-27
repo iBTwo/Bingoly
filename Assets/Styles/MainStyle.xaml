@@ -39,7 +39,7 @@
         <Setter Property="Height" Value="40" />
         <Setter Property="Margin" Value="40,0,0,0" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
-        <Setter Property="Source" Value="/Images/islam.png" />
+        <Setter Property="Source" Value="/Assets/Images/islam.png" />
     </Style>
 
     <!--  4  -->
@@ -90,7 +90,7 @@
         <Setter Property="Height" Value="35" />
         <Setter Property="Margin" Value="22,0,0,0" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
-        <Setter Property="Source" Value="/Images/ListWord.png" />
+        <Setter Property="Source" Value="/Assets/Images/ListWord.png" />
     </Style>
 
     <!--  7  -->
@@ -108,14 +108,14 @@
         <Setter Property="Height" Value="40" />
         <Setter Property="Margin" Value="20,0,0,0" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
-        <Setter Property="Source" Value="/Images/ta.png" />
+        <Setter Property="Source" Value="/Assets/Images/ta.png" />
     </Style>
 
     <!--  9  -->
     <Style x:Key="9"
            BasedOn="{StaticResource 8}"
            TargetType="Image">
-        <Setter Property="Source" Value="/Images/analysis.png" />
+        <Setter Property="Source" Value="/Assets/Images/analysis.png" />
     </Style>
 
     <!--  10  -->
@@ -144,21 +144,21 @@
         <Setter Property="Margin" Value="5.1,0" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
-        <Setter Property="Source" Value="/Images/minus (1).png" />
+        <Setter Property="Source" Value="/Assets/Images/minus (1).png" />
     </Style>
 
     <!--  13  -->
     <Style x:Key="13"
            BasedOn="{StaticResource 12}"
            TargetType="Image">
-        <Setter Property="Source" Value="/Images/maximize.png" />
+        <Setter Property="Source" Value="/Assets/Images/maximize.png" />
     </Style>
 
     <!--  14  -->
     <Style x:Key="14"
            BasedOn="{StaticResource 12}"
            TargetType="Image">
-        <Setter Property="Source" Value="/Images/delete.png" />
+        <Setter Property="Source" Value="/Assets/Images/delete.png" />
     </Style>
 
     <!--  15  -->

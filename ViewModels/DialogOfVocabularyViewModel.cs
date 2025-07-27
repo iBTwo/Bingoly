@@ -2,7 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using Bingoly.Models;
-using Bingoly.Enums;
+using Bingoly.Assets;
 
 
 
