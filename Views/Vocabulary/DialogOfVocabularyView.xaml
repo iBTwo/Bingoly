@@ -98,7 +98,7 @@
                             <TextBox KeyboardNavigation.TabIndex="3" Style="{StaticResource 17}" />
                             <Image Style="{StaticResource 18}">
                                 <Image.InputBindings>
-                                    <MouseBinding Command="{Binding AddCategoryCommand}" MouseAction="LeftClick" />
+                                    <MouseBinding Command="{Binding OpenDialogCategoryCommand}" MouseAction="LeftClick" />
                                 </Image.InputBindings>
                             </Image>
                         </StackPanel>

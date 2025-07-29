@@ -49,7 +49,7 @@
                     <!--  Button thêm từ vựng  -->
                     <Border Grid.Column="1" Style="{StaticResource 3}">
                         <Border.InputBindings>
-                            <MouseBinding Command="{Binding AddVocabCommand}" MouseAction="LeftClick" />
+                            <MouseBinding Command="{Binding OpenDialogVocabCommand}" MouseAction="LeftClick" />
                         </Border.InputBindings>
                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                             <Image Style="{StaticResource 4}" />

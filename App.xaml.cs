@@ -1,5 +1,7 @@
-﻿using System.Configuration;
-using System.Data;
+﻿using Bingoly.Services.Implementations;
+using Bingoly.Services.Interfaces;
+using Bingoly.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 
 namespace Bingoly
@@ -9,11 +11,38 @@ namespace Bingoly
     /// </summary>
     public partial class App : Application
     {
+        public static IServiceProvider Builder { get; private set; } = null!;
         protected override void OnStartup(StartupEventArgs e)
         {
+            var services = new ServiceCollection();
+
+            // Đăng ký ViewModels
+            ConfigureServices(services);
+
+            Builder = services.BuildServiceProvider();
+
             base.OnStartup(e);
-            var mainWindow = new MainView();
+
+            var mainWindow = new MainView
+            {
+                DataContext = Builder.GetRequiredService<MainViewModel>()
+            };
+
             mainWindow.Show();
+        }
+
+        private void ConfigureServices(IServiceCollection services)
+        {
+            // Đăng ký các menu ViewModels
+            services.AddSingleton<MainViewModel>();
+            services.AddSingleton<VocabularyViewModel>();
+            services.AddSingleton<PracticeViewModel>();
+            services.AddSingleton<StatisticsViewModel>();
+
+            services.AddTransient<IShowDialogService, ShowDialogService>();
+
+            services.AddTransient<IOptionService, OptionService>();
+
         }
     }
 

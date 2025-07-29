@@ -14,37 +14,45 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? selectedMenu;// Biến để lưu trạng thái menu đã chọn
 
-        private readonly VocabularyViewModel VocabularyViewModel = new();
-        private readonly PracticeViewModel PracticeViewModel = new();
-        private readonly StatisticsViewModel StatisticsViewModel = new();
+        private readonly VocabularyViewModel _vocabularyViewModel;
+        private readonly PracticeViewModel _practiceViewModel;
+        private readonly StatisticsViewModel _statisticsViewModel;
 
-        public MainViewModel()
+        public MainViewModel
+        (
+            VocabularyViewModel VocabularyViewModel,
+            PracticeViewModel practiceViewModel,
+            StatisticsViewModel statisticsViewModel
+        )
         {
-            CurrentViewModel = StatisticsViewModel; // Mặc định hiển thị VocabularyViewModel
+            _vocabularyViewModel = VocabularyViewModel;
+            _practiceViewModel = practiceViewModel;
+            _statisticsViewModel = statisticsViewModel;
+
+            CurrentViewModel = _statisticsViewModel; // Mặc định hiển thị statisticsViewModel
         }
 
         // 5. Chuyển đổi giữa các ViewModel
         [RelayCommand]
         private void VocabularyView()
         {
-            CurrentViewModel = VocabularyViewModel;
+            CurrentViewModel = _vocabularyViewModel;
             SelectedMenu = MenuType.VocabularyView.ToString();
         }
 
         [RelayCommand]
         private void PracticeView()
         {
-            CurrentViewModel = PracticeViewModel;
+            CurrentViewModel = _practiceViewModel;
             SelectedMenu = MenuType.PracticeView.ToString();
         }
 
         [RelayCommand]
         private void StatisticsView()
         {
-            CurrentViewModel = StatisticsViewModel;
+            CurrentViewModel = _statisticsViewModel;
             SelectedMenu = MenuType.StatisticsView.ToString();
         }
-
 
         // 4. Drag cửa sổ
         [RelayCommand]

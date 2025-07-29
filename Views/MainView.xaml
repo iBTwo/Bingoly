@@ -21,10 +21,6 @@
         </ResourceDictionary>
     </Window.Resources>
 
-    <Window.DataContext>
-        <vm:MainViewModel />
-    </Window.DataContext>
-
     <Border Style="{StaticResource 1}">
         <Grid Style="{StaticResource 2}">
 
@@ -112,7 +108,6 @@
 
                 </Grid>
 
-
                 <!--  Main Content  -->
                 <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}">
                     <ContentControl.Resources>
@@ -127,7 +122,6 @@
                         </DataTemplate>
                     </ContentControl.Resources>
                 </ContentControl>
-
             </Grid>
         </Grid>
     </Border>
