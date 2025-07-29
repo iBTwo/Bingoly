@@ -5,16 +5,16 @@ namespace Bingoly.Services.Implementations
 {
     public partial class ShowDialogService : IShowDialogService
     {
-        private readonly IOptionService _OptionService;
+        private readonly IDialogOfVocabService _DialogOfVacab;
 
-        public ShowDialogService(IOptionService option)
+        public ShowDialogService(IDialogOfVocabService dialogOfVacab)
         {
-            _OptionService = option;
+            _DialogOfVacab = dialogOfVacab;
 
         }
         public DialogOfVocabularyViewModel ShowDialogVocab(string icon, string title, Action onClose)
         {
-            var dialog = new DialogOfVocabularyViewModel(onClose, _OptionService, this);
+            var dialog = new DialogOfVocabularyViewModel(onClose, _DialogOfVacab, this);
             dialog.Icon = icon;
             dialog.Title = title;
             return dialog;

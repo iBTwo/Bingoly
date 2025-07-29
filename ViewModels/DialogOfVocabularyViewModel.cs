@@ -12,7 +12,7 @@ namespace Bingoly.ViewModels
     {
         private Action? _closeDialogAction;
 
-        private readonly IOptionService _OptionService;
+        private readonly IDialogOfVocabService _DialogOfVocab;
         private readonly IShowDialogService _ShowDialogService;
 
         public string? Title { get; set; }
@@ -31,16 +31,16 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private DialogOfCategoryViewModel? dialogOfCategoryViewModel;
 
-        public DialogOfVocabularyViewModel(Action onclose, IOptionService optionservice, IShowDialogService showDialogService)
+        public DialogOfVocabularyViewModel(Action onclose, IDialogOfVocabService dialogOfVocab, IShowDialogService showDialogService)
         {
             _closeDialogAction = onclose;
 
-            _OptionService = optionservice;
+            _DialogOfVocab = dialogOfVocab;
             _ShowDialogService = showDialogService;
 
-            CefrList = new ObservableCollection<CefrItem>(_OptionService.GetCefr());
+            CefrList = new ObservableCollection<CefrItem>(_DialogOfVocab.GetCefr());
 
-            TypeOfWord = new ObservableCollection<TypeOfWord>(_OptionService.GetTypeOfWord());
+            TypeOfWord = new ObservableCollection<TypeOfWord>(_DialogOfVocab.GetTypeOfWord());
 
         }
 
@@ -55,14 +55,14 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void SelectTypeOfWord(TypeOfWord item)
         {
-            SelectedTypeOfWords = _OptionService.ToggleTypeOfWord(item, selectedTypeSet);
+            SelectedTypeOfWords = _DialogOfVocab.ToggleTypeOfWord(item, selectedTypeSet);
         }
 
         // 2.Select CEFR item
         [RelayCommand]
         private void SelectCefr(CefrItem item)
         {
-            SelectedCefr = _OptionService.ToggleCefr(item, CefrList);
+            SelectedCefr = _DialogOfVocab.ToggleCefr(item, CefrList);
         }
 
         // 1. close dialog
