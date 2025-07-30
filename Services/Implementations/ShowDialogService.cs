@@ -6,11 +6,15 @@ namespace Bingoly.Services.Implementations
     public partial class ShowDialogService : IShowDialogService
     {
         private readonly IDialogOfVocabService _DialogOfVacab;
-
-        public ShowDialogService(IDialogOfVocabService dialogOfVacab)
+        private readonly ICategoryService _CategoryService;
+        public ShowDialogService
+        (
+            IDialogOfVocabService dialogOfVacab,
+            ICategoryService categoryService
+        )
         {
             _DialogOfVacab = dialogOfVacab;
-
+            _CategoryService = categoryService;
         }
         public DialogOfVocabularyViewModel ShowDialogVocab(string icon, string title, Action onClose)
         {
@@ -22,7 +26,7 @@ namespace Bingoly.Services.Implementations
 
         public DialogOfCategoryViewModel ShowDialogCategory(Action onClose)
         {
-            return new DialogOfCategoryViewModel(onClose);
+            return new DialogOfCategoryViewModel(onClose, _CategoryService);
 
         }
     }

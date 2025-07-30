@@ -31,9 +31,13 @@
                     </StackPanel>
                 </Border>
                 <TextBlock Style="{StaticResource 7}" Text="Tên thể loại (chủ đề)" />
-                <TextBox Style="{StaticResource 8}" />
+                <TextBox Style="{StaticResource 8}" Text="{Binding CategoryName, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Style="{StaticResource 11}" Text="{Binding ErrorMessage}" />
                 <Border Style="{StaticResource 9}">
                     <TextBlock Style="{StaticResource 10}" Text="Lưu" />
+                    <Border.InputBindings>
+                        <MouseBinding Command="{Binding AddCategoryCommand}" MouseAction="LeftClick" />
+                    </Border.InputBindings>
                 </Border>
             </StackPanel>
         </Border>
