@@ -1,4 +1,5 @@
-﻿using Bingoly.Services.Implementations;
+﻿using Bingoly.Models;
+using Bingoly.Services.Implementations;
 using Bingoly.Services.Interfaces;
 using Bingoly.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
@@ -33,6 +34,9 @@ namespace Bingoly
 
         private void ConfigureServices(IServiceCollection services)
         {
+            // Đăng ký data context
+            services.AddDbContext<ApplicationDbContext>();
+
             // Đăng ký các menu ViewModels
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<VocabularyViewModel>();
@@ -41,7 +45,6 @@ namespace Bingoly
 
             services.AddTransient<IShowDialogService, ShowDialogService>();
 
-            services.AddTransient<IOptionService, OptionService>();
 
         }
     }
