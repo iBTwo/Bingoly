@@ -243,18 +243,202 @@
     </Style>
 
     <!--  17  -->
-    <Style x:Key="17"
-           BasedOn="{StaticResource 6}"
-           TargetType="TextBox">
+    <Style x:Key="17" TargetType="ComboBox">
         <Setter Property="Width" Value="220" />
-        <Setter Property="Margin" Value="0" />
+        <Setter Property="Height" Value="35" />
+        <Setter Property="IsEditable" Value="True" />
+        <Setter Property="BorderBrush" Value="#A2B3CC" />
+        <Setter Property="ItemsSource" Value="{Binding CategoryList}" />
+        <Setter Property="DisplayMemberPath" Value="CategoryName" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+
+                    <Border x:Name="Border"
+                            BorderBrush="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                            BorderThickness="2"
+                            CornerRadius="10">
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!--  Text hiển thị hoặc TextBox khi IsEditable  -->
+                            <TextBox x:Name="PART_EditableTextBox"
+                                     Grid.Column="0"
+                                     Padding="10,0,0,0"
+                                     VerticalContentAlignment="Center"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     CaretBrush="White"
+                                     FontSize="16"
+                                     FontWeight="Medium"
+                                     Foreground="White" />
+
+                            <!--  Nút dropdown  -->
+                            <ToggleButton Grid.Column="1"
+                                          Width="30"
+                                          Margin="1,0"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          Cursor="Hand"
+                                          Focusable="False"
+                                          IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="Transparent"
+                                                BorderBrush="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                                BorderThickness="2,0,0,0">
+                                            <Path Width="20"
+                                                  Height="20"
+                                                  Data="M19 9l-7 7-7-7"
+                                                  RenderTransformOrigin="0.5,0.5"
+                                                  Stretch="Uniform"
+                                                  Stroke="White"
+                                                  StrokeThickness="2">
+                                                <Path.RenderTransform>
+                                                    <RotateTransform x:Name="ArrowRotation" Angle="0" />
+                                                </Path.RenderTransform>
+                                            </Path>
+                                        </Border>
+
+                                        <!--  Trigger animation  path  -->
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Trigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetName="ArrowRotation"
+                                                                             Storyboard.TargetProperty="Angle"
+                                                                             To="180"
+                                                                             Duration="0:0:0.2" />
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </Trigger.EnterActions>
+                                                <Trigger.ExitActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetName="ArrowRotation"
+                                                                             Storyboard.TargetProperty="Angle"
+                                                                             To="0"
+                                                                             Duration="0:0:0.2" />
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </Trigger.ExitActions>
+                                            </Trigger>
+
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <!--  Popup hiển thị danh sách các mục  -->
+                            <Popup Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                   MaxHeight="200"
+                                   HorizontalAlignment="Center"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   Placement="Bottom"
+                                   PopupAnimation="Slide"
+                                   VerticalOffset="5">
+                                <Border Padding="5,5,0,5"
+                                        Background="#223043"
+                                        BorderBrush="#138DE4"
+                                        BorderThickness="2"
+                                        CornerRadius="10">
+                                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                        <ScrollViewer.Resources>
+                                            <Style TargetType="ScrollBar">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ScrollBar">
+                                                            <Border Width="10" Background="Transparent">
+                                                                <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                                                    <Track.Thumb>
+                                                                        <Thumb>
+                                                                            <Thumb.Template>
+                                                                                <ControlTemplate TargetType="Thumb">
+                                                                                    <Rectangle Fill="#138DE4"
+                                                                                               RadiusX="5"
+                                                                                               RadiusY="5" />
+                                                                                </ControlTemplate>
+                                                                            </Thumb.Template>
+                                                                        </Thumb>
+                                                                    </Track.Thumb>
+                                                                </Track>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ScrollViewer.Resources>
+                                        <ItemsPresenter />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter Property="BorderBrush" Value="#138DE4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <!--  Custom data in popup  -->
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ComboBoxItem">
+                    <Setter Property="Foreground" Value="White" />
+                    <Setter Property="Cursor" Value="Hand" />
+                    <Setter Property="FontSize" Value="14" />
+                    <Setter Property="Padding" Value="10,5" />
+                    <Setter Property="BorderThickness" Value="0" />
+                    <!--  THÊM TEMPLATE ĐỂ CONTROL HOVER EFFECT  -->
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ComboBoxItem">
+                                <Border x:Name="ItemBorder"
+                                        Margin="0,0,5,0"
+                                        Padding="{TemplateBinding Padding}"
+                                        Background="Transparent"
+                                        CornerRadius="5">
+                                    <TextBlock MaxWidth="170"
+                                               VerticalAlignment="Center"
+                                               Foreground="{TemplateBinding Foreground}"
+                                               Text="{Binding CategoryName}"
+                                               TextTrimming="CharacterEllipsis"
+                                               TextWrapping="NoWrap"
+                                               ToolTip="{Binding CategoryName}"
+                                               ToolTipService.InitialShowDelay="1000" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsHighlighted" Value="True">
+                                        <Setter TargetName="ItemBorder" Property="Background" Value="#3A4B5C" />
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="ItemBorder" Property="Background" Value="#138DE4" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <!--  18  -->
     <Style x:Key="18" TargetType="Image">
         <Setter Property="Source" Value="/Assets/Images/Add.png" />
-        <Setter Property="Width" Value="40" />
-        <Setter Property="Height" Value="40" />
+        <Setter Property="Width" Value="37" />
+        <Setter Property="Height" Value="37" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Margin" Value="11,0,0,0" />

@@ -17,7 +17,7 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <Grid Background="#B2000000">
+    <Grid Background="#B2000000" FocusManager.FocusedElement="{Binding ElementName=focus}">
         <Border Style="{StaticResource 1}">
             <StackPanel>
                 <Border Style="{StaticResource 16}">
@@ -56,7 +56,9 @@
 
                         <!--  Từ tiếng anh  -->
                         <TextBlock Style="{StaticResource 5}" Text="Từ tiếng anh" />
-                        <TextBox KeyboardNavigation.TabIndex="0" Style="{StaticResource 6}" />
+                        <TextBox x:Name="focus"
+                                 KeyboardNavigation.TabIndex="0"
+                                 Style="{StaticResource 6}" />
 
                         <!--  Phiên âm  -->
                         <TextBlock Style="{StaticResource 5}" Text="Phiên âm" />
@@ -95,7 +97,7 @@
                         <!--  Thể loại  -->
                         <TextBlock Style="{StaticResource 5}" Text="Thể loại" />
                         <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
-                            <TextBox KeyboardNavigation.TabIndex="3" Style="{StaticResource 17}" />
+                            <ComboBox KeyboardNavigation.TabIndex="3" Style="{StaticResource 17}" />
                             <Image Style="{StaticResource 18}">
                                 <Image.InputBindings>
                                     <MouseBinding Command="{Binding OpenDialogCategoryCommand}" MouseAction="LeftClick" />
