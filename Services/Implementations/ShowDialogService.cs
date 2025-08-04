@@ -1,4 +1,5 @@
-﻿using Bingoly.Services.Interfaces;
+﻿using Bingoly.Models;
+using Bingoly.Services.Interfaces;
 using Bingoly.ViewModels;
 
 namespace Bingoly.Services.Implementations
@@ -16,18 +17,17 @@ namespace Bingoly.Services.Implementations
             _DialogOfVacab = dialogOfVacab;
             _CategoryService = categoryService;
         }
-        public DialogOfVocabularyViewModel ShowDialogVocab(string icon, string title, Action onClose)
+        public DialogOfVocabularyViewModel ShowDialogVocab(string icon, string title, Action callback)
         {
-            var dialog = new DialogOfVocabularyViewModel(onClose, _DialogOfVacab, this);
+            var dialog = new DialogOfVocabularyViewModel(callback, _DialogOfVacab, this, _CategoryService);
             dialog.Icon = icon;
             dialog.Title = title;
             return dialog;
         }
 
-        public DialogOfCategoryViewModel ShowDialogCategory(Action onClose)
+        public DialogOfCategoryViewModel ShowDialogCategory(Action<Category?> callback)
         {
-            return new DialogOfCategoryViewModel(onClose, _CategoryService);
-
+            return new DialogOfCategoryViewModel(callback, _CategoryService);
         }
     }
 }

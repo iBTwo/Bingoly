@@ -7,7 +7,8 @@ namespace Bingoly.ViewModels
 {
     public partial class DialogOfCategoryViewModel : ObservableObject
     {
-        private Action _closeDialogAction;
+
+        private Action<Category?> _callback;
 
         private readonly ICategoryService _categoryService;
 
@@ -16,9 +17,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string errorMessage = string.Empty;
 
-        public DialogOfCategoryViewModel(Action close, ICategoryService categoryService)
+        public DialogOfCategoryViewModel(Action<Category?> callback, ICategoryService categoryService)
         {
-            _closeDialogAction = close;
+            _callback = callback;
             _categoryService = categoryService;
         }
 
@@ -26,7 +27,7 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void CloseDialogCategory()
         {
-            _closeDialogAction?.Invoke();
+            _callback?.Invoke(null);
         }
 
         // 2. Add category
@@ -35,24 +36,16 @@ namespace Bingoly.ViewModels
         {
             CategoryName = CategoryName?.Trim();
 
-            ErrorMessage = await _categoryService.ValidateCategory(CategoryName!);
-            if (!string.IsNullOrEmpty(ErrorMessage))
+            var newCategory = new Category
             {
-                return;
-            }
-            try
-            {
-                var newCategory = new Category
-                {
-                    CategoryName = CategoryName!
-                };
+                CategoryName = CategoryName!
+            };
 
-                await _categoryService.AddCategoryAsync(newCategory);
-                _closeDialogAction?.Invoke();
-            }
-            catch
+            ErrorMessage = await _categoryService.AddCategoryAsync(newCategory);
+
+            if (string.IsNullOrEmpty(ErrorMessage))
             {
-                ErrorMessage = "Lỗi rồi nhắn lại với người bán app để sửa nha ^.^";
+                _callback?.Invoke(newCategory);
             }
         }
 
