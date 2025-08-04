@@ -13,32 +13,39 @@ namespace Bingoly.Services.Implementations
             _Context = context;
         }
 
-        public async Task AddCategoryAsync(Category category)
+        public async Task<string> AddCategoryAsync(Category category)
         {
-            _Context.Categories.Add(category);
-            await _Context.SaveChangesAsync();
+            if (string.IsNullOrWhiteSpace(category.CategoryName))
+            {
+                return "Sao ko đặt tên đi =))";
+            }
+
+            if (category.CategoryName.Length > 50)
+            {
+                return "Chủ đề gì mà dài dữ vậy ba :)";
+            }
+
+            if (await CategoryNameExistsAsync(category.CategoryName))
+            {
+                return "Có rồi thêm chi nũa vậy ní ơi!";
+            }
+
+            try
+            {
+                _Context.Categories.Add(category);
+                await _Context.SaveChangesAsync();
+                return string.Empty;
+            }
+            catch
+            {
+                return "Lỗi rồi nhắn lại với người bán app để sửa nha ^.^";
+            }
         }
 
         public async Task<bool> CategoryNameExistsAsync(string categoryName)
         {
-            return await _Context.Categories.AnyAsync(xuanly => EF.Functions.Collate(xuanly.CategoryName, "NOCASE") == categoryName);
+            return await _Context.Categories.AsNoTracking().AnyAsync(xuanly => EF.Functions.Collate(xuanly.CategoryName, "NOCASE") == categoryName);
         }
 
-        public async Task<string> ValidateCategory(string categoryName)
-        {
-            if (string.IsNullOrWhiteSpace(categoryName))
-            {
-                return "Sao ko đặt tên đi =))";
-            }
-            if (categoryName.Length > 50)
-            {
-                return "Chủ đề gì mà dài dữ vậy ba :)";
-            }
-            if (await CategoryNameExistsAsync(categoryName))
-            {
-                return "Có rồi thêm chi nũa vậy ní ơi!";
-            }
-            return string.Empty;
-        }
     }
 }
