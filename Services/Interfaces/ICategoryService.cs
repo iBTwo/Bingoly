@@ -4,8 +4,9 @@ namespace Bingoly.Services.Interfaces
 {
     public interface ICategoryService
     {
-        Task AddCategoryAsync(Category category);
+        Task<string> AddCategoryAsync(Category category);
         Task<bool> CategoryNameExistsAsync(string categoryName);
-        Task<string> ValidateCategory(string categoryName);
+        Task<IEnumerable<Category>> GetAllCategoriesAsync(int skip, int take, string? searchtext);
+        Task<int> GetCategoryIdByNameAsync(string categoryName);
     }
 }

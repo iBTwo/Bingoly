@@ -5,50 +5,169 @@ using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 
 
-
 namespace Bingoly.ViewModels
 {
     public partial class DialogOfVocabularyViewModel : ObservableObject
     {
         private Action? _closeDialogAction;
+        private CancellationTokenSource? _debounce;
 
         private readonly IDialogOfVocabService _DialogOfVocab;
         private readonly IShowDialogService _ShowDialogService;
+        private readonly ICategoryService _CategoryService;
 
         public string? Title { get; set; }
-
         public string? Icon { get; set; }
 
         public ObservableCollection<CefrItem> CefrList { get; }
         public ObservableCollection<TypeOfWord> TypeOfWord { get; }
 
-        public string? SelectedCefr { get; set; } // add when saving to database
+        private string? SelectedCefr { get; set; } // add when saving to database
 
-        public string? SelectedTypeOfWords { get; set; } // add when saving to database
+        private string? SelectedTypeOfWords { get; set; } // add when saving to database
 
         private readonly HashSet<string> selectedTypeSet = new();
 
         [ObservableProperty]
         private DialogOfCategoryViewModel? dialogOfCategoryViewModel;
 
-        public DialogOfVocabularyViewModel(Action onclose, IDialogOfVocabService dialogOfVocab, IShowDialogService showDialogService)
+
+        public ObservableCollection<Category> CategoryList { get; } = new();
+
+        private int skip = 0;
+        private int take = 10;
+        private bool hasMoreData = true;
+        [ObservableProperty]
+        private bool isLoading = false;
+        private bool IsloadOnce = false;
+
+        [ObservableProperty]
+        private string? searchText;
+
+        private int SelectedCategoryId; // add when saving to database
+
+
+        public DialogOfVocabularyViewModel
+        (
+            Action onclose,
+            IDialogOfVocabService dialogOfVocab,
+            IShowDialogService showDialogService,
+            ICategoryService categoryService)
         {
             _closeDialogAction = onclose;
-
             _DialogOfVocab = dialogOfVocab;
             _ShowDialogService = showDialogService;
+            _CategoryService = categoryService;
 
             CefrList = new ObservableCollection<CefrItem>(_DialogOfVocab.GetCefr());
-
             TypeOfWord = new ObservableCollection<TypeOfWord>(_DialogOfVocab.GetTypeOfWord());
 
         }
 
-        // 6. open dialog category
+
+
+        partial void OnSearchTextChanged(string? value)
+        {
+
+            _debounce?.Cancel();
+            _debounce = new CancellationTokenSource();
+
+
+            _ = DebounceSearchText(value, _debounce.Token);
+        }
+
+        private async Task DebounceSearchText(string? value, CancellationToken cancel)
+        {
+
+            await Task.Delay(500, cancel);
+
+            if (!cancel.IsCancellationRequested)
+            {
+
+                hasMoreData = true;
+
+                for (int i = CategoryList.Count - 1; i >= 0; i--)
+                {
+                    if (!CategoryList[i].CategoryName.Equals(SearchText, StringComparison.OrdinalIgnoreCase))
+                    {
+                        CategoryList.RemoveAt(i);
+                    }
+                }
+                skip = CategoryList.Count;
+
+                await GetCategoriesName(value);
+            }
+        }
+
+        [RelayCommand]
+        private async Task GetCategoriesName(string? value)
+        {
+            if (IsLoading || !hasMoreData)
+            {
+                return;
+            }
+            IsLoading = true;
+            try
+            {
+                if (CategoryList.Count == 0 && !IsloadOnce)
+                {
+                    await Task.Delay(200);
+                    IsloadOnce = true;
+                }
+                var newItems = await _CategoryService.GetAllCategoriesAsync(skip, take, SearchText);
+                var itemsList = newItems.ToList();
+
+                if (itemsList.Count == 0)
+                {
+                    hasMoreData = false;
+                    return;
+                }
+                if (itemsList.Count < take)
+                {
+                    hasMoreData = false;
+                }
+                foreach (var item in itemsList)
+                {
+                    if (!CategoryList.Any(c => c.CategoryId == item.CategoryId))
+                    {
+                        CategoryList.Add(item);
+                    }
+                }
+                skip += take;
+            }
+            catch
+            {
+                System.Diagnostics.Debug.WriteLine("Error loading categories.");
+            }
+            finally
+            {
+                IsLoading = false;
+            }
+        }
+
+
+        // save temp
+        [RelayCommand]
+        private async Task AddVocabulary()
+        {
+            SelectedCategoryId = await _CategoryService.GetCategoryIdByNameAsync(SearchText!);
+        }
+
+
+
+        // 4. open dialog category
         [RelayCommand]
         private void OpenDialogCategory()
         {
-            DialogOfCategoryViewModel = _ShowDialogService.ShowDialogCategory(() => DialogOfCategoryViewModel = null);
+            DialogOfCategoryViewModel = _ShowDialogService.ShowDialogCategory((newCategory) =>
+            {
+                DialogOfCategoryViewModel = null;
+
+                if (newCategory != null)
+                {
+                    CategoryList.Add(newCategory);
+                }
+            });
         }
 
         // 3.Select Type of word

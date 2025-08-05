@@ -47,5 +47,21 @@ namespace Bingoly.Services.Implementations
             return await _Context.Categories.AsNoTracking().AnyAsync(xuanly => EF.Functions.Collate(xuanly.CategoryName, "NOCASE") == categoryName);
         }
 
+        public async Task<IEnumerable<Category>> GetAllCategoriesAsync(int skip, int take, string? searchtext)
+        {
+            var query = _Context.Categories.AsNoTracking();
+
+            if (!string.IsNullOrWhiteSpace(searchtext))
+            {
+                query = query.Where(xuanly => EF.Functions.Like(xuanly.CategoryName, $"%{searchtext.Trim()}%"));
+            }
+
+            return await query.OrderBy(c => c.CategoryName).Skip(skip).Take(take).ToListAsync();
+        }
+
+        public async Task<int> GetCategoryIdByNameAsync(string categoryName)
+        {
+            return await _Context.Categories.AsNoTracking().Where(xuanly => EF.Functions.Collate(xuanly.CategoryName, "NOCASE") == categoryName).Select(c => (int)c.CategoryId).FirstOrDefaultAsync();
+        }
     }
 }
