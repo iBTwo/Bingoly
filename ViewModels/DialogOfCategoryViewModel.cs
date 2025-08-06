@@ -21,6 +21,11 @@ namespace Bingoly.ViewModels
         {
             _callback = callback;
             _categoryService = categoryService;
+            System.Diagnostics.Debug.WriteLine("----------------------Create DialogOfCategoryViewModel----------------------");
+        }
+        ~DialogOfCategoryViewModel()
+        {
+            System.Diagnostics.Debug.WriteLine("----------------------GC đã thu hồi DialogOfCategoryViewModel----------------------");
         }
 
         // 1. Close dialog
@@ -28,6 +33,7 @@ namespace Bingoly.ViewModels
         private void CloseDialogCategory()
         {
             _callback?.Invoke(null);
+            _callback = null!;
         }
 
         // 2. Add category
@@ -46,6 +52,7 @@ namespace Bingoly.ViewModels
             if (string.IsNullOrEmpty(ErrorMessage))
             {
                 _callback?.Invoke(newCategory);
+                _callback = null!;
             }
         }
 
