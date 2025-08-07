@@ -7,6 +7,6 @@ namespace Bingoly.Services.Interfaces
         Task<string> AddCategoryAsync(Category category);
         Task<bool> CategoryNameExistsAsync(string categoryName);
         Task<IEnumerable<Category>> GetAllCategoriesAsync(int skip, int take, string? searchtext);
-        Task<int> GetCategoryIdByNameAsync(string categoryName);
+        Task<int?> GetCategoryIdByNameAsync(string? categoryName);
     }
 }
