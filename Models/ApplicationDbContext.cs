@@ -23,6 +23,7 @@ namespace Bingoly.Models
             }
         }
         public DbSet<Category> Categories { get; set; }
+        public DbSet<Vocabulary> Vocabularies { get; set; }
 
 
     }

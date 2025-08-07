@@ -12,5 +12,7 @@ namespace Bingoly.Models
         [Required]
         [MaxLength(50)]
         public required string CategoryName { get; set; }
+
+        public ICollection<Vocabulary>? Vocabularies { get; set; }
     }
 }
