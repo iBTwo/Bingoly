@@ -1,4 +1,5 @@
-﻿using Bingoly.Models;
+﻿using Bingoly.Assets;
+using Bingoly.Models;
 using System.Collections.ObjectModel;
 
 namespace Bingoly.Services.Interfaces
@@ -10,6 +11,6 @@ namespace Bingoly.Services.Interfaces
         string ToggleCefr(CefrItem item, ObservableCollection<CefrItem> CefrList);
         string ToggleTypeOfWord(TypeOfWord item, HashSet<string> selectedTypeSet);
 
-
+        Task<string> AddVocabularyAsync(string englishWord, string vietnameseWord, string? pronunciation, string? cefr, string? typeOfWords, string? note, string? searhText, ValidateVocabulary error);
     }
 }

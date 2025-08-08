@@ -1,6 +1,7 @@
 ﻿using Bingoly.Assets;
 using Bingoly.Models;
 using Bingoly.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
 
 namespace Bingoly.Services.Implementations
@@ -104,6 +105,102 @@ namespace Bingoly.Services.Implementations
             };
         }
 
+        private readonly ApplicationDbContext _context;
+        private readonly ICategoryService _CategoryService;
 
+        public DialogOfVocabService(ApplicationDbContext context, ICategoryService categoryService)
+        {
+            _context = context;
+            _CategoryService = categoryService;
+        }
+
+        private void ClearError(ValidateVocabulary error)
+        {
+            error.ErrorEnglish = null;
+            error.ErrorVietnamese = null;
+            error.ErrorPronunciation = null;
+            error.ErrorCategory = null;
+        }
+
+        public async Task<string> AddVocabularyAsync(string englishWord, string vietnameseWord, string? pronunciation, string? cefr, string? typeOfWords, string? note, string? searhText, ValidateVocabulary error)
+        {
+            ClearError(error);
+
+            englishWord = englishWord.Trim();
+            vietnameseWord = vietnameseWord.Trim();
+            pronunciation = pronunciation?.Trim();
+            note = note?.Trim();
+            searhText = searhText?.Trim();
+
+            bool isError = false;
+
+            if (string.IsNullOrWhiteSpace(englishWord))
+            {
+                error.ErrorEnglish = "Nhập tiếng anh đi";
+                isError = true;
+            }
+            else if (englishWord.Length > 50)
+            {
+                error.ErrorEnglish = "Làm gì có từ dài như này :) giỡn mặt hả";
+                isError = true;
+            }
+
+            if (string.IsNullOrWhiteSpace(vietnameseWord))
+            {
+                error.ErrorVietnamese = "Nhập tiếng việt đi";
+                isError = true;
+            }
+            else if (vietnameseWord.Length > 100)
+            {
+                error.ErrorVietnamese = "thôi ní, viết ngắn lại học cho dễ";
+                isError = true;
+            }
+
+            if (pronunciation?.Length > 100)
+            {
+                error.ErrorPronunciation = "Phát âm dài quá, nhập ngắn lại đi";
+                isError = true;
+            }
+
+            if (isError)
+            {
+                return "Error";
+            }
+
+            try
+            {
+                if (await _context.Vocabularies.AsNoTracking().AnyAsync(xuanly => EF.Functions.Collate(xuanly.EnglishWord, "NOCASE") == englishWord))
+                {
+                    return error.ErrorEnglish = "Từ này đã có trong từ điển rồi";
+                }
+                int? categoryId = null;
+                if (!string.IsNullOrWhiteSpace(searhText))
+                {
+                    categoryId = await _CategoryService.GetCategoryIdByNameAsync(searhText!);
+                    if (categoryId == null)
+                    {
+                        return error.ErrorCategory = "Không có thể loại này";
+                    }
+                }
+                var newvocabulary = new Vocabulary
+                {
+                    EnglishWord = englishWord,
+                    VietnameseWord = vietnameseWord,
+                    Pronunciation = pronunciation,
+                    CategoryId = categoryId,
+                    CefrLevel = cefr,
+                    WordType = typeOfWords,
+                    Note = note
+                };
+                _context.Vocabularies.Add(newvocabulary);
+                await _context.SaveChangesAsync();
+                return string.Empty;
+            }
+            catch
+            {
+                return "Lỗi rồi nhắn lại với người bán app để sửa nha ^.^";
+            }
+
+        }
     }
 }

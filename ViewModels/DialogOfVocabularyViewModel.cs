@@ -1,4 +1,5 @@
-﻿using Bingoly.Models;
+﻿using Bingoly.Assets;
+using Bingoly.Models;
 using Bingoly.Services.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -22,10 +23,6 @@ namespace Bingoly.ViewModels
         public ObservableCollection<CefrItem> CefrList { get; }
         public ObservableCollection<TypeOfWord> TypeOfWord { get; }
 
-        private string? SelectedCefr { get; set; } // add when saving to database
-
-        private string? SelectedTypeOfWords { get; set; } // add when saving to database
-
         private readonly HashSet<string> selectedTypeSet = new();
 
         [ObservableProperty]
@@ -44,15 +41,26 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? searchText;
 
-        private int SelectedCategoryId; // add when saving to database
+        [ObservableProperty]
+        private string englishWord = string.Empty;
+        [ObservableProperty]
+        private string vietnameseWord = string.Empty;
+        [ObservableProperty]
+        private string? pronunciation;
+        public string? SelectedCefr { get; set; }
+        public string? SelectedTypeOfWords { get; set; }
+        [ObservableProperty]
+        private string? note;
 
+        public ValidateVocabulary Error { get; } = new();
 
         public DialogOfVocabularyViewModel
         (
             Action onclose,
             IDialogOfVocabService dialogOfVocab,
             IShowDialogService showDialogService,
-            ICategoryService categoryService)
+            ICategoryService categoryService
+        )
         {
             _closeDialogAction = onclose;
             _DialogOfVocab = dialogOfVocab;
@@ -62,8 +70,40 @@ namespace Bingoly.ViewModels
             CefrList = new ObservableCollection<CefrItem>(_DialogOfVocab.GetCefr());
             TypeOfWord = new ObservableCollection<TypeOfWord>(_DialogOfVocab.GetTypeOfWord());
 
+            System.Diagnostics.Debug.WriteLine("----------------------Create DialogOfVocabularyViewModel----------------------");
         }
 
+        ~DialogOfVocabularyViewModel()
+        {
+            System.Diagnostics.Debug.WriteLine("----------------------GC đã thu hồi DialogOfVocabularyViewModel----------------------");
+        }
+
+        [RelayCommand]
+        private async Task AddVocabulary()
+        {
+            var result = await _DialogOfVocab.AddVocabularyAsync(EnglishWord, VietnameseWord, Pronunciation, SelectedCefr, SelectedTypeOfWords, Note, SearchText, Error);
+
+            if (string.IsNullOrEmpty(result))
+            {
+                CloseDialogVocab();
+            }
+        }
+
+        [RelayCommand]
+        private void ClearFormVocab()
+        {
+            EnglishWord = string.Empty;
+            VietnameseWord = string.Empty;
+            Pronunciation = null;
+            SelectedCefr = null;
+            SelectedTypeOfWords = null;
+            Note = string.Empty;
+            SearchText = null;
+            Error.ErrorEnglish = null;
+            Error.ErrorVietnamese = null;
+            Error.ErrorPronunciation = null;
+            Error.ErrorCategory = null;
+        }
 
 
         partial void OnSearchTextChanged(string? value)
@@ -145,16 +185,6 @@ namespace Bingoly.ViewModels
             }
         }
 
-
-        // save temp
-        [RelayCommand]
-        private async Task AddVocabulary()
-        {
-            SelectedCategoryId = await _CategoryService.GetCategoryIdByNameAsync(SearchText!);
-        }
-
-
-
         // 4. open dialog category
         [RelayCommand]
         private void OpenDialogCategory()
@@ -188,7 +218,11 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void CloseDialogVocab()
         {
+            _debounce?.Cancel();
+            _debounce?.Dispose();
+            _debounce = null;
             _closeDialogAction?.Invoke();
+            _closeDialogAction = null!;
         }
 
 

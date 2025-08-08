@@ -58,11 +58,16 @@
                         <TextBlock Style="{StaticResource 5}" Text="Từ tiếng anh" />
                         <TextBox x:Name="focus"
                                  KeyboardNavigation.TabIndex="0"
-                                 Style="{StaticResource 6}" />
+                                 Style="{StaticResource 6}"
+                                 Text="{Binding EnglishWord, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Style="{StaticResource 19}" Text="{Binding Error.ErrorEnglish}" />
 
                         <!--  Phiên âm  -->
                         <TextBlock Style="{StaticResource 5}" Text="Phiên âm" />
-                        <TextBox KeyboardNavigation.TabIndex="2" Style="{StaticResource 6}" />
+                        <TextBox KeyboardNavigation.TabIndex="2"
+                                 Style="{StaticResource 6}"
+                                 Text="{Binding Pronunciation, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Style="{StaticResource 19}" Text="{Binding Error.ErrorPronunciation}" />
 
                         <!--  Cấp độ tiếng anh (CEFR)  -->
                         <TextBlock Style="{StaticResource 5}" Text="Cấp độ tiếng anh (CEFR)" />
@@ -92,7 +97,10 @@
                     <StackPanel Grid.Column="2" Margin="0,0,20,0">
                         <!--  Từ tiếng việt  -->
                         <TextBlock Style="{StaticResource 5}" Text="Từ tiếng việt" />
-                        <TextBox KeyboardNavigation.TabIndex="1" Style="{StaticResource 6}" />
+                        <TextBox KeyboardNavigation.TabIndex="1"
+                                 Style="{StaticResource 6}"
+                                 Text="{Binding VietnameseWord, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Style="{StaticResource 19}" Text="{Binding Error.ErrorVietnamese}" />
 
                         <!--  Thể loại  -->
                         <TextBlock Style="{StaticResource 5}" Text="Thể loại" />
@@ -104,6 +112,7 @@
                                 </Image.InputBindings>
                             </Image>
                         </StackPanel>
+                        <TextBlock Style="{StaticResource 19}" Text="{Binding Error.ErrorCategory}" />
 
 
                         <!--  Loại từ  -->
@@ -135,15 +144,23 @@
 
                 <!--  Ghi chú  -->
                 <TextBlock Style="{StaticResource 10}" Text="Ghi chú" />
-                <TextBox KeyboardNavigation.TabIndex="4" Style="{StaticResource 11}" />
+                <TextBox KeyboardNavigation.TabIndex="4"
+                         Style="{StaticResource 11}"
+                         Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}" />
 
                 <!--  button hủy and lưu  -->
                 <StackPanel Style="{StaticResource 12}">
                     <Border Style="{StaticResource 13}">
                         <TextBlock Style="{StaticResource 14}" Text="Hủy" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding ClearFormVocabCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
                     <Border Style="{StaticResource 15}">
                         <TextBlock Style="{StaticResource 14}" Text="Lưu" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding AddVocabularyCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
                 </StackPanel>
 
