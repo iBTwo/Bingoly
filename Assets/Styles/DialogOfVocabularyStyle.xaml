@@ -59,7 +59,7 @@
     <!--  5  -->
     <Style x:Key="5" TargetType="TextBlock">
         <Setter Property="FontSize" Value="20" />
-        <Setter Property="Margin" Value="0,25,0,0" />
+        <Setter Property="Margin" Value="0,20,0,0" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="White" />
     </Style>
@@ -149,7 +149,7 @@
     <Style x:Key="10"
            BasedOn="{StaticResource 5}"
            TargetType="TextBlock">
-        <Setter Property="Margin" Value="20,20,0,3" />
+        <Setter Property="Margin" Value="20,15,0,3" />
     </Style>
 
     <!--  11  -->
@@ -189,7 +189,7 @@
     <Style x:Key="12" TargetType="StackPanel">
         <Setter Property="Orientation" Value="Horizontal" />
         <Setter Property="HorizontalAlignment" Value="Right" />
-        <Setter Property="Margin" Value="0,25,20,0" />
+        <Setter Property="Margin" Value="0,15,20,0" />
     </Style>
 
     <!--  13  -->
@@ -496,6 +496,13 @@
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Margin" Value="11,0,0,0" />
+    </Style>
+
+    <!--  19  -->
+    <Style x:Key="19" TargetType="TextBlock">
+        <Setter Property="FontStyle" Value="Italic" />
+        <Setter Property="Foreground" Value="Red" />
+        <Setter Property="Margin" Value="5,3,0,0" />
     </Style>
 
 
