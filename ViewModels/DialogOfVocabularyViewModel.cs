@@ -41,16 +41,13 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? searchText;
 
-        [ObservableProperty]
-        private string englishWord = string.Empty;
-        [ObservableProperty]
-        private string vietnameseWord = string.Empty;
-        [ObservableProperty]
-        private string? pronunciation;
+        public string EnglishWord { get; set; } = string.Empty;
+        public string VietnameseWord { get; set; } = string.Empty;
+        public string? Pronunciation { get; set; }
         public string? SelectedCefr { get; set; }
         public string? SelectedTypeOfWords { get; set; }
-        [ObservableProperty]
-        private string? note;
+        public string? Note { get; set; }
+
 
         public ValidateVocabulary Error { get; } = new();
 
