@@ -10,7 +10,7 @@ namespace Bingoly.Services.Interfaces
         IEnumerable<TypeOfWord> GetTypeOfWord();
         string ToggleCefr(CefrItem item, ObservableCollection<CefrItem> CefrList);
         string ToggleTypeOfWord(TypeOfWord item, HashSet<string> selectedTypeSet);
-
         Task<string> AddVocabularyAsync(string englishWord, string vietnameseWord, string? pronunciation, string? cefr, string? typeOfWords, string? note, string? searhText, ValidateVocabulary error);
+        Task<(string?, string?, bool)> CallAPI(string englishWord);
     }
 }

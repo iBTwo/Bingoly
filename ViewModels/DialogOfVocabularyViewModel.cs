@@ -41,13 +41,19 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? searchText;
 
-        public string EnglishWord { get; set; } = string.Empty;
-        public string VietnameseWord { get; set; } = string.Empty;
-        public string? Pronunciation { get; set; }
+        [ObservableProperty]
+        private string englishWord = string.Empty;
+        [ObservableProperty]
+        private string vietnameseWord = string.Empty;
+        [ObservableProperty]
+        private string? pronunciation;
         public string? SelectedCefr { get; set; }
         public string? SelectedTypeOfWords { get; set; }
-        public string? Note { get; set; }
+        [ObservableProperty]
+        private string? note;
 
+
+        private string? CacheEnglishWord;
 
         public ValidateVocabulary Error { get; } = new();
 
@@ -75,6 +81,48 @@ namespace Bingoly.ViewModels
             System.Diagnostics.Debug.WriteLine("----------------------GC đã thu hồi DialogOfVocabularyViewModel----------------------");
         }
 
+
+        public async void Get_Pronunciation_TypeOfWord()
+        {
+            System.Diagnostics.Debug.WriteLine("call api ....");
+            if (string.IsNullOrWhiteSpace(EnglishWord) || EnglishWord.Equals(CacheEnglishWord, StringComparison.OrdinalIgnoreCase))
+            {
+                System.Diagnostics.Debug.WriteLine("không chạy");
+                return;
+            }
+            System.Diagnostics.Debug.WriteLine("chạy");
+            CacheEnglishWord = EnglishWord;
+            var (pronunciation, typeOfWords, isNetworkError) = await _DialogOfVocab.CallAPI(EnglishWord);
+
+            if (isNetworkError)
+            {
+                Note = "Cần kết nối internet để auto fill phiên âm và loại từ";
+                return;
+            }
+
+            Pronunciation = pronunciation;
+
+            foreach (var typeItem in TypeOfWord)
+            {
+                typeItem.IsSelected = false;
+            }
+            selectedTypeSet.Clear();
+            SelectedTypeOfWords = null;
+
+            if (!string.IsNullOrEmpty(typeOfWords))
+            {
+                var parts = typeOfWords.Split(", ", StringSplitOptions.RemoveEmptyEntries);
+                foreach (var part in parts)
+                {
+                    var Item = TypeOfWord.FirstOrDefault(t => t.Type!.ToLower() == part.ToLower());
+                    if (Item != null && !Item.IsSelected)
+                    {
+                        SelectTypeOfWord(Item);
+                    }
+                }
+            }
+        }
+
         [RelayCommand]
         private async Task AddVocabulary()
         {
@@ -100,6 +148,12 @@ namespace Bingoly.ViewModels
             Error.ErrorVietnamese = null;
             Error.ErrorPronunciation = null;
             Error.ErrorCategory = null;
+
+            foreach (var typeItem in TypeOfWord)
+            {
+                typeItem.IsSelected = false;
+            }
+
         }
 
 

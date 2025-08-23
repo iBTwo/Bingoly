@@ -3,6 +3,8 @@ using Bingoly.Models;
 using Bingoly.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
+using System.Net.Http;
+using System.Text.Json;
 
 namespace Bingoly.Services.Implementations
 {
@@ -107,11 +109,77 @@ namespace Bingoly.Services.Implementations
 
         private readonly ApplicationDbContext _context;
         private readonly ICategoryService _CategoryService;
+        private static readonly HttpClient _httpClient = new HttpClient();
 
         public DialogOfVocabService(ApplicationDbContext context, ICategoryService categoryService)
         {
             _context = context;
             _CategoryService = categoryService;
+        }
+
+
+        public async Task<(string?, string?, bool)> CallAPI(string englishWord)
+        {
+            string? pronunciation = null;
+            string? typeOfWords = null;
+            bool isNetworkError = false;
+            try
+            {
+                var response = await _httpClient.GetAsync($"https://api.dictionaryapi.dev/api/v2/entries/en/{englishWord}");
+                if (response.IsSuccessStatusCode)
+                {
+                    var content = await response.Content.ReadAsStringAsync();
+
+                    using var json = JsonDocument.Parse(content);
+
+                    var partOfSpeechList = new List<string>();
+
+                    foreach (var word in json.RootElement.EnumerateArray())
+                    {
+                        if (pronunciation == null && word.TryGetProperty("phonetics", out var phonetics))
+                        {
+                            foreach (var phonetic in phonetics.EnumerateArray())
+                            {
+                                if (phonetic.TryGetProperty("text", out var textElement))
+                                {
+                                    pronunciation = textElement.GetString();
+                                    if (!string.IsNullOrEmpty(pronunciation))
+                                        break;
+                                }
+                            }
+                        }
+
+                        if (word.TryGetProperty("meanings", out var meanings))
+                        {
+                            foreach (var meaning in meanings.EnumerateArray())
+                            {
+                                if (meaning.TryGetProperty("partOfSpeech", out var posElement))
+                                {
+                                    var pos = posElement.GetString();
+
+                                    if (pos == "noun" || pos == "verb" || pos == "adjective" || pos == "adverb")
+                                    {
+                                        if (!partOfSpeechList.Contains(pos))
+                                        {
+                                            partOfSpeechList.Add(pos);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (partOfSpeechList.Count > 0)
+                    {
+                        typeOfWords = string.Join(", ", partOfSpeechList);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("Error calling API: " + ex.Message);
+                isNetworkError = true;
+            }
+            return (pronunciation, typeOfWords, isNetworkError);
         }
 
         private void ClearError(ValidateVocabulary error)
