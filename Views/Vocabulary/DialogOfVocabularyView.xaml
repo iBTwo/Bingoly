@@ -63,7 +63,7 @@
                                  Text="{Binding EnglishWord, UpdateSourceTrigger=PropertyChanged}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="LostFocus">
-                                    <i:CallMethodAction MethodName="Get_Pronunciation_TypeOfWord" TargetObject="{Binding}" />
+                                    <i:CallMethodAction MethodName="Get_Pronunciation_TypeOfWord_CEFR" TargetObject="{Binding}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                         </TextBox>

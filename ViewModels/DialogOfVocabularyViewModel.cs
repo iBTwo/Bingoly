@@ -82,7 +82,7 @@ namespace Bingoly.ViewModels
         }
 
 
-        public async void Get_Pronunciation_TypeOfWord()
+        public async void Get_Pronunciation_TypeOfWord_CEFR()
         {
             System.Diagnostics.Debug.WriteLine("call api ....");
             if (string.IsNullOrWhiteSpace(EnglishWord) || EnglishWord.Equals(CacheEnglishWord, StringComparison.OrdinalIgnoreCase))
@@ -96,15 +96,14 @@ namespace Bingoly.ViewModels
 
             if (isNetworkError)
             {
-                Note = "Cần kết nối internet để auto fill phiên âm và loại từ";
-                return;
+                Note = "Internet connection required for autofill pronunciation and Type of Word";
             }
 
             Pronunciation = pronunciation;
 
-            foreach (var typeItem in TypeOfWord)
+            foreach (var xuanly in TypeOfWord)
             {
-                typeItem.IsSelected = false;
+                xuanly.IsSelected = false;
             }
             selectedTypeSet.Clear();
             SelectedTypeOfWords = null;
@@ -114,12 +113,34 @@ namespace Bingoly.ViewModels
                 var parts = typeOfWords.Split(", ", StringSplitOptions.RemoveEmptyEntries);
                 foreach (var part in parts)
                 {
-                    var Item = TypeOfWord.FirstOrDefault(t => t.Type!.ToLower() == part.ToLower());
+                    var Item = TypeOfWord.FirstOrDefault(xuanly => xuanly.Type!.Equals(part, StringComparison.OrdinalIgnoreCase));
                     if (Item != null && !Item.IsSelected)
                     {
                         SelectTypeOfWord(Item);
                     }
                 }
+            }
+
+            foreach (var xuanly in CefrList)
+            {
+                xuanly.IsSelected = false;
+            }
+            SelectedCefr = null;
+
+            var (cefr, isJsonError) = _DialogOfVocab.CallJson(EnglishWord);
+
+            if (isJsonError)
+            {
+                Note = "Error in JSON autofill file for CEFR";
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(cefr))
+            {
+                var CerfrItem = CefrList.FirstOrDefault(xuanly => xuanly.CEFR!.Equals(cefr));
+
+                CerfrItem!.IsSelected = true;
+                SelectedCefr = CerfrItem.CEFR;
             }
         }
 
@@ -154,6 +175,10 @@ namespace Bingoly.ViewModels
                 typeItem.IsSelected = false;
             }
 
+            foreach (var cefr in CefrList)
+            {
+                cefr.IsSelected = false;
+            }
         }
 
 

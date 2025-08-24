@@ -3,7 +3,9 @@ using Bingoly.Models;
 using Bingoly.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Net.Http;
+using System.Reflection;
 using System.Text.Json;
 
 namespace Bingoly.Services.Implementations
@@ -110,6 +112,7 @@ namespace Bingoly.Services.Implementations
         private readonly ApplicationDbContext _context;
         private readonly ICategoryService _CategoryService;
         private static readonly HttpClient _httpClient = new HttpClient();
+        private static Dictionary<string, string>? _cefrDict;
 
         public DialogOfVocabService(ApplicationDbContext context, ICategoryService categoryService)
         {
@@ -117,6 +120,40 @@ namespace Bingoly.Services.Implementations
             _CategoryService = categoryService;
         }
 
+        public (string?, bool) CallJson(string englishWord)
+        {
+            try
+            {
+                if (_cefrDict == null)
+                {
+                    System.Diagnostics.Debug.WriteLine("Loading CEFR data from JSON file...");
+                    //Cách 1: var response = File.ReadAllText("c:\\users\\mc tech\\downloads\\data.json");
+
+                    // Cách 2: Đọc từ tài nguyên nhúng
+                    var assembly = Assembly.GetExecutingAssembly();
+                    using var stream = assembly.GetManifestResourceStream("Bingoly.Assets.Data.json");
+                    using var reader = new StreamReader(stream!);
+                    string response = reader.ReadToEnd();
+
+                    using var json = JsonDocument.Parse(response);
+
+                    _cefrDict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+                    foreach (var lookup in json.RootElement.EnumerateArray())
+                    {
+                        string word = lookup.GetProperty("word").GetString()!;
+                        string cefr = lookup.GetProperty("cefr").GetString()!;
+                        _cefrDict[word] = cefr;
+                    }
+                }
+                return (_cefrDict.TryGetValue(englishWord, out var cefrLevel) ? cefrLevel : null, false);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("Error reading CEFR data: " + ex.Message);
+                return (null, true);
+            }
+        }
 
         public async Task<(string?, string?, bool)> CallAPI(string englishWord)
         {

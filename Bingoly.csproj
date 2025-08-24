@@ -21,5 +21,11 @@
 <ItemGroup>
     <Resource Include="Assets\Images\**\*.*" />
   </ItemGroup>
+<ItemGroup>
+  <None Remove="Assets\Data.json" />
+</ItemGroup>
+<ItemGroup>
+  <EmbeddedResource Include="Assets\Data.json" />
+</ItemGroup>
 
 </Project>
