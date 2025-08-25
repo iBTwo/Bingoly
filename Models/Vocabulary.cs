@@ -46,8 +46,6 @@ namespace Bingoly.Models
         [Required]
         public double Proficient { get; set; } = 0;
 
-        // thiếu path sound (không biết có cần không)
-
         public int? CategoryId { get; set; }
 
         [ForeignKey("CategoryId")]
