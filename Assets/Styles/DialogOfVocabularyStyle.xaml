@@ -359,7 +359,9 @@
                                         BorderThickness="2"
                                         CornerRadius="10">
                                     <Grid>
-                                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                        <ScrollViewer CanContentScroll="False"
+                                                      HorizontalScrollBarVisibility="Disabled"
+                                                      VerticalScrollBarVisibility="Auto">
                                             <i:Interaction.Behaviors>
                                                 <behaviors:ScrollLoadBehavior Command="{Binding GetCategoriesNameCommand}" />
                                             </i:Interaction.Behaviors>
