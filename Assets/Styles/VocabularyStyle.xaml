@@ -117,6 +117,7 @@
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
         <Setter Property="Stretch" Value="Uniform" />
+        <!--<Setter Property="Width" Value="40" />-->
         <Setter Property="Source" Value="/Assets/Images/search (3).png" />
     </Style>
 
@@ -160,6 +161,195 @@
         <Setter Property="FontSize" Value="16" />
         <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!--  15  -->
+    <Style x:Key="15" TargetType="ListView">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListView">
+                    <ScrollViewer>
+                        <ScrollViewer.Resources>
+                            <Style TargetType="ScrollBar">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ScrollBar">
+                                            <Track Name="PART_Track" IsDirectionReversed="True">
+                                                <Track.Thumb>
+                                                    <Thumb>
+                                                        <Thumb.Template>
+                                                            <ControlTemplate TargetType="Thumb">
+                                                                <Rectangle Margin="2"
+                                                                           Fill="#138DE4"
+                                                                           RadiusX="6"
+                                                                           RadiusY="6" />
+                                                            </ControlTemplate>
+                                                        </Thumb.Template>
+                                                    </Thumb>
+                                                </Track.Thumb>
+                                            </Track>
+
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ScrollViewer.Resources>
+                        <ItemsPresenter />
+                    </ScrollViewer>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <!--  Custom listview  -->
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Width" Value="640" />
+                    <Setter Property="Height" Value="64" />
+                    <Setter Property="Margin" Value="0,10,0,0" />
+                    <Setter Property="Clip">
+                        <Setter.Value>
+                            <RectangleGeometry RadiusX="10"
+                                               RadiusY="10"
+                                               Rect="0,0,640,64" />
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListViewItem">
+                                <Grid Background="#223043">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="5" />
+                                        <ColumnDefinition Width="180" />
+                                        <ColumnDefinition Width="255" />
+                                        <ColumnDefinition Width="65" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!--  Thanh màu  -->
+                                    <Rectangle Grid.Column="0" Fill="#7E25F3" />
+
+                                    <!--  world + phiên âm  (same)  -->
+                                    <StackPanel Grid.Column="1"
+                                                Margin="15,0,0,0"
+                                                VerticalAlignment="Center">
+                                        <TextBlock FontSize="16"
+                                                   FontWeight="Medium"
+                                                   Foreground="White"
+                                                   Text="Happy" />
+                                        <TextBlock Margin="0,6,0,0"
+                                                   FontSize="16"
+                                                   FontWeight="Medium"
+                                                   Foreground="#9CA3AF"
+                                                   Text="/ˈhæpi/" />
+                                    </StackPanel>
+
+                                    <!--  Nghĩa + CEFR  -->
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                        <TextBlock FontSize="16"
+                                                   FontWeight="Medium"
+                                                   Foreground="White"
+                                                   Text="Vui mừng, hạnh phúc" />
+                                        <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
+                                            <!--  CEFR  -->
+                                            <Border Margin="0,0,5,0"
+                                                    Padding="9,0"
+                                                    Background="#1857B4"
+                                                    CornerRadius="10">
+                                                <TextBlock FontSize="15"
+                                                           FontWeight="Medium"
+                                                           Foreground="White"
+                                                           Text="A1" />
+                                            </Border>
+                                            <Border Padding="9,0"
+                                                    Background="#7509B3"
+                                                    CornerRadius="10">
+                                                <TextBlock FontSize="15"
+                                                           FontWeight="Medium"
+                                                           Foreground="White"
+                                                           Text="Adj" />
+                                            </Border>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!--  Correct/incorrect  (same)  -->
+                                    <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                                        <Border Height="20"
+                                                BorderBrush="#0F8618"
+                                                BorderThickness="1"
+                                                CornerRadius="9">
+                                            <Border.Background>
+                                                <SolidColorBrush Opacity="0.2" Color="#0F8618" />
+                                            </Border.Background>
+                                            <TextBlock HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="15"
+                                                       FontWeight="Medium"
+                                                       Foreground="White"
+                                                       Text="15" />
+                                        </Border>
+                                        <Border Height="20"
+                                                Margin="0,5,0,0"
+                                                BorderBrush="#860F0F"
+                                                BorderThickness="1"
+                                                CornerRadius="9">
+                                            <Border.Background>
+                                                <SolidColorBrush Opacity="0.2" Color="#860F0F" />
+                                            </Border.Background>
+                                            <TextBlock HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="15"
+                                                       FontWeight="Medium"
+                                                       Foreground="White"
+                                                       Text="3" />
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!--  Sound + favorite + detail (icon)  (same)  -->
+                                    <StackPanel Grid.Column="4">
+                                        <StackPanel Height="30"
+                                                    Margin="0,6,0,0"
+                                                    Orientation="Horizontal">
+                                            <Image Width="30"
+                                                   Height="25"
+                                                   Margin="20,0,0,0"
+                                                   Cursor="Hand"
+                                                   RenderOptions.BitmapScalingMode="Fant"
+                                                   Source="/Assets/Images/Sound.png" />
+                                            <Image Width="25"
+                                                   Height="25"
+                                                   Margin="10,-2,0,0"
+                                                   Cursor="Hand"
+                                                   RenderOptions.BitmapScalingMode="Fant"
+                                                   Source="/Assets/Images/favorite_white_outline.png" />
+                                            <Image Width="30"
+                                                   Height="30"
+                                                   Margin="10,-1,0,0"
+                                                   Cursor="Hand"
+                                                   RenderOptions.BitmapScalingMode="Fant"
+                                                   Source="/Assets/Images/Detail.png" />
+
+                                        </StackPanel>
+                                        <TextBlock Margin="0,5.5,12,0"
+                                                   HorizontalAlignment="Right"
+                                                   FontSize="12"
+                                                   FontStyle="Italic"
+                                                   FontWeight="Regular"
+                                                   Foreground="#9CA3AF"
+                                                   Text="8 lần" />
+                                    </StackPanel>
+                                    <ContentPresenter />
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
     </Style>
 
 
