@@ -85,7 +85,7 @@ namespace Bingoly.ViewModels
         public async void Get_Pronunciation_TypeOfWord_CEFR()
         {
             System.Diagnostics.Debug.WriteLine("call api ....");
-            if (string.IsNullOrWhiteSpace(EnglishWord) || EnglishWord.Equals(CacheEnglishWord, StringComparison.OrdinalIgnoreCase))
+            if (string.IsNullOrWhiteSpace(EnglishWord) || EnglishWord.Trim().Equals(CacheEnglishWord?.Trim(), StringComparison.OrdinalIgnoreCase))
             {
                 System.Diagnostics.Debug.WriteLine("không chạy");
                 return;
@@ -169,6 +169,7 @@ namespace Bingoly.ViewModels
             Error.ErrorVietnamese = null;
             Error.ErrorPronunciation = null;
             Error.ErrorCategory = null;
+            CacheEnglishWord = null;
 
             foreach (var typeItem in TypeOfWord)
             {
