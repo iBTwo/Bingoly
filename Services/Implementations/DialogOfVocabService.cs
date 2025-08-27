@@ -149,7 +149,7 @@ namespace Bingoly.Services.Implementations
         {
             try
             {
-                return (_cefrDict.Value.TryGetValue(englishWord.Trim(), out var cefrLevel) ? cefrLevel : null, false);
+                return (_cefrDict.Value.TryGetValue(englishWord, out var cefrLevel) ? cefrLevel : null, false);
             }
             catch (Exception ex)
             {
