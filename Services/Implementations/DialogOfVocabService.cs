@@ -112,7 +112,32 @@ namespace Bingoly.Services.Implementations
         private readonly ApplicationDbContext _context;
         private readonly ICategoryService _CategoryService;
         private static readonly HttpClient _httpClient = new HttpClient();
-        private static Dictionary<string, string>? _cefrDict;
+        private static readonly Lazy<Dictionary<string, string>> _cefrDict = new(() => LoadCefrData());
+
+        private static Dictionary<string, string> LoadCefrData()
+        {
+            System.Diagnostics.Debug.WriteLine("Loading CEFR data from JSON file...");
+            //Cách 1: var response = File.ReadAllText("c:\\users\\mc tech\\downloads\\data.json");
+
+            // Cách 2: Đọc từ tài nguyên nhúng
+            var assembly = Assembly.GetExecutingAssembly();
+            using var stream = assembly.GetManifestResourceStream("Bingoly.Assets.Data.json");
+            using var reader = new StreamReader(stream!);
+            string response = reader.ReadToEnd();
+
+            using var json = JsonDocument.Parse(response);
+
+            var Dict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var lookup in json.RootElement.EnumerateArray())
+            {
+                string word = lookup.GetProperty("word").GetString()!;
+                string cefr = lookup.GetProperty("cefr").GetString()!;
+                Dict[word] = cefr;
+            }
+            return Dict;
+        }
+
 
         public DialogOfVocabService(ApplicationDbContext context, ICategoryService categoryService)
         {
@@ -124,29 +149,7 @@ namespace Bingoly.Services.Implementations
         {
             try
             {
-                if (_cefrDict == null)
-                {
-                    System.Diagnostics.Debug.WriteLine("Loading CEFR data from JSON file...");
-                    //Cách 1: var response = File.ReadAllText("c:\\users\\mc tech\\downloads\\data.json");
-
-                    // Cách 2: Đọc từ tài nguyên nhúng
-                    var assembly = Assembly.GetExecutingAssembly();
-                    using var stream = assembly.GetManifestResourceStream("Bingoly.Assets.Data.json");
-                    using var reader = new StreamReader(stream!);
-                    string response = reader.ReadToEnd();
-
-                    using var json = JsonDocument.Parse(response);
-
-                    _cefrDict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-
-                    foreach (var lookup in json.RootElement.EnumerateArray())
-                    {
-                        string word = lookup.GetProperty("word").GetString()!;
-                        string cefr = lookup.GetProperty("cefr").GetString()!;
-                        _cefrDict[word] = cefr;
-                    }
-                }
-                return (_cefrDict.TryGetValue(englishWord, out var cefrLevel) ? cefrLevel : null, false);
+                return (_cefrDict.Value.TryGetValue(englishWord.Trim(), out var cefrLevel) ? cefrLevel : null, false);
             }
             catch (Exception ex)
             {
