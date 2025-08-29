@@ -47,6 +47,7 @@ namespace Bingoly
 
             services.AddTransient<IDialogOfVocabService, DialogOfVocabService>();
             services.AddTransient<ICategoryService, CategoryService>();
+            services.AddTransient<IVocabularyService, VocabularyService>();
 
         }
     }
