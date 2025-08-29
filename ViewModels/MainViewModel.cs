@@ -1,56 +1,42 @@
 ﻿using Bingoly.Assets;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 
 namespace Bingoly.ViewModels
 {
     public partial class MainViewModel : ObservableObject
     {
+        [ObservableProperty]
+        private ObservableObject? currentViewModel;
 
         [ObservableProperty]
-        private ObservableObject currentViewModel; // ViewModel hiện tại
+        private string? selectedMenu;
 
-        [ObservableProperty]
-        private string? selectedMenu;// Biến để lưu trạng thái menu đã chọn
-
-        private readonly VocabularyViewModel _vocabularyViewModel;
-        private readonly PracticeViewModel _practiceViewModel;
-        private readonly StatisticsViewModel _statisticsViewModel;
-
-        public MainViewModel
-        (
-            VocabularyViewModel VocabularyViewModel,
-            PracticeViewModel practiceViewModel,
-            StatisticsViewModel statisticsViewModel
-        )
+        public MainViewModel()
         {
-            _vocabularyViewModel = VocabularyViewModel;
-            _practiceViewModel = practiceViewModel;
-            _statisticsViewModel = statisticsViewModel;
-
-            CurrentViewModel = _statisticsViewModel; // Mặc định hiển thị statisticsViewModel
+            StatisticsView();
         }
 
-        // 5. Chuyển đổi giữa các ViewModel
         [RelayCommand]
         private void VocabularyView()
         {
-            CurrentViewModel = _vocabularyViewModel;
+            CurrentViewModel = App.Builder.GetRequiredService<VocabularyViewModel>();
             SelectedMenu = MenuType.VocabularyView.ToString();
         }
 
         [RelayCommand]
         private void PracticeView()
         {
-            CurrentViewModel = _practiceViewModel;
+            CurrentViewModel = App.Builder.GetRequiredService<PracticeViewModel>();
             SelectedMenu = MenuType.PracticeView.ToString();
         }
 
         [RelayCommand]
         private void StatisticsView()
         {
-            CurrentViewModel = _statisticsViewModel;
+            CurrentViewModel = App.Builder.GetRequiredService<StatisticsViewModel>();
             SelectedMenu = MenuType.StatisticsView.ToString();
         }
 
