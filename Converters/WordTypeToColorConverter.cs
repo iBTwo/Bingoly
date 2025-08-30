@@ -14,7 +14,7 @@ namespace Bingoly.Converters
             { "Adv", new SolidColorBrush((Color)ColorConverter.ConvertFromString("#965D0E")) }
         };
 
-        private readonly Brush _defaultBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#7509B3"));
+        private readonly Brush _defaultBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#444B57"));
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
