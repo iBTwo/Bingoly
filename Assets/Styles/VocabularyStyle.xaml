@@ -268,31 +268,36 @@
 
                                     <!--  world + phiên âm  -->
                                     <StackPanel Grid.Column="1"
-                                                Margin="15,0,0,0"
+                                                Margin="15,0"
                                                 VerticalAlignment="Center">
                                         <TextBlock FontSize="16"
                                                    FontWeight="Medium"
                                                    Foreground="White"
-                                                   Text="{Binding EnglishWord}" />
+                                                   Text="{Binding EnglishWord}"
+                                                   TextTrimming="CharacterEllipsis" />
                                         <TextBlock Margin="0,6,0,0"
                                                    FontSize="16"
                                                    FontWeight="Medium"
                                                    Foreground="#9CA3AF"
-                                                   Text="{Binding Pronunciation}" />
+                                                   Text="{Binding Pronunciation}"
+                                                   TextTrimming="CharacterEllipsis" />
                                     </StackPanel>
 
                                     <!--  Nghĩa + CEFR  -->
-                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                    <StackPanel Grid.Column="2"
+                                                Margin="0,0,15,0"
+                                                VerticalAlignment="Center">
                                         <TextBlock FontSize="16"
                                                    FontWeight="Medium"
                                                    Foreground="White"
-                                                   Text="{Binding VietnameseWord}" />
+                                                   Text="{Binding VietnameseWord}"
+                                                   TextTrimming="CharacterEllipsis" />
                                         <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
                                             <!--  CEFR  -->
                                             <Border Width="35"
                                                     Height="19"
                                                     Margin="0,0,5,0"
-                                                    Background="{Binding Converter={StaticResource CefrLevelToColorConverter}}"
+                                                    Background="{Binding CefrLevel, Converter={StaticResource CefrLevelToColorConverter}}"
                                                     CornerRadius="10">
                                                 <TextBlock HorizontalAlignment="Center"
                                                            VerticalAlignment="Center"
