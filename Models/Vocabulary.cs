@@ -31,7 +31,7 @@ namespace Bingoly.Models
         public string? Note { get; set; }
 
         [Required]
-        public DateTime CreatedDate { get; set; } = DateTime.Today;
+        public DateTime CreatedDate { get; set; } = DateTime.Now;
 
         public bool IsFavorite { get; set; } = false;
 
