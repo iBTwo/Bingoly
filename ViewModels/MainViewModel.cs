@@ -9,14 +9,14 @@ namespace Bingoly.ViewModels
     public partial class MainViewModel : ObservableObject
     {
         [ObservableProperty]
-        private ObservableObject? currentViewModel;
+        private ObservableObject? currentViewModel = App.Builder.GetRequiredService<StatisticsViewModel>();
 
         [ObservableProperty]
         private string? selectedMenu;
 
         public MainViewModel()
         {
-            StatisticsView();
+
         }
 
         [RelayCommand]
