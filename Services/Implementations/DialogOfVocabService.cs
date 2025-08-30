@@ -84,7 +84,7 @@ namespace Bingoly.Services.Implementations
 
 
         // function to get color by type of word
-        private static string GetColorBy_TypeOfWord(VocabularyType type) => type switch
+        private string GetColorBy_TypeOfWord(VocabularyType type) => type switch
         {
             VocabularyType.Noun => "#0074D9",
             VocabularyType.Verb => "#0E8D1C",
