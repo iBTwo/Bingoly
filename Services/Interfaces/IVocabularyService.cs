@@ -1,0 +1,9 @@
+﻿using Bingoly.Assets;
+
+namespace Bingoly.Services.Interfaces
+{
+    public interface IVocabularyService
+    {
+        Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take);
+    }
+}
