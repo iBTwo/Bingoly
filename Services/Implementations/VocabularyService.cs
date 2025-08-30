@@ -18,10 +18,10 @@ namespace Bingoly.Services.Implementations
         public async Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take)
         {
             var data = await _Context.Vocabularies.AsNoTracking()
-                                              .OrderByDescending(xuanly => xuanly.CreatedDate)
-                                              .Skip(skip)
-                                              .Take(take)
-                                              .ToListAsync();
+                                                  .OrderByDescending(xuanly => xuanly.CreatedDate)
+                                                  .Skip(skip)
+                                                  .Take(take)
+                                                  .ToListAsync();
 
             return data.Select(xuanly => new VocabularyItemDTO
             {
