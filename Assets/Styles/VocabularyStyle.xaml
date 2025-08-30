@@ -254,7 +254,7 @@
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="ListViewItem">
-                                <Grid Background="#223043">
+                                <Grid x:Name="ItemList" Background="#223043">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="5" />
                                         <ColumnDefinition Width="180" />
@@ -400,6 +400,18 @@
                                                    Text="{Binding TotalStudyCount, StringFormat={}{0} lần}" />
                                     </StackPanel>
                                 </Grid>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="ItemList" Property="Background">
+                                            <Setter.Value>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Offset="0.0" Color="#0A3D82" />
+                                                    <GradientStop Offset="1.0" Color="#031D45" />
+                                                </LinearGradientBrush>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
                             </ControlTemplate>
                         </Setter.Value>
                     </Setter>
