@@ -296,8 +296,8 @@ namespace Bingoly.Services.Implementations
                     VietnameseWord = vietnameseWord,
                     Pronunciation = string.IsNullOrWhiteSpace(pronunciation) ? "unknown" : pronunciation,
                     CategoryId = categoryId,
-                    CefrLevel = cefr ?? "unknown",
-                    WordType = typeOfWords ?? "unknown",
+                    CefrLevel = cefr ?? "-",
+                    WordType = string.IsNullOrWhiteSpace(typeOfWords) ? "-" : typeOfWords,
                     Note = note
                 };
                 _context.Vocabularies.Add(newvocabulary);
