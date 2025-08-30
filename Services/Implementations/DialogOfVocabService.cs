@@ -294,10 +294,10 @@ namespace Bingoly.Services.Implementations
                 {
                     EnglishWord = englishWord,
                     VietnameseWord = vietnameseWord,
-                    Pronunciation = pronunciation,
+                    Pronunciation = string.IsNullOrWhiteSpace(pronunciation) ? "unknown" : pronunciation,
                     CategoryId = categoryId,
-                    CefrLevel = cefr,
-                    WordType = typeOfWords,
+                    CefrLevel = cefr ?? "unknown",
+                    WordType = typeOfWords ?? "unknown",
                     Note = note
                 };
                 _context.Vocabularies.Add(newvocabulary);
