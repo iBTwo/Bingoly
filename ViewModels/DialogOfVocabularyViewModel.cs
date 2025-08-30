@@ -82,7 +82,8 @@ namespace Bingoly.ViewModels
         }
 
 
-        public async void Get_Pronunciation_TypeOfWord_CEFR()
+        [RelayCommand]
+        private async Task Get_Pronunciation_TypeOfWord_CEFR()
         {
             System.Diagnostics.Debug.WriteLine("call api ....");
             EnglishWord = EnglishWord.Trim();
