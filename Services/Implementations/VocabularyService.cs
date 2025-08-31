@@ -33,7 +33,8 @@ namespace Bingoly.Services.Implementations
                 CefrLevel = xuanly.CefrLevel,
                 CorrectCount = xuanly.CorrectCount,
                 WrongCount = xuanly.WrongCount,
-                TotalStudyCount = xuanly.TotalStudyCount
+                TotalStudyCount = xuanly.TotalStudyCount,
+                IsFavorite = xuanly.IsFavorite
             });
         }
 

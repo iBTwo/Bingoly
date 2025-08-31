@@ -11,6 +11,7 @@
         public int CorrectCount { get; set; }
         public int WrongCount { get; set; }
         public int TotalStudyCount { get; set; }
+        public bool IsFavorite { get; set; }
 
         private static readonly Dictionary<string, string> TypeMap = new()
         {
