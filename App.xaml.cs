@@ -39,14 +39,15 @@ namespace Bingoly
 
             // Đăng ký các menu ViewModels
             services.AddSingleton<MainViewModel>();
-            services.AddTransient<VocabularyViewModel>();
-            services.AddTransient<PracticeViewModel>();
-            services.AddTransient<StatisticsViewModel>();
+            services.AddSingleton<VocabularyViewModel>();
+            services.AddSingleton<PracticeViewModel>();
+            services.AddSingleton<StatisticsViewModel>();
+            services.AddSingleton<IVocabularyService, VocabularyService>();
 
-            services.AddTransient<IShowDialogService, ShowDialogService>();
+            services.AddSingleton<IShowDialogService, ShowDialogService>();
             services.AddTransient<IDialogOfVocabService, DialogOfVocabService>();
             services.AddTransient<ICategoryService, CategoryService>();
-            services.AddTransient<IVocabularyService, VocabularyService>();
+
             services.AddSingleton<IVoiceService, VoiceService>();
 
         }
