@@ -9,6 +9,7 @@ namespace Bingoly.ViewModels
     {
         private readonly IShowDialogService _showDialogService;
         private readonly IVocabularyService _vocabularyService;
+        private readonly IVoiceService _voiceService;
 
         [ObservableProperty]
         private DialogOfVocabularyViewModel? dialogOfVocabularyViewModel;
@@ -21,12 +22,13 @@ namespace Bingoly.ViewModels
         private bool hasMoreData = true;
 
 
-        public VocabularyViewModel(IShowDialogService showDialogService, IVocabularyService vocabularyService)
+        public VocabularyViewModel(IShowDialogService showDialogService, IVocabularyService vocabularyService, IVoiceService voiceService)
         {
             System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 created_111111111111111111111111111");
 
             _showDialogService = showDialogService;
             _vocabularyService = vocabularyService;
+            _voiceService = voiceService;
         }
 
         ~VocabularyViewModel()
@@ -38,6 +40,12 @@ namespace Bingoly.ViewModels
         private void OpenDialogVocab()
         {
             DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/plus.png", "Thêm từ vựng", () => DialogOfVocabularyViewModel = null);
+        }
+
+        [RelayCommand]
+        private void Sound(string englishWord)
+        {
+            _voiceService.SpeakText(englishWord);
         }
 
         [RelayCommand]
