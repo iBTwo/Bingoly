@@ -187,10 +187,9 @@ namespace Bingoly.ViewModels
 
         partial void OnSearchTextChanged(string? value)
         {
-
             _debounce?.Cancel();
+            _debounce?.Dispose();
             _debounce = new CancellationTokenSource();
-
 
             _ = DebounceSearchText(value, _debounce.Token);
         }
