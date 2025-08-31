@@ -372,12 +372,102 @@
                                         <StackPanel Height="30"
                                                     Margin="0,6,0,0"
                                                     Orientation="Horizontal">
-                                            <Image Width="30"
+                                            <Image x:Name="SoundImage"
+                                                   Width="30"
                                                    Height="25"
                                                    Margin="20,0,0,0"
                                                    Cursor="Hand"
                                                    RenderOptions.BitmapScalingMode="Fant"
-                                                   Source="/Assets/Images/Sound.png" />
+                                                   RenderTransformOrigin="0.5,0.5"
+                                                   Source="/Assets/Images/Sound.png">
+                                                <Image.RenderTransform>
+                                                    <ScaleTransform x:Name="SoundScaleTransform" ScaleX="1" ScaleY="1" />
+                                                </Image.RenderTransform>
+                                                <Image.InputBindings>
+                                                    <MouseBinding Command="{Binding DataContext.SoundCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                                  CommandParameter="{Binding EnglishWord}"
+                                                                  MouseAction="LeftClick" />
+                                                </Image.InputBindings>
+                                                <Image.Triggers>
+                                                    <EventTrigger RoutedEvent="MouseLeftButtonDown">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <!--  Scale down animation  -->
+                                                                <DoubleAnimation Storyboard.TargetName="SoundScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleX"
+                                                                                 To="0.85"
+                                                                                 Duration="0:0:0.1" />
+                                                                <DoubleAnimation Storyboard.TargetName="SoundScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleY"
+                                                                                 To="0.85"
+                                                                                 Duration="0:0:0.1" />
+                                                                <!--  Opacity effect  -->
+                                                                <DoubleAnimation Storyboard.TargetName="SoundImage"
+                                                                                 Storyboard.TargetProperty="Opacity"
+                                                                                 To="0.7"
+                                                                                 Duration="0:0:0.1" />
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                    <EventTrigger RoutedEvent="MouseLeftButtonUp">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <!--  Scale back to normal  -->
+                                                                <DoubleAnimation Storyboard.TargetName="SoundScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleX"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.15">
+                                                                    <DoubleAnimation.EasingFunction>
+                                                                        <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                                                                    </DoubleAnimation.EasingFunction>
+                                                                </DoubleAnimation>
+                                                                <DoubleAnimation Storyboard.TargetName="SoundScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleY"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.15">
+                                                                    <DoubleAnimation.EasingFunction>
+                                                                        <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                                                                    </DoubleAnimation.EasingFunction>
+                                                                </DoubleAnimation>
+                                                                <!--  Restore opacity  -->
+                                                                <DoubleAnimation Storyboard.TargetName="SoundImage"
+                                                                                 Storyboard.TargetProperty="Opacity"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.15" />
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                    <!--  Hover effect  -->
+                                                    <EventTrigger RoutedEvent="MouseEnter">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <DoubleAnimation Storyboard.TargetName="SoundScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleX"
+                                                                                 To="1.1"
+                                                                                 Duration="0:0:0.2" />
+                                                                <DoubleAnimation Storyboard.TargetName="SoundScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleY"
+                                                                                 To="1.1"
+                                                                                 Duration="0:0:0.2" />
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                    <EventTrigger RoutedEvent="MouseLeave">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <DoubleAnimation Storyboard.TargetName="SoundScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleX"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.2" />
+                                                                <DoubleAnimation Storyboard.TargetName="SoundScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleY"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.2" />
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Image.Triggers>
+                                            </Image>
                                             <Image Width="25"
                                                    Height="25"
                                                    Margin="10,-2,0,0"
