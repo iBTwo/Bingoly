@@ -6,6 +6,7 @@
 
     <converters:CefrLevelToColorConverter x:Key="CefrLevelToColorConverter" />
     <converters:WordTypeToColorConverter x:Key="WordTypeToColorConverter" />
+    <converters:IsFavoriteToImageConverter x:Key="IsFavoriteToImageConverter" />
 
     <!--  1  -->
     <Style x:Key="1" TargetType="Border">
@@ -473,7 +474,7 @@
                                                    Margin="10,-2,0,0"
                                                    Cursor="Hand"
                                                    RenderOptions.BitmapScalingMode="Fant"
-                                                   Source="/Assets/Images/favorite_white_outline.png" />
+                                                   Source="{Binding IsFavorite, Converter={StaticResource IsFavoriteToImageConverter}}" />
                                             <Image Width="30"
                                                    Height="30"
                                                    Margin="10,-1,0,0"
