@@ -44,10 +44,10 @@ namespace Bingoly
             services.AddTransient<StatisticsViewModel>();
 
             services.AddTransient<IShowDialogService, ShowDialogService>();
-
             services.AddTransient<IDialogOfVocabService, DialogOfVocabService>();
             services.AddTransient<ICategoryService, CategoryService>();
             services.AddTransient<IVocabularyService, VocabularyService>();
+            services.AddSingleton<IVoiceService, VoiceService>();
 
         }
     }
