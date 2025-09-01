@@ -38,5 +38,24 @@ namespace Bingoly.Services.Implementations
             });
         }
 
+        public async Task<bool?> UpdateFavoriteAsync(int vocabularyId, bool isFavorite)
+        {
+            try
+            {
+                var vocabulary = await _Context.Vocabularies.FindAsync(vocabularyId);
+                if (vocabulary != null)
+                {
+                    vocabulary.IsFavorite = !isFavorite;
+                    await _Context.SaveChangesAsync();
+                    return vocabulary.IsFavorite;
+                }
+                return null;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
     }
 }

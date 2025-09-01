@@ -480,6 +480,11 @@
                                                 <Image.RenderTransform>
                                                     <ScaleTransform x:Name="FavoriteScaleTransform" ScaleX="1" ScaleY="1" />
                                                 </Image.RenderTransform>
+                                                <Image.InputBindings>
+                                                    <MouseBinding Command="{Binding DataContext.FavoriteCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                                  CommandParameter="{Binding}"
+                                                                  MouseAction="LeftClick" />
+                                                </Image.InputBindings>
                                                 <Image.Triggers>
                                                     <EventTrigger RoutedEvent="MouseLeftButtonDown">
                                                         <BeginStoryboard>

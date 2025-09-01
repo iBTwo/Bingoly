@@ -1,6 +1,8 @@
-﻿namespace Bingoly.Assets
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+
+namespace Bingoly.Assets
 {
-    public class VocabularyItemDTO
+    public partial class VocabularyItemDTO : ObservableObject
     {
         public int VocabularyId { get; set; }
         public string? EnglishWord { get; set; }
@@ -11,7 +13,8 @@
         public int CorrectCount { get; set; }
         public int WrongCount { get; set; }
         public int TotalStudyCount { get; set; }
-        public bool IsFavorite { get; set; }
+        [ObservableProperty]
+        private bool isFavorite;
 
         private static readonly Dictionary<string, string> TypeMap = new()
         {

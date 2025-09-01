@@ -43,6 +43,16 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
+        private async Task Favorite(VocabularyItemDTO item)
+        {
+            var result = await _vocabularyService.UpdateFavoriteAsync(item.VocabularyId, item.IsFavorite);
+            if (result.HasValue)
+            {
+                item.IsFavorite = result.Value;
+            }
+        }
+
+        [RelayCommand]
         private void Sound(string englishWord)
         {
             _voiceService.SpeakText(englishWord);
