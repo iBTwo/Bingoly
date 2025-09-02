@@ -1,6 +1,7 @@
 ﻿<UserControl x:Class="Bingoly.Views.VocabularyView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:Bingoly.Converters"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -15,6 +16,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Assets/Styles/VocabularyStyle.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -113,7 +115,21 @@
 
                 </Border>
 
-                <ScrollViewer Grid.Row="1" Style="{StaticResource 53}">
+                <!--  Chưa chọn từ vựng  -->
+                <DockPanel Grid.Row="1" Visibility="{Binding VocabularyDetail, Converter={StaticResource NullToVisibilityConverter}, ConverterParameter=xuanly}">
+                    <!--  Student reading book xaml  -->
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <ContentPresenter ContentTemplate="{StaticResource 55}" />
+                        <TextBlock Style="{StaticResource 56}" Text="Chưa chọn từ vựng" />
+                        <TextBlock Style="{StaticResource 57}" Text="Nhấn vào icon màu vàng  ở danh sách để xem chi tiết và thông tin học." />
+                    </StackPanel>
+
+                </DockPanel>
+
+                <!--  Đã chọn từ vựng  -->
+                <ScrollViewer Grid.Row="1"
+                              Style="{StaticResource 53}"
+                              Visibility="{Binding VocabularyDetail, Converter={StaticResource NullToVisibilityConverter}}">
                     <StackPanel>
 
                         <TextBlock Style="{StaticResource 23}" Text="{Binding VocabularyDetail.EnglishWord}" />

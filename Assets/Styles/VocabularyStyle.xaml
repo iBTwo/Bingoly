@@ -698,6 +698,7 @@
         <Setter Property="BorderBrush" Value="#A2B3CC" />
         <Setter Property="BorderThickness" Value="1.5" />
         <Setter Property="CornerRadius" Value="15" />
+        <Setter Property="Background" Value="#80223043" />
     </Style>
 
     <!--  17  -->
@@ -1263,7 +1264,7 @@
     <DataTemplate x:Key="55">
         <Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                  Width="220"
-                 Margin="30,0,0,0"
+                 Margin="25,0,0,0"
                  HorizontalAlignment="Left"
                  Stretch="Uniform">
             <Canvas Name="svg24"
@@ -1356,5 +1357,25 @@
         </Viewbox>
 
     </DataTemplate>
+
+    <!--  56  -->
+    <Style x:Key="56" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#9CA3AF" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Margin" Value="20" />
+    </Style>
+
+    <!--  57  -->
+    <Style x:Key="57" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#9CA3AF" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="20,0" />
+    </Style>
 
 </ResourceDictionary>
