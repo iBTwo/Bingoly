@@ -227,8 +227,6 @@
                                         <TextBlock Style="{StaticResource 47}" Text="{Binding VocabularyDetail.CorrectCount}" />
                                         <TextBlock Style="{StaticResource 48}" Text="Lần" />
                                     </StackPanel>
-
-
                                 </Border>
 
                                 <Border Style="{StaticResource 45}">
