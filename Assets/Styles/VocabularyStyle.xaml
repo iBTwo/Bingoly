@@ -390,7 +390,7 @@
                                                                   MouseAction="LeftClick" />
                                                 </Image.InputBindings>
                                                 <Image.Triggers>
-                                                    <EventTrigger RoutedEvent="MouseLeftButtonDown">
+                                                    <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
                                                         <BeginStoryboard>
                                                             <Storyboard>
                                                                 <!--  Scale down animation  -->
@@ -410,7 +410,7 @@
                                                             </Storyboard>
                                                         </BeginStoryboard>
                                                     </EventTrigger>
-                                                    <EventTrigger RoutedEvent="MouseLeftButtonUp">
+                                                    <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
                                                         <BeginStoryboard>
                                                             <Storyboard>
                                                                 <!--  Scale back to normal  -->
@@ -486,7 +486,7 @@
                                                                   MouseAction="LeftClick" />
                                                 </Image.InputBindings>
                                                 <Image.Triggers>
-                                                    <EventTrigger RoutedEvent="MouseLeftButtonDown">
+                                                    <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
                                                         <BeginStoryboard>
                                                             <Storyboard>
                                                                 <!--  Scale down animation  -->
@@ -506,7 +506,7 @@
                                                             </Storyboard>
                                                         </BeginStoryboard>
                                                     </EventTrigger>
-                                                    <EventTrigger RoutedEvent="MouseLeftButtonUp">
+                                                    <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
                                                         <BeginStoryboard>
                                                             <Storyboard>
                                                                 <!--  Scale back to normal  -->
@@ -565,17 +565,101 @@
                                                     </EventTrigger>
                                                 </Image.Triggers>
                                             </Image>
-                                            <Image Width="30"
+                                            <Image x:Name="DetailImage"
+                                                   Width="30"
                                                    Height="30"
                                                    Margin="10,-1,0,0"
                                                    Cursor="Hand"
                                                    RenderOptions.BitmapScalingMode="Fant"
+                                                   RenderTransformOrigin="0.5,0.5"
                                                    Source="/Assets/Images/Detail.png">
+                                                <Image.RenderTransform>
+                                                    <ScaleTransform x:Name="DetailScaleTransform" ScaleX="1" ScaleY="1" />
+                                                </Image.RenderTransform>
                                                 <Image.InputBindings>
                                                     <MouseBinding Command="{Binding DataContext.DetailCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
                                                                   CommandParameter="{Binding VocabularyId}"
                                                                   MouseAction="LeftClick" />
                                                 </Image.InputBindings>
+                                                <Image.Triggers>
+                                                    <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <!--  Scale down animation  -->
+                                                                <DoubleAnimation Storyboard.TargetName="DetailScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleX"
+                                                                                 To="0.85"
+                                                                                 Duration="0:0:0.1" />
+                                                                <DoubleAnimation Storyboard.TargetName="DetailScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleY"
+                                                                                 To="0.85"
+                                                                                 Duration="0:0:0.1" />
+                                                                <!--  Opacity effect  -->
+                                                                <DoubleAnimation Storyboard.TargetName="DetailImage"
+                                                                                 Storyboard.TargetProperty="Opacity"
+                                                                                 To="0.7"
+                                                                                 Duration="0:0:0.1" />
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                    <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <!--  Scale back to normal  -->
+                                                                <DoubleAnimation Storyboard.TargetName="DetailScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleX"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.15">
+                                                                    <DoubleAnimation.EasingFunction>
+                                                                        <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                                                                    </DoubleAnimation.EasingFunction>
+                                                                </DoubleAnimation>
+                                                                <DoubleAnimation Storyboard.TargetName="DetailScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleY"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.15">
+                                                                    <DoubleAnimation.EasingFunction>
+                                                                        <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                                                                    </DoubleAnimation.EasingFunction>
+                                                                </DoubleAnimation>
+                                                                <!--  Restore opacity  -->
+                                                                <DoubleAnimation Storyboard.TargetName="DetailImage"
+                                                                                 Storyboard.TargetProperty="Opacity"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.15" />
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                    <!--  Hover effect  -->
+                                                    <EventTrigger RoutedEvent="MouseEnter">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <DoubleAnimation Storyboard.TargetName="DetailScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleX"
+                                                                                 To="1.1"
+                                                                                 Duration="0:0:0.2" />
+                                                                <DoubleAnimation Storyboard.TargetName="DetailScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleY"
+                                                                                 To="1.1"
+                                                                                 Duration="0:0:0.2" />
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                    <EventTrigger RoutedEvent="MouseLeave">
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <DoubleAnimation Storyboard.TargetName="DetailScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleX"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.2" />
+                                                                <DoubleAnimation Storyboard.TargetName="DetailScaleTransform"
+                                                                                 Storyboard.TargetProperty="ScaleY"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.2" />
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Image.Triggers>
                                             </Image>
                                         </StackPanel>
                                         <TextBlock Margin="0,5.5,12,0"
@@ -730,7 +814,7 @@
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="#016DFF" />
             </Trigger>
-            <EventTrigger RoutedEvent="MouseLeftButtonDown">
+            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
                 <BeginStoryboard>
                     <Storyboard>
                         <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
@@ -742,7 +826,7 @@
                     </Storyboard>
                 </BeginStoryboard>
             </EventTrigger>
-            <EventTrigger RoutedEvent="MouseLeftButtonUp">
+            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
                 <BeginStoryboard>
                     <Storyboard>
                         <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
@@ -813,7 +897,7 @@
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="#F59E0B" />
             </Trigger>
-            <EventTrigger RoutedEvent="MouseLeftButtonDown">
+            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
                 <BeginStoryboard>
                     <Storyboard>
                         <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
@@ -825,7 +909,7 @@
                     </Storyboard>
                 </BeginStoryboard>
             </EventTrigger>
-            <EventTrigger RoutedEvent="MouseLeftButtonUp">
+            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
                 <BeginStoryboard>
                     <Storyboard>
                         <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
@@ -886,7 +970,7 @@
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="#820A0A" />
             </Trigger>
-            <EventTrigger RoutedEvent="MouseLeftButtonDown">
+            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
                 <BeginStoryboard>
                     <Storyboard>
                         <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
@@ -898,7 +982,7 @@
                     </Storyboard>
                 </BeginStoryboard>
             </EventTrigger>
-            <EventTrigger RoutedEvent="MouseLeftButtonUp">
+            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
                 <BeginStoryboard>
                     <Storyboard>
                         <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
