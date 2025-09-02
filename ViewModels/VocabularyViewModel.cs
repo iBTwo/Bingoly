@@ -80,6 +80,7 @@ namespace Bingoly.ViewModels
                        series.DataLabelsPosition = PolarLabelsPosition.ChartCenter;
                        series.InnerRadius = 75;
                        series.CornerRadius = 0;
+                       series.IsHoverable = false;
                    }),
            new GaugeItem(GaugeItem.Background, series =>
            {
