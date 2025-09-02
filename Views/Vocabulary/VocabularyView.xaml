@@ -102,14 +102,15 @@
                 </Grid.RowDefinitions>
 
                 <Border Grid.Row="0" Style="{StaticResource 17}">
-                    <StackPanel Style="{StaticResource 18}">
+
+                    <DockPanel Style="{StaticResource 18}">
                         <TextBlock Style="{StaticResource 19}" Text="Chi tiết từ vựng" />
-                        <!--  Hiển thị nếu là từ yêu thích  -->
-                        <Image Style="{StaticResource 20}" />
+                        <Image Style="{StaticResource 20}" Visibility="{Binding VocabularyDetail.IsFavorite, Converter={StaticResource BooleanToVisibilityConverter}}" />
                         <Border Style="{StaticResource 21}">
                             <Image Style="{StaticResource 22}" />
                         </Border>
-                    </StackPanel>
+                    </DockPanel>
+
                 </Border>
 
                 <ScrollViewer Grid.Row="1" Style="{StaticResource 53}">

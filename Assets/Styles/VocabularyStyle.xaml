@@ -7,6 +7,7 @@
     <converters:CefrLevelToColorConverter x:Key="CefrLevelToColorConverter" />
     <converters:WordTypeToColorConverter x:Key="WordTypeToColorConverter" />
     <converters:IsFavoriteToImageConverter x:Key="IsFavoriteToImageConverter" />
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
 
     <!--  1  -->
     <Style x:Key="1" TargetType="Border">
@@ -716,8 +717,7 @@
     </Style>
 
     <!--  18  -->
-    <Style x:Key="18" TargetType="StackPanel">
-        <Setter Property="Orientation" Value="Horizontal" />
+    <Style x:Key="18" TargetType="DockPanel">
         <Setter Property="Margin" Value="15" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
@@ -748,6 +748,7 @@
         <Setter Property="BorderBrush" Value="#EF4444" />
         <Setter Property="Background" Value="#33EF4444" />
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
     </Style>
 
     <!--  22  -->
