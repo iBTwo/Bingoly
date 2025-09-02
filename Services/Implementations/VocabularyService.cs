@@ -57,5 +57,39 @@ namespace Bingoly.Services.Implementations
             }
         }
 
+        public async Task<VocabularyItemDetailDTO?> GetVocabularyByIdAsync(int vocabularyId)
+        {
+            try
+            {
+                var vocabulary = await _Context.Vocabularies.Include(xuanly => xuanly.Category).AsNoTracking().FirstOrDefaultAsync(v => v.VocabularyId == vocabularyId);
+                if (vocabulary != null)
+                {
+                    return new VocabularyItemDetailDTO
+                    {
+                        VocabularyId = vocabulary.VocabularyId,
+                        EnglishWord = vocabulary.EnglishWord,
+                        VietnameseWord = vocabulary.VietnameseWord,
+                        Pronunciation = vocabulary.Pronunciation,
+                        WordType = vocabulary.WordType,
+                        CefrLevel = vocabulary.CefrLevel,
+                        Note = vocabulary.Note,
+                        CreatedDate = vocabulary.CreatedDate,
+                        IsFavorite = vocabulary.IsFavorite,
+                        CorrectCount = vocabulary.CorrectCount,
+                        WrongCount = vocabulary.WrongCount,
+                        TotalStudyCount = vocabulary.TotalStudyCount,
+                        Proficient = vocabulary.Proficient,
+                        CategoryId = vocabulary.CategoryId,
+                        CategoryName = vocabulary.Category?.CategoryName ?? "Unknown"
+                    };
+                }
+                return null;
+            }
+            catch
+            {
+                System.Diagnostics.Debug.WriteLine("Error retrieving vocabulary by ID.");
+                return null;
+            }
+        }
     }
 }

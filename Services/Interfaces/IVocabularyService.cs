@@ -6,6 +6,7 @@ namespace Bingoly.Services.Interfaces
     {
         Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take);
         Task<bool?> UpdateFavoriteAsync(int vocabularyId, bool isFavorite);
+        Task<VocabularyItemDetailDTO?> GetVocabularyByIdAsync(int vocabularyId);
 
     }
 }
