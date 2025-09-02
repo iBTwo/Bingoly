@@ -2,6 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:views="clr-namespace:Bingoly.Views"
              xmlns:vm="clr-namespace:Bingoly.ViewModels"
@@ -93,12 +94,149 @@
         </Border>
 
         <!--  Chi tiết từ vựng  -->
-        <Border Grid.Column="3"
-                Margin="0,14"
-                BorderBrush="#A2B3CC"
-                BorderThickness="1"
-                CornerRadius="15">
+        <Border Grid.Column="3" Style="{StaticResource 16}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
+                <Border Grid.Row="0" Style="{StaticResource 17}">
+                    <StackPanel Style="{StaticResource 18}">
+                        <TextBlock Style="{StaticResource 19}" Text="Chi tiết từ vựng" />
+                        <!--  Hiển thị nếu là từ yêu thích  -->
+                        <Image Style="{StaticResource 20}" />
+                        <Border Style="{StaticResource 21}">
+                            <Image Style="{StaticResource 22}" />
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <ScrollViewer Grid.Row="1" Style="{StaticResource 53}">
+                    <StackPanel>
+
+                        <TextBlock Style="{StaticResource 23}" Text="{Binding VocabularyDetail.EnglishWord}" />
+                        <TextBlock Style="{StaticResource 24}" Text="{Binding VocabularyDetail.Pronunciation}" />
+                        <TextBlock Style="{StaticResource 25}" Text="{Binding VocabularyDetail.VietnameseWord}" />
+
+                        <StackPanel Style="{StaticResource 26}">
+                            <Border Style="{StaticResource 27}">
+                                <TextBlock Style="{StaticResource 28}" Text="Phát âm" />
+                            </Border>
+                            <Border Style="{StaticResource 29}">
+                                <TextBlock Style="{StaticResource 28}" Text="Chỉnh sửa" />
+                            </Border>
+                            <Border Style="{StaticResource 30}">
+                                <TextBlock Style="{StaticResource 28}" Text="Xóa từ" />
+                            </Border>
+                        </StackPanel>
+
+                        <Border Style="{StaticResource 31}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Style="{StaticResource 32}" />
+                                <TextBlock Style="{StaticResource 33}" Text="Loại từ:" />
+                                <ItemsControl ItemsSource="{Binding VocabularyDetail.WordTypeArray}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Width="40"
+                                                    Height="19"
+                                                    Margin="0,0,5,0"
+                                                    Background="{Binding Converter={StaticResource WordTypeToColorConverter}}"
+                                                    CornerRadius="10">
+                                                <TextBlock Style="{StaticResource 40}" Text="{Binding}" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource 31}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Style="{StaticResource 32}" />
+                                <TextBlock Style="{StaticResource 33}" Text="CEFR:" />
+                                <Border Style="{StaticResource 35}">
+                                    <TextBlock Style="{StaticResource 36}" Text="{Binding VocabularyDetail.CefrLevel}" />
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource 31}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Style="{StaticResource 32}" />
+                                <TextBlock Style="{StaticResource 33}" Text="Thể loại:" />
+                                <TextBlock Style="{StaticResource 34}" Text="{Binding VocabularyDetail.CategoryName}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource 37}">
+                            <Grid>
+                                <TextBlock Style="{StaticResource 38}" Text="Tiến độ" />
+                                <TextBlock Style="{StaticResource 39}" Text="{Binding VocabularyDetail.CreatedDate, StringFormat='{}{0:d/M/yyyy}'}" />
+
+                                <lvc:PieChart x:Name="PieChart"
+                                              Width="150"
+                                              Height="150"
+                                              Margin="0,20,0,0"
+                                              VerticalAlignment="Top"
+                                              InitialRotation="-225"
+                                              MaxAngle="270"
+                                              MaxValue="100"
+                                              MinValue="0"
+                                              Series="{Binding Series}" />
+
+                                <TextBlock Style="{StaticResource 41}" Text="Thành thạo" />
+
+                                <StackPanel Style="{StaticResource 52}">
+
+                                    <Border Style="{StaticResource 43}">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource 46}" Text="Luyện tập" />
+                                            <TextBlock Style="{StaticResource 47}" Text="{Binding VocabularyDetail.TotalStudyCount}" />
+                                            <TextBlock Style="{StaticResource 48}" Text="Lần" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Style="{StaticResource 44}">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource 46}" Text="Đúng" />
+                                            <TextBlock Style="{StaticResource 47}" Text="{Binding VocabularyDetail.CorrectCount}" />
+                                            <TextBlock Style="{StaticResource 48}" Text="Lần" />
+                                        </StackPanel>
+
+
+                                    </Border>
+
+                                    <Border Style="{StaticResource 45}">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource 46}" Text="Sai" />
+                                            <TextBlock Style="{StaticResource 47}" Text="{Binding VocabularyDetail.WrongCount}" />
+                                            <TextBlock Style="{StaticResource 48}" Text="Lần" />
+                                        </StackPanel>
+                                    </Border>
+
+                                </StackPanel>
+
+
+                            </Grid>
+                        </Border>
+
+                        <StackPanel Margin="10,5" Orientation="Horizontal">
+                            <Image Style="{StaticResource 49}" />
+                            <TextBlock Style="{StaticResource 50}" Text="Ghi chú" />
+                        </StackPanel>
+
+                        <TextBlock Style="{StaticResource 51}" Text="{Binding VocabularyDetail.Note}" />
+
+                    </StackPanel>
+
+                </ScrollViewer>
+            </Grid>
         </Border>
 
         <!--  Hiển thị dialog  -->

@@ -570,7 +570,13 @@
                                                    Margin="10,-1,0,0"
                                                    Cursor="Hand"
                                                    RenderOptions.BitmapScalingMode="Fant"
-                                                   Source="/Assets/Images/Detail.png" />
+                                                   Source="/Assets/Images/Detail.png">
+                                                <Image.InputBindings>
+                                                    <MouseBinding Command="{Binding DataContext.DetailCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                                  CommandParameter="{Binding VocabularyId}"
+                                                                  MouseAction="LeftClick" />
+                                                </Image.InputBindings>
+                                            </Image>
                                         </StackPanel>
                                         <TextBlock Margin="0,5.5,12,0"
                                                    HorizontalAlignment="Right"
@@ -599,6 +605,564 @@
                 </Style>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!--  16  -->
+    <Style x:Key="16" TargetType="Border">
+        <Setter Property="Margin" Value="0,14" />
+        <Setter Property="BorderBrush" Value="#A2B3CC" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="15" />
+    </Style>
+
+    <!--  17  -->
+    <Style x:Key="17" TargetType="Border">
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0.0" Color="#0A3D82" />
+                    <GradientStop Offset="1.0" Color="#031D45" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Height" Value="66" />
+        <Setter Property="CornerRadius" Value="15,15,0,0" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="BorderBrush" Value="#A2B3CC" />
+    </Style>
+
+    <!--  18  -->
+    <Style x:Key="18" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Margin" Value="15" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!--  19  -->
+    <Style x:Key="19" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Margin" Value="0,0,32,0" />
+    </Style>
+
+    <!--  20  -->
+    <Style x:Key="20" TargetType="Image">
+        <Setter Property="Width" Value="30" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
+        <Setter Property="Source" Value="/Assets/Images/bookmark.png" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+    </Style>
+
+    <!--  21  -->
+    <Style x:Key="21" TargetType="Border">
+        <Setter Property="Width" Value="30" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#EF4444" />
+        <Setter Property="Background" Value="#33EF4444" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <!--  22  -->
+    <Style x:Key="22" TargetType="Image">
+        <Setter Property="Width" Value="15" />
+        <Setter Property="Height" Value="15" />
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
+        <Setter Property="Source" Value="/Assets/Images/turn-off.png" />
+    </Style>
+
+    <!--  23  -->
+    <Style x:Key="23" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="Margin" Value="10,12,10,6" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!--  24  -->
+    <Style x:Key="24" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Foreground" Value="#9CA3AF" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="10,0" />
+    </Style>
+
+    <!--  25  -->
+    <Style x:Key="25" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="10,6,10,0" />
+    </Style>
+
+    <!--  26  -->
+    <Style x:Key="26" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Margin" Value="0,13,0,16" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+
+    </Style>
+
+    <!--  27  -->
+    <Style x:Key="27" TargetType="Border">
+        <Setter Property="BorderThickness" Value="1.3" />
+        <Setter Property="BorderBrush" Value="#016DFF" />
+        <Setter Property="Background" Value="#33016DFF" />
+        <Setter Property="CornerRadius" Value="15" />
+        <Setter Property="Width" Value="80" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <ScaleTransform CenterX="40" CenterY="18" ScaleX="1" ScaleY="1" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#016DFF" />
+            </Trigger>
+            <EventTrigger RoutedEvent="MouseLeftButtonDown">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="0.9"
+                                         Duration="0:0:0.1" />
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="0.9"
+                                         Duration="0:0:0.1" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="MouseLeftButtonUp">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="1.0"
+                                         Duration="0:0:0.15">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="1.0"
+                                         Duration="0:0:0.15">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="MouseLeave">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="1.0"
+                                         Duration="0:0:0.15">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="1.0"
+                                         Duration="0:0:0.15">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  28  -->
+    <Style x:Key="28" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <!--  29  -->
+    <Style x:Key="29" TargetType="Border">
+        <Setter Property="BorderThickness" Value="1.3" />
+        <Setter Property="BorderBrush" Value="#F59E0B" />
+        <Setter Property="Background" Value="#33F59E0B" />
+        <Setter Property="CornerRadius" Value="15" />
+        <Setter Property="Width" Value="80" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Margin" Value="11,0,12,0" />
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <ScaleTransform CenterX="40" CenterY="18" ScaleX="1" ScaleY="1" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#F59E0B" />
+            </Trigger>
+            <EventTrigger RoutedEvent="MouseLeftButtonDown">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="0.9"
+                                         Duration="0:0:0.1" />
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="0.9"
+                                         Duration="0:0:0.1" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="MouseLeftButtonUp">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="1.0"
+                                         Duration="0:0:0.15">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="1.0"
+                                         Duration="0:0:0.15">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="MouseLeave">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="1.0"
+                                         Duration="0:0:0.15">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="1.0"
+                                         Duration="0:0:0.15">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  30  -->
+    <Style x:Key="30" TargetType="Border">
+        <Setter Property="BorderThickness" Value="1.3" />
+        <Setter Property="BorderBrush" Value="#820A0A" />
+        <Setter Property="Background" Value="#33820A0A" />
+        <Setter Property="CornerRadius" Value="15" />
+        <Setter Property="Width" Value="80" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <ScaleTransform CenterX="40" CenterY="18" ScaleX="1" ScaleY="1" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#820A0A" />
+            </Trigger>
+            <EventTrigger RoutedEvent="MouseLeftButtonDown">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="0.9"
+                                         Duration="0:0:0.1" />
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="0.9"
+                                         Duration="0:0:0.1" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="MouseLeftButtonUp">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="1.0"
+                                         Duration="0:0:0.15">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="1.0"
+                                         Duration="0:0:0.15">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="MouseLeave">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="1.0"
+                                         Duration="0:0:0.15">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="1.0"
+                                         Duration="0:0:0.15">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  31  -->
+    <Style x:Key="31" TargetType="Border">
+
+        <Setter Property="Height" Value="39" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#1362CE" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Margin" Value="10,0,10,6" />
+        <Setter Property="Background" Value="#33050505" />
+    </Style>
+
+    <!--  32  -->
+    <Style x:Key="32" TargetType="Border">
+        <Setter Property="Width" Value="10" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Background" Value="#1362CE" />
+        <Setter Property="CornerRadius" Value="9,0,0,9" />
+    </Style>
+
+    <!--  33  -->
+    <Style x:Key="33" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="#A8D8FF" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="10,0" />
+    </Style>
+
+    <!--  34  -->
+    <Style x:Key="34" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!--  35  -->
+    <Style x:Key="35" TargetType="Border">
+        <Setter Property="Width" Value="35" />
+        <Setter Property="Height" Value="19" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Background" Value="{Binding VocabularyDetail.CefrLevel, Converter={StaticResource CefrLevelToColorConverter}}" />
+    </Style>
+
+    <!--  36  -->
+    <Style x:Key="36" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!--  37  -->
+    <Style x:Key="37" TargetType="Border">
+        <Setter Property="Margin" Value="10,6" />
+        <Setter Property="Height" Value="270" />
+        <Setter Property="BorderBrush" Value="#1362CE" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Background" Value="#33050505" />
+    </Style>
+
+    <!--  38  -->
+    <Style x:Key="38" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#A8D8FF" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Margin" Value="10" />
+    </Style>
+
+    <!--  39  -->
+    <Style x:Key="39"
+           BasedOn="{StaticResource 38}"
+           TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+
+    <!--  40  -->
+    <Style x:Key="40" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+
+    <!--  41  -->
+    <Style x:Key="41" TargetType="TextBlock">
+        <Setter Property="Margin" Value="0,25,0,0" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Regular" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+
+    <!--  42  -->
+    <Style x:Key="42" TargetType="Border">
+        <Setter Property="Height" Value="85" />
+        <Setter Property="Width" Value="85" />
+        <Setter Property="BorderThickness" Value="1.3" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+
+    <!--  43  -->
+    <Style x:Key="43"
+           BasedOn="{StaticResource 42}"
+           TargetType="Border">
+        <Setter Property="BorderBrush" Value="#1362CE" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Background" Value="#331362CE" />
+    </Style>
+
+    <!--  44  -->
+    <Style x:Key="44"
+           BasedOn="{StaticResource 42}"
+           TargetType="Border">
+        <Setter Property="BorderBrush" Value="#0F8618" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Background" Value="#330F8618" />
+        <Setter Property="Margin" Value="5,0" />
+    </Style>
+
+    <!--  45  -->
+    <Style x:Key="45"
+           BasedOn="{StaticResource 42}"
+           TargetType="Border">
+        <Setter Property="BorderBrush" Value="#860F0F" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Background" Value="#33860F0F" />
+    </Style>
+
+    <!--  46  -->
+    <Style x:Key="46" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="FontWeight" Value="Regular" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Margin" Value="0,9.5,0,0" />
+    </Style>
+
+    <!--  47  -->
+    <Style x:Key="47" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,3.5" />
+    </Style>
+
+    <!--  48  -->
+    <Style x:Key="48" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Regular" />
+    </Style>
+
+    <!--  49  -->
+    <Style x:Key="49" TargetType="Image">
+        <Setter Property="Margin" Value="10" />
+        <Setter Property="Source" Value="/Assets/Images/pin.png" />
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <!--  50  -->
+    <Style x:Key="50" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Margin" Value="5,0,0,0" />
+    </Style>
+
+    <!--  51  -->
+    <Style x:Key="51" TargetType="TextBlock">
+        <Setter Property="Margin" Value="10,0" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!--  52  -->
+    <Style x:Key="52" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,10" />
+    </Style>
+
+    <!--  53  -->
+    <Style x:Key="53" TargetType="ScrollViewer">
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+        <Style.Resources>
+            <Style TargetType="ScrollBar">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ScrollBar">
+                            <Track Name="PART_Track" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Rectangle Margin="2"
+                                                           Fill="#138DE4"
+                                                           RadiusX="6"
+                                                           RadiusY="6" />
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Style.Resources>
     </Style>
 
 </ResourceDictionary>

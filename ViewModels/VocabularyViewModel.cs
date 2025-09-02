@@ -2,6 +2,11 @@
 using Bingoly.Services.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using LiveChartsCore;
+using LiveChartsCore.Measure;
+using LiveChartsCore.SkiaSharpView.Extensions;
+using LiveChartsCore.SkiaSharpView.Painting;
+using SkiaSharp;
 using System.Collections.ObjectModel;
 namespace Bingoly.ViewModels
 {
@@ -21,6 +26,11 @@ namespace Bingoly.ViewModels
         private bool isLoading = false;
         private bool hasMoreData = true;
 
+        [ObservableProperty]
+        private VocabularyItemDetailDTO? vocabularyDetail;
+
+        [ObservableProperty]
+        private IEnumerable<ISeries>? series;
 
         public VocabularyViewModel(IShowDialogService showDialogService, IVocabularyService vocabularyService, IVoiceService voiceService)
         {
@@ -40,6 +50,42 @@ namespace Bingoly.ViewModels
         private void OpenDialogVocab()
         {
             DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/plus.png", "Thêm từ vựng", () => DialogOfVocabularyViewModel = null);
+        }
+
+        [RelayCommand]
+        private async Task Detail(int vocabularyId)
+        {
+            if (VocabularyDetail?.VocabularyId == vocabularyId)
+            {
+                System.Diagnostics.Debug.WriteLine("VocabularyDetail already loaded.");
+                return;
+            }
+            VocabularyDetail = await _vocabularyService.GetVocabularyByIdAsync(vocabularyId);
+            Series = GaugeGenerator.BuildSolidGauge(
+                   new GaugeItem(VocabularyDetail!.Proficient, series =>
+                   {
+                       series.Fill = new RadialGradientPaint(
+                       new SKColor[]
+                       {
+                            SKColor.Parse("#0CAF12"),
+                            SKColor.Parse("#04FF0C")
+                       });
+                       series.DataLabelsSize = 28;
+                       series.DataLabelsFormatter = point => $"{Math.Round(point.Coordinate.PrimaryValue)}%";
+                       series.DataLabelsPaint = new SolidColorPaint(SKColors.White)
+                       {
+                           SKTypeface = SKTypeface.FromFamilyName(null, SKFontStyle.Bold),
+                           IsAntialias = true
+                       };
+                       series.DataLabelsPosition = PolarLabelsPosition.ChartCenter;
+                       series.InnerRadius = 75;
+                       series.CornerRadius = 0;
+                   }),
+           new GaugeItem(GaugeItem.Background, series =>
+           {
+               series.InnerRadius = 75;
+               series.Fill = new SolidColorPaint(new SKColor(55, 65, 81, 100));
+           }));
         }
 
         [RelayCommand]
