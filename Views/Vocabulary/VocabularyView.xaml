@@ -107,7 +107,7 @@
 
                     <DockPanel Style="{StaticResource 18}">
                         <TextBlock Style="{StaticResource 19}" Text="Chi tiết từ vựng" />
-                        <Image Style="{StaticResource 20}" Visibility="{Binding VocabularyDetail.IsFavorite, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        <Image Style="{StaticResource 20}" Visibility="{Binding VocabularyDetail.IsFavorite, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}" />
                         <Border Style="{StaticResource 21}">
                             <Image Style="{StaticResource 22}" />
                             <Border.InputBindings>
