@@ -92,7 +92,7 @@ namespace Bingoly.ViewModels
            new GaugeItem(GaugeItem.Background, series =>
            {
                series.InnerRadius = 75;
-               series.Fill = new SolidColorPaint(new SKColor(55, 65, 81, 100));
+               series.Fill = new SolidColorPaint(SKColor.Parse("#374151"));
            }));
         }
 

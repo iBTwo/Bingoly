@@ -213,36 +213,31 @@
 
                                 <TextBlock Style="{StaticResource 41}" Text="Thành thạo" />
 
-                                <StackPanel Style="{StaticResource 52}">
+                                <Border Style="{StaticResource 43}">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource 46}" Text="Luyện tập" />
+                                        <TextBlock Style="{StaticResource 47}" Text="{Binding VocabularyDetail.TotalStudyCount}" />
+                                        <TextBlock Style="{StaticResource 48}" Text="Lần" />
+                                    </StackPanel>
+                                </Border>
 
-                                    <Border Style="{StaticResource 43}">
-                                        <StackPanel>
-                                            <TextBlock Style="{StaticResource 46}" Text="Luyện tập" />
-                                            <TextBlock Style="{StaticResource 47}" Text="{Binding VocabularyDetail.TotalStudyCount}" />
-                                            <TextBlock Style="{StaticResource 48}" Text="Lần" />
-                                        </StackPanel>
-                                    </Border>
-
-                                    <Border Style="{StaticResource 44}">
-                                        <StackPanel>
-                                            <TextBlock Style="{StaticResource 46}" Text="Đúng" />
-                                            <TextBlock Style="{StaticResource 47}" Text="{Binding VocabularyDetail.CorrectCount}" />
-                                            <TextBlock Style="{StaticResource 48}" Text="Lần" />
-                                        </StackPanel>
+                                <Border Style="{StaticResource 44}">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource 46}" Text="Đúng" />
+                                        <TextBlock Style="{StaticResource 47}" Text="{Binding VocabularyDetail.CorrectCount}" />
+                                        <TextBlock Style="{StaticResource 48}" Text="Lần" />
+                                    </StackPanel>
 
 
-                                    </Border>
+                                </Border>
 
-                                    <Border Style="{StaticResource 45}">
-                                        <StackPanel>
-                                            <TextBlock Style="{StaticResource 46}" Text="Sai" />
-                                            <TextBlock Style="{StaticResource 47}" Text="{Binding VocabularyDetail.WrongCount}" />
-                                            <TextBlock Style="{StaticResource 48}" Text="Lần" />
-                                        </StackPanel>
-                                    </Border>
-
-                                </StackPanel>
-
+                                <Border Style="{StaticResource 45}">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource 46}" Text="Sai" />
+                                        <TextBlock Style="{StaticResource 47}" Text="{Binding VocabularyDetail.WrongCount}" />
+                                        <TextBlock Style="{StaticResource 48}" Text="Lần" />
+                                    </StackPanel>
+                                </Border>
 
                             </Grid>
                         </Border>
