@@ -122,6 +122,11 @@
                         <StackPanel Style="{StaticResource 26}">
                             <Border Style="{StaticResource 27}">
                                 <TextBlock Style="{StaticResource 28}" Text="Phát âm" />
+                                <Border.InputBindings>
+                                    <MouseBinding Command="{Binding SoundCommand}"
+                                                  CommandParameter="{Binding VocabularyDetail.EnglishWord}"
+                                                  MouseAction="LeftClick" />
+                                </Border.InputBindings>
                             </Border>
                             <Border Style="{StaticResource 29}">
                                 <TextBlock Style="{StaticResource 28}" Text="Chỉnh sửa" />
