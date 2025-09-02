@@ -53,6 +53,13 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
+        private void ClearVocabularyDetail()
+        {
+            VocabularyDetail = null;
+            Series = null;
+        }
+
+        [RelayCommand]
         private async Task Detail(int vocabularyId)
         {
             if (VocabularyDetail?.VocabularyId == vocabularyId)

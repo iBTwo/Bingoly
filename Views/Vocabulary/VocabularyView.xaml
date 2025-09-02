@@ -110,6 +110,9 @@
                         <Image Style="{StaticResource 20}" Visibility="{Binding VocabularyDetail.IsFavorite, Converter={StaticResource BooleanToVisibilityConverter}}" />
                         <Border Style="{StaticResource 21}">
                             <Image Style="{StaticResource 22}" />
+                            <Border.InputBindings>
+                                <MouseBinding Command="{Binding ClearVocabularyDetailCommand}" MouseAction="LeftClick" />
+                            </Border.InputBindings>
                         </Border>
                     </DockPanel>
 
