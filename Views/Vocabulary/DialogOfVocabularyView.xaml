@@ -168,7 +168,7 @@
                     <Border Style="{StaticResource 15}">
                         <TextBlock Style="{StaticResource 14}" Text="Lưu" />
                         <Border.InputBindings>
-                            <MouseBinding Command="{Binding AddVocabularyCommand}" MouseAction="LeftClick" />
+                            <MouseBinding Command="{Binding SaveVocabularyCommand}" MouseAction="LeftClick" />
                         </Border.InputBindings>
                     </Border>
                 </StackPanel>

@@ -41,6 +41,7 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? searchText;
 
+        public int VocabularyId;
         [ObservableProperty]
         private string englishWord = string.Empty;
         [ObservableProperty]
@@ -147,7 +148,7 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private async Task AddVocabulary()
+        private async Task SaveVocabulary()
         {
             var result = await _DialogOfVocab.AddVocabularyAsync(EnglishWord, VietnameseWord, Pronunciation, SelectedCefr, SelectedTypeOfWords, Note, SearchText, Error);
 

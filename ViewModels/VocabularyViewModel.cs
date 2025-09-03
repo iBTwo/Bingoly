@@ -58,6 +58,7 @@ namespace Bingoly.ViewModels
                 DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/Edit.png", "Chỉnh sửa từ vựng", () => DialogOfVocabularyViewModel = null);
 
                 // binding data to dialog
+                DialogOfVocabularyViewModel.VocabularyId = item.VocabularyId;
                 DialogOfVocabularyViewModel.EnglishWord = item.EnglishWord!;
                 DialogOfVocabularyViewModel.VietnameseWord = item.VietnameseWord!;
                 DialogOfVocabularyViewModel.Pronunciation = item.Pronunciation!;
