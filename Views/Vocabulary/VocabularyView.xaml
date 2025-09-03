@@ -140,6 +140,7 @@
                         <TextBlock Style="{StaticResource 25}" Text="{Binding VocabularyDetail.VietnameseWord}" />
 
                         <StackPanel Style="{StaticResource 26}">
+                            <!--  Sound  -->
                             <Border Style="{StaticResource 27}">
                                 <TextBlock Style="{StaticResource 28}" Text="Phát âm" />
                                 <Border.InputBindings>
@@ -148,9 +149,16 @@
                                                   MouseAction="LeftClick" />
                                 </Border.InputBindings>
                             </Border>
+                            <!--  Edit  -->
                             <Border Style="{StaticResource 29}">
                                 <TextBlock Style="{StaticResource 28}" Text="Chỉnh sửa" />
+                                <Border.InputBindings>
+                                    <MouseBinding Command="{Binding OpenDialogVocabCommand}"
+                                                  CommandParameter="{Binding VocabularyDetail}"
+                                                  MouseAction="LeftClick" />
+                                </Border.InputBindings>
                             </Border>
+                            <!--  Delete  -->
                             <Border Style="{StaticResource 30}">
                                 <TextBlock Style="{StaticResource 28}" Text="Xóa từ" />
                             </Border>

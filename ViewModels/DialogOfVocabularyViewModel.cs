@@ -53,7 +53,7 @@ namespace Bingoly.ViewModels
         private string? note;
 
 
-        private string? CacheEnglishWord;
+        public string? CacheEnglishWord;
 
         public ValidateVocabulary Error { get; } = new();
 
@@ -280,14 +280,14 @@ namespace Bingoly.ViewModels
 
         // 3.Select Type of word
         [RelayCommand]
-        private void SelectTypeOfWord(TypeOfWord item)
+        public void SelectTypeOfWord(TypeOfWord item)
         {
             SelectedTypeOfWords = _DialogOfVocab.ToggleTypeOfWord(item, selectedTypeSet);
         }
 
         // 2.Select CEFR item
         [RelayCommand]
-        private void SelectCefr(CefrItem item)
+        public void SelectCefr(CefrItem item)
         {
             SelectedCefr = _DialogOfVocab.ToggleCefr(item, CefrList);
         }

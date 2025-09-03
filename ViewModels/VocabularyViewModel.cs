@@ -47,9 +47,43 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private void OpenDialogVocab()
+        private void OpenDialogVocab(VocabularyItemDetailDTO item)
         {
-            DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/plus.png", "Thêm từ vựng", () => DialogOfVocabularyViewModel = null);
+            if (item == null)
+            {
+                DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/plus.png", "Thêm từ vựng", () => DialogOfVocabularyViewModel = null);
+            }
+            else
+            {
+                DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/Edit.png", "Chỉnh sửa từ vựng", () => DialogOfVocabularyViewModel = null);
+
+                // binding data to dialog
+                DialogOfVocabularyViewModel.EnglishWord = item.EnglishWord!;
+                DialogOfVocabularyViewModel.VietnameseWord = item.VietnameseWord!;
+                DialogOfVocabularyViewModel.Pronunciation = item.Pronunciation!;
+                DialogOfVocabularyViewModel.Note = item.Note!;
+                DialogOfVocabularyViewModel.SearchText = item.CategoryName;
+                DialogOfVocabularyViewModel.CacheEnglishWord = item.EnglishWord!;
+
+                // Set CEFR
+                var cefrItem = DialogOfVocabularyViewModel.CefrList.FirstOrDefault(c => c.CEFR == item.CefrLevel);
+                if (cefrItem != null)
+                {
+                    DialogOfVocabularyViewModel.SelectCefr(cefrItem);
+                }
+
+                // Set TypeOfWord
+                var wordTypes = item.WordType!.Split(", ", StringSplitOptions.RemoveEmptyEntries);
+                foreach (var xuanly in wordTypes)
+                {
+                    var typeItem = DialogOfVocabularyViewModel.TypeOfWord.FirstOrDefault(t => t.Type!.Equals(xuanly));
+
+                    if (typeItem != null)
+                    {
+                        DialogOfVocabularyViewModel.SelectTypeOfWord(typeItem);
+                    }
+                }
+            }
         }
 
         [RelayCommand]
