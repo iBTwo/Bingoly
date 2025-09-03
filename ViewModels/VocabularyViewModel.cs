@@ -52,6 +52,7 @@ namespace Bingoly.ViewModels
             if (item == null)
             {
                 DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/plus.png", "Thêm từ vựng", () => DialogOfVocabularyViewModel = null);
+                DialogOfVocabularyViewModel.IsEditMode = true;
             }
             else
             {
@@ -63,8 +64,9 @@ namespace Bingoly.ViewModels
                 DialogOfVocabularyViewModel.VietnameseWord = item.VietnameseWord!;
                 DialogOfVocabularyViewModel.Pronunciation = item.Pronunciation!;
                 DialogOfVocabularyViewModel.Note = item.Note!;
-                DialogOfVocabularyViewModel.SearchText = item.CategoryName;
+                DialogOfVocabularyViewModel.SearchText = item.CategoryName == "Unknown" ? string.Empty : item.CategoryName;
                 DialogOfVocabularyViewModel.CacheEnglishWord = item.EnglishWord!;
+                DialogOfVocabularyViewModel.IsEditMode = false;
 
                 // Set CEFR
                 var cefrItem = DialogOfVocabularyViewModel.CefrList.FirstOrDefault(c => c.CEFR == item.CefrLevel);

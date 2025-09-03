@@ -53,7 +53,8 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? note;
 
-
+        [ObservableProperty]
+        private bool isEditMode;
         public string? CacheEnglishWord;
 
         public ValidateVocabulary Error { get; } = new();
@@ -150,7 +151,20 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private async Task SaveVocabulary()
         {
-            var result = await _DialogOfVocab.AddVocabularyAsync(EnglishWord, VietnameseWord, Pronunciation, SelectedCefr, SelectedTypeOfWords, Note, SearchText, Error);
+            string result;
+
+            if (VocabularyId == 0)
+            {
+                // Add new vocabulary
+                System.Diagnostics.Debug.WriteLine("Add new vocabulary");
+                result = await _DialogOfVocab.AddVocabularyAsync(EnglishWord, VietnameseWord, Pronunciation, SelectedCefr, SelectedTypeOfWords, Note, SearchText, Error);
+            }
+            else
+            {
+                // Update existing vocabulary  
+                System.Diagnostics.Debug.WriteLine("Update vocabulary id: " + VocabularyId);
+                result = await _DialogOfVocab.UpdateVocabularyAsync(VocabularyId, VietnameseWord, Pronunciation, SelectedCefr, SelectedTypeOfWords, Note, SearchText, Error);
+            }
 
             if (string.IsNullOrEmpty(result))
             {

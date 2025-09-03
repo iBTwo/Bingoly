@@ -58,6 +58,7 @@
                         <!--  Từ tiếng anh  -->
                         <TextBlock Style="{StaticResource 5}" Text="Từ tiếng anh" />
                         <TextBox x:Name="focus"
+                                 IsEnabled="{Binding IsEditMode}"
                                  KeyboardNavigation.TabIndex="0"
                                  Language="en-US"
                                  SpellCheck.IsEnabled="True"
