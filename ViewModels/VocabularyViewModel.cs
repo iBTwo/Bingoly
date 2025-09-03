@@ -51,12 +51,21 @@ namespace Bingoly.ViewModels
         {
             if (item == null)
             {
-                DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/plus.png", "Thêm từ vựng", () => DialogOfVocabularyViewModel = null);
+                DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/plus.png", "Thêm từ vựng",
+                () =>
+                {
+                    DialogOfVocabularyViewModel = null;
+                });
                 DialogOfVocabularyViewModel.IsEditMode = true;
             }
             else
             {
-                DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/Edit.png", "Chỉnh sửa từ vựng", () => DialogOfVocabularyViewModel = null);
+                DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/Edit.png", "Chỉnh sửa từ vựng",
+                () =>
+                {
+                    DialogOfVocabularyViewModel = null;
+                });
+                DialogOfVocabularyViewModel.IsEditMode = false;
 
                 // binding data to dialog
                 DialogOfVocabularyViewModel.VocabularyId = item.VocabularyId;
@@ -66,7 +75,6 @@ namespace Bingoly.ViewModels
                 DialogOfVocabularyViewModel.Note = item.Note!;
                 DialogOfVocabularyViewModel.SearchText = item.CategoryName == "Unknown" ? string.Empty : item.CategoryName;
                 DialogOfVocabularyViewModel.CacheEnglishWord = item.EnglishWord!;
-                DialogOfVocabularyViewModel.IsEditMode = false;
 
                 // Set CEFR
                 var cefrItem = DialogOfVocabularyViewModel.CefrList.FirstOrDefault(c => c.CEFR == item.CefrLevel);
