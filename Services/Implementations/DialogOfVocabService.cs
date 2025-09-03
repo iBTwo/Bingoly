@@ -310,5 +310,70 @@ namespace Bingoly.Services.Implementations
             }
 
         }
+
+        public async Task<string> UpdateVocabularyAsync(int vocabularyId, string vietnameseWord, string? pronunciation, string? cefr, string? typeOfWords, string? note, string? searhText, ValidateVocabulary error)
+        {
+            ClearError(error);
+
+            vietnameseWord = vietnameseWord.Trim();
+            pronunciation = pronunciation?.Trim();
+            note = note?.Trim();
+            searhText = searhText?.Trim();
+
+            bool isError = false;
+
+            if (string.IsNullOrWhiteSpace(vietnameseWord))
+            {
+                error.ErrorVietnamese = "Nhập tiếng việt đi";
+                isError = true;
+            }
+            else if (vietnameseWord.Length > 100)
+            {
+                error.ErrorVietnamese = "thôi ní, viết ngắn lại học cho dễ";
+                isError = true;
+            }
+
+            if (pronunciation?.Length > 100)
+            {
+                error.ErrorPronunciation = "Phát âm dài quá, nhập ngắn lại đi";
+                isError = true;
+            }
+
+            if (isError)
+            {
+                return "Error";
+            }
+
+            try
+            {
+                int? categoryId = null;
+                if (!string.IsNullOrWhiteSpace(searhText))
+                {
+                    categoryId = await _CategoryService.GetCategoryIdByNameAsync(searhText!);
+                    if (categoryId == null)
+                    {
+                        return error.ErrorCategory = "Không có thể loại này";
+                    }
+                }
+                var updateVocabulary = await _context.Vocabularies.FindAsync(vocabularyId);
+                if (updateVocabulary != null)
+                {
+                    updateVocabulary.VietnameseWord = vietnameseWord;
+                    updateVocabulary.Pronunciation = string.IsNullOrWhiteSpace(pronunciation) ? "unknown" : pronunciation;
+                    updateVocabulary.CategoryId = categoryId;
+                    updateVocabulary.CefrLevel = cefr ?? "-";
+                    updateVocabulary.WordType = string.IsNullOrWhiteSpace(typeOfWords) ? "-" : typeOfWords;
+                    updateVocabulary.Note = note;
+                }
+
+                await _context.SaveChangesAsync();
+                return string.Empty;
+            }
+            catch
+            {
+                return "Lỗi rồi nhắn lại với người bán app để sửa nha ^.^";
+            }
+        }
+
     }
 }
