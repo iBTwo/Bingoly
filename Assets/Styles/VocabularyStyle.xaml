@@ -445,11 +445,11 @@
                                                             <Storyboard>
                                                                 <DoubleAnimation Storyboard.TargetName="SoundScaleTransform"
                                                                                  Storyboard.TargetProperty="ScaleX"
-                                                                                 To="1.1"
+                                                                                 To="1.2"
                                                                                  Duration="0:0:0.2" />
                                                                 <DoubleAnimation Storyboard.TargetName="SoundScaleTransform"
                                                                                  Storyboard.TargetProperty="ScaleY"
-                                                                                 To="1.1"
+                                                                                 To="1.2"
                                                                                  Duration="0:0:0.2" />
                                                             </Storyboard>
                                                         </BeginStoryboard>
@@ -465,6 +465,10 @@
                                                                                  Storyboard.TargetProperty="ScaleY"
                                                                                  To="1.0"
                                                                                  Duration="0:0:0.2" />
+                                                                <!--  Restore opacity  -->
+                                                                <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.15" />
                                                             </Storyboard>
                                                         </BeginStoryboard>
                                                     </EventTrigger>
@@ -541,11 +545,11 @@
                                                             <Storyboard>
                                                                 <DoubleAnimation Storyboard.TargetName="FavoriteScaleTransform"
                                                                                  Storyboard.TargetProperty="ScaleX"
-                                                                                 To="1.1"
+                                                                                 To="1.2"
                                                                                  Duration="0:0:0.2" />
                                                                 <DoubleAnimation Storyboard.TargetName="FavoriteScaleTransform"
                                                                                  Storyboard.TargetProperty="ScaleY"
-                                                                                 To="1.1"
+                                                                                 To="1.2"
                                                                                  Duration="0:0:0.2" />
                                                             </Storyboard>
                                                         </BeginStoryboard>
@@ -561,6 +565,10 @@
                                                                                  Storyboard.TargetProperty="ScaleY"
                                                                                  To="1.0"
                                                                                  Duration="0:0:0.2" />
+                                                                <!--  Restore opacity  -->
+                                                                <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.15" />
                                                             </Storyboard>
                                                         </BeginStoryboard>
                                                     </EventTrigger>
@@ -637,11 +645,11 @@
                                                             <Storyboard>
                                                                 <DoubleAnimation Storyboard.TargetName="DetailScaleTransform"
                                                                                  Storyboard.TargetProperty="ScaleX"
-                                                                                 To="1.1"
+                                                                                 To="1.2"
                                                                                  Duration="0:0:0.2" />
                                                                 <DoubleAnimation Storyboard.TargetName="DetailScaleTransform"
                                                                                  Storyboard.TargetProperty="ScaleY"
-                                                                                 To="1.1"
+                                                                                 To="1.2"
                                                                                  Duration="0:0:0.2" />
                                                             </Storyboard>
                                                         </BeginStoryboard>
@@ -657,6 +665,10 @@
                                                                                  Storyboard.TargetProperty="ScaleY"
                                                                                  To="1.0"
                                                                                  Duration="0:0:0.2" />
+                                                                <!--  Restore opacity  -->
+                                                                <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                                 To="1.0"
+                                                                                 Duration="0:0:0.15" />
                                                             </Storyboard>
                                                         </BeginStoryboard>
                                                     </EventTrigger>
