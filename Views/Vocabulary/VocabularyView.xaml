@@ -124,7 +124,7 @@
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                         <ContentPresenter ContentTemplate="{StaticResource 55}" />
                         <TextBlock Style="{StaticResource 56}" Text="Chưa chọn từ vựng" />
-                        <TextBlock Style="{StaticResource 57}" Text="Nhấn vào icon màu vàng  ở danh sách để xem chi tiết và thông tin học." />
+                        <TextBlock Style="{StaticResource 57}" Text="Nhấn vào icon màu vàng ở danh sách để xem chi tiết và thông tin học." />
                     </StackPanel>
 
                 </DockPanel>
