@@ -20,7 +20,7 @@ namespace Bingoly.Services.Implementations
                 return "Sao ko đặt tên đi =))";
             }
 
-            if (category.CategoryName.Length > 50)
+            if (category.CategoryName.Length > 20)
             {
                 return "Chủ đề gì mà dài dữ vậy ba :)";
             }
