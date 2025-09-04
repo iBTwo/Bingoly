@@ -195,5 +195,15 @@ namespace Bingoly.ViewModels
             }
         }
 
+        [RelayCommand]
+        public void OnNavigatedFrom()
+        {
+            VocabularyList.Clear();
+            skip = 0;
+            isLoading = false;
+            hasMoreData = true;
+            VocabularyDetail = null;
+            Series = null;
+        }
     }
 }
