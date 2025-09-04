@@ -230,7 +230,7 @@ namespace Bingoly.Services.Implementations
             error.ErrorCategory = null;
         }
 
-        public async Task<string> AddVocabularyAsync(string englishWord, string vietnameseWord, string? pronunciation, string? cefr, string? typeOfWords, string? note, string? searhText, ValidateVocabulary error)
+        public async Task<VocabularyItemDetailDTO?> AddVocabularyAsync(string englishWord, string vietnameseWord, string? pronunciation, string? cefr, string? typeOfWords, string? note, string? searhText, ValidateVocabulary error)
         {
             ClearError(error);
 
@@ -272,14 +272,15 @@ namespace Bingoly.Services.Implementations
 
             if (isError)
             {
-                return "Error";
+                return null;
             }
 
             try
             {
                 if (await _context.Vocabularies.AsNoTracking().AnyAsync(xuanly => EF.Functions.Collate(xuanly.EnglishWord, "NOCASE") == englishWord))
                 {
-                    return error.ErrorEnglish = "Từ này đã có trong từ điển rồi";
+                    error.ErrorEnglish = "Từ này đã có trong từ điển rồi";
+                    return null;
                 }
                 int? categoryId = null;
                 if (!string.IsNullOrWhiteSpace(searhText))
@@ -287,7 +288,8 @@ namespace Bingoly.Services.Implementations
                     categoryId = await _CategoryService.GetCategoryIdByNameAsync(searhText!);
                     if (categoryId == null)
                     {
-                        return error.ErrorCategory = "Không có thể loại này";
+                        error.ErrorCategory = "Không có thể loại này";
+                        return null;
                     }
                 }
                 var newvocabulary = new Vocabulary
@@ -300,18 +302,33 @@ namespace Bingoly.Services.Implementations
                     WordType = string.IsNullOrWhiteSpace(typeOfWords) ? "-" : typeOfWords,
                     Note = note
                 };
+
                 _context.Vocabularies.Add(newvocabulary);
                 await _context.SaveChangesAsync();
-                return string.Empty;
+
+                return new VocabularyItemDetailDTO
+                {
+                    VocabularyId = newvocabulary.VocabularyId,
+                    EnglishWord = newvocabulary.EnglishWord,
+                    VietnameseWord = newvocabulary.VietnameseWord,
+                    Pronunciation = newvocabulary.Pronunciation,
+                    WordType = newvocabulary.WordType,
+                    CefrLevel = newvocabulary.CefrLevel,
+                    CorrectCount = newvocabulary.CorrectCount,
+                    WrongCount = newvocabulary.WrongCount,
+                    IsFavorite = newvocabulary.IsFavorite,
+                    TotalStudyCount = newvocabulary.TotalStudyCount
+                };
             }
             catch
             {
-                return "Lỗi rồi nhắn lại với người bán app để sửa nha ^.^";
+                System.Diagnostics.Debug.WriteLine("Error adding vocabulary.");
+                return null;
             }
 
         }
 
-        public async Task<string> UpdateVocabularyAsync(int vocabularyId, string vietnameseWord, string? pronunciation, string? cefr, string? typeOfWords, string? note, string? searhText, ValidateVocabulary error)
+        public async Task<VocabularyItemDetailDTO?> UpdateVocabularyAsync(int vocabularyId, string vietnameseWord, string? pronunciation, string? cefr, string? typeOfWords, string? note, string? searhText, ValidateVocabulary error)
         {
             ClearError(error);
 
@@ -341,7 +358,7 @@ namespace Bingoly.Services.Implementations
 
             if (isError)
             {
-                return "Error";
+                return null;
             }
 
             try
@@ -352,7 +369,8 @@ namespace Bingoly.Services.Implementations
                     categoryId = await _CategoryService.GetCategoryIdByNameAsync(searhText!);
                     if (categoryId == null)
                     {
-                        return error.ErrorCategory = "Không có thể loại này";
+                        error.ErrorCategory = "Không có thể loại này";
+                        return null;
                     }
                 }
                 var updateVocabulary = await _context.Vocabularies.FindAsync(vocabularyId);
@@ -367,11 +385,30 @@ namespace Bingoly.Services.Implementations
                 }
 
                 await _context.SaveChangesAsync();
-                return string.Empty;
+
+                return new VocabularyItemDetailDTO
+                {
+                    VocabularyId = updateVocabulary!.VocabularyId,
+                    EnglishWord = updateVocabulary.EnglishWord,
+                    VietnameseWord = updateVocabulary.VietnameseWord,
+                    Pronunciation = updateVocabulary.Pronunciation,
+                    WordType = updateVocabulary.WordType,
+                    CefrLevel = updateVocabulary.CefrLevel,
+                    CorrectCount = updateVocabulary.CorrectCount,
+                    WrongCount = updateVocabulary.WrongCount,
+                    IsFavorite = updateVocabulary.IsFavorite,
+                    TotalStudyCount = updateVocabulary.TotalStudyCount,
+                    CreatedDate = updateVocabulary.CreatedDate,
+                    Proficient = updateVocabulary.Proficient,
+                    CategoryId = updateVocabulary.CategoryId,
+                    CategoryName = await _CategoryService.GetCategoryNameByIdAsync(updateVocabulary.CategoryId),
+                    Note = updateVocabulary.Note,
+                };
             }
             catch
             {
-                return "Lỗi rồi nhắn lại với người bán app để sửa nha ^.^";
+                System.Diagnostics.Debug.WriteLine("Error updating vocabulary.");
+                return null;
             }
         }
 
