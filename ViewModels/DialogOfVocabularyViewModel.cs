@@ -10,7 +10,7 @@ namespace Bingoly.ViewModels
 {
     public partial class DialogOfVocabularyViewModel : ObservableObject
     {
-        private Action? _closeDialogAction;
+        private Action<VocabularyItemDetailDTO?> _callback;
         private CancellationTokenSource? _debounce;
 
         private readonly IDialogOfVocabService _DialogOfVocab;
@@ -61,13 +61,13 @@ namespace Bingoly.ViewModels
 
         public DialogOfVocabularyViewModel
         (
-            Action onclose,
+            Action<VocabularyItemDetailDTO?> callback,
             IDialogOfVocabService dialogOfVocab,
             IShowDialogService showDialogService,
             ICategoryService categoryService
         )
         {
-            _closeDialogAction = onclose;
+            _callback = callback;
             _DialogOfVocab = dialogOfVocab;
             _ShowDialogService = showDialogService;
             _CategoryService = categoryService;
@@ -151,7 +151,7 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private async Task SaveVocabulary()
         {
-            string result;
+            var result = new VocabularyItemDetailDTO();
 
             if (VocabularyId == 0)
             {
@@ -162,13 +162,16 @@ namespace Bingoly.ViewModels
             else
             {
                 // Update existing vocabulary  
-                System.Diagnostics.Debug.WriteLine("Update vocabulary id: " + VocabularyId);
+                System.Diagnostics.Debug.WriteLine("update vocabulary id: " + VocabularyId);
                 result = await _DialogOfVocab.UpdateVocabularyAsync(VocabularyId, VietnameseWord, Pronunciation, SelectedCefr, SelectedTypeOfWords, Note, SearchText, Error);
             }
-
-            if (string.IsNullOrEmpty(result))
+            if (result != null)
             {
-                CloseDialogVocab();
+                _callback.Invoke(result);
+                _callback = null!;
+                _debounce?.Cancel();
+                _debounce?.Dispose();
+                _debounce = null;
             }
         }
 
@@ -202,6 +205,10 @@ namespace Bingoly.ViewModels
 
         partial void OnSearchTextChanged(string? value)
         {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                Error.ErrorCategory = string.Empty;
+            }
             _debounce?.Cancel();
             _debounce?.Dispose();
             _debounce = new CancellationTokenSource();
@@ -314,8 +321,8 @@ namespace Bingoly.ViewModels
             _debounce?.Cancel();
             _debounce?.Dispose();
             _debounce = null;
-            _closeDialogAction?.Invoke();
-            _closeDialogAction = null!;
+            _callback?.Invoke(null);
+            _callback = null!;
         }
 
 

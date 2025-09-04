@@ -52,18 +52,32 @@ namespace Bingoly.ViewModels
             if (item == null)
             {
                 DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/plus.png", "Thêm từ vựng",
-                () =>
+                (newVocab) =>
                 {
                     DialogOfVocabularyViewModel = null;
+                    if (newVocab != null)
+                    {
+                        VocabularyList.Insert(0, newVocab);
+                    }
                 });
                 DialogOfVocabularyViewModel.IsEditMode = true;
             }
             else
             {
                 DialogOfVocabularyViewModel = _showDialogService.ShowDialogVocab("/Assets/Images/Edit.png", "Chỉnh sửa từ vựng",
-                () =>
+                (editVocab) =>
                 {
                     DialogOfVocabularyViewModel = null;
+                    if (editVocab != null)
+                    {
+                        var index = VocabularyList.IndexOf(VocabularyList.First(v => v.VocabularyId == editVocab.VocabularyId));
+                        if (index >= 0)
+                        {
+                            VocabularyList[index] = editVocab;
+                        }
+
+                        VocabularyDetail = editVocab;
+                    }
                 });
                 DialogOfVocabularyViewModel.IsEditMode = false;
 
