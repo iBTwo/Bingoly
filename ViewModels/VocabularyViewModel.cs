@@ -70,10 +70,13 @@ namespace Bingoly.ViewModels
                     DialogOfVocabularyViewModel = null;
                     if (editVocab != null)
                     {
-                        var index = VocabularyList.IndexOf(VocabularyList.First(v => v.VocabularyId == editVocab.VocabularyId));
-                        if (index >= 0)
+                        for (int i = 0; i < VocabularyList.Count; i++)
                         {
-                            VocabularyList[index] = editVocab;
+                            if (VocabularyList[i].VocabularyId == editVocab.VocabularyId)
+                            {
+                                VocabularyList[i] = editVocab;
+                                break;
+                            }
                         }
 
                         VocabularyDetail = editVocab;
@@ -218,6 +221,7 @@ namespace Bingoly.ViewModels
             hasMoreData = true;
             VocabularyDetail = null;
             Series = null;
+            DialogOfVocabularyViewModel = null;
         }
     }
 }
