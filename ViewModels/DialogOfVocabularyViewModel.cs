@@ -295,7 +295,7 @@ namespace Bingoly.ViewModels
 
                 if (newCategory != null)
                 {
-                    CategoryList.Add(newCategory);
+                    CategoryList.Insert(0, newCategory);
                 }
             });
         }
