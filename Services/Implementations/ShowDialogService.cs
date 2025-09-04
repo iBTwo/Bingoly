@@ -1,4 +1,5 @@
-﻿using Bingoly.Models;
+﻿using Bingoly.Assets;
+using Bingoly.Models;
 using Bingoly.Services.Interfaces;
 using Bingoly.ViewModels;
 
@@ -17,7 +18,7 @@ namespace Bingoly.Services.Implementations
             _DialogOfVacab = dialogOfVacab;
             _CategoryService = categoryService;
         }
-        public DialogOfVocabularyViewModel ShowDialogVocab(string icon, string title, Action callback)
+        public DialogOfVocabularyViewModel ShowDialogVocab(string icon, string title, Action<VocabularyItemDetailDTO?> callback)
         {
             var dialog = new DialogOfVocabularyViewModel(callback, _DialogOfVacab, this, _CategoryService);
             dialog.Icon = icon;
