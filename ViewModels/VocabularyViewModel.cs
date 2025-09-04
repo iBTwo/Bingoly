@@ -165,6 +165,10 @@ namespace Bingoly.ViewModels
             if (result.HasValue)
             {
                 item.IsFavorite = result.Value;
+                if (VocabularyDetail?.VocabularyId == item.VocabularyId)
+                {
+                    VocabularyDetail.IsFavorite = result.Value;
+                }
             }
         }
 
