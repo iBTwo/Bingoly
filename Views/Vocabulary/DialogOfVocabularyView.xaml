@@ -60,9 +60,7 @@
                         <TextBox x:Name="focus"
                                  IsEnabled="{Binding IsEditMode}"
                                  KeyboardNavigation.TabIndex="0"
-                                 Language="en-US"
-                                 SpellCheck.IsEnabled="True"
-                                 Style="{StaticResource 6}"
+                                 Style="{StaticResource 20}"
                                  Text="{Binding EnglishWord, UpdateSourceTrigger=PropertyChanged}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="LostFocus">

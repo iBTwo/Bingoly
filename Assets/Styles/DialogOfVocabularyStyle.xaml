@@ -93,6 +93,31 @@
         </Setter>
     </Style>
 
+    <!--  20  -->
+    <Style x:Key="20"
+           BasedOn="{StaticResource 6}"
+           TargetType="TextBox">
+        <Setter Property="Language" Value="en-Us" />
+        <Setter Property="SpellCheck.IsEnabled" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Border"
+                            BorderBrush="#A2B3CC"
+                            BorderThickness="2"
+                            CornerRadius="10">
+                        <ScrollViewer x:Name="PART_ContentHost" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsEditMode}" Value="false">
+                            <Setter TargetName="Border" Property="Background" Value="#cc354862" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!--  7  -->
     <Style x:Key="7" TargetType="Border">
         <Setter Property="Width" Value="60" />
