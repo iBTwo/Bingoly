@@ -695,6 +695,17 @@
                                             </Setter.Value>
                                         </Setter>
                                     </Trigger>
+                                    <!--  selected  -->
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="ItemList" Property="Background">
+                                            <Setter.Value>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Offset="0.0" Color="#0A3D82" />
+                                                    <GradientStop Offset="1.0" Color="#031D45" />
+                                                </LinearGradientBrush>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
                         </Setter.Value>
