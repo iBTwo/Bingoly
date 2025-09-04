@@ -167,6 +167,16 @@
                         <Border Style="{StaticResource 31}">
                             <StackPanel Orientation="Horizontal">
                                 <Border Style="{StaticResource 32}" />
+                                <TextBlock Style="{StaticResource 33}" Text="CEFR:" />
+                                <Border Style="{StaticResource 35}">
+                                    <TextBlock Style="{StaticResource 36}" Text="{Binding VocabularyDetail.CefrLevel}" />
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource 31}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Style="{StaticResource 32}" />
                                 <TextBlock Style="{StaticResource 33}" Text="Loại từ:" />
                                 <ItemsControl ItemsSource="{Binding VocabularyDetail.WordTypeArray}">
                                     <ItemsControl.ItemsPanel>
@@ -182,16 +192,6 @@
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource 31}">
-                            <StackPanel Orientation="Horizontal">
-                                <Border Style="{StaticResource 32}" />
-                                <TextBlock Style="{StaticResource 33}" Text="CEFR:" />
-                                <Border Style="{StaticResource 35}">
-                                    <TextBlock Style="{StaticResource 36}" Text="{Binding VocabularyDetail.CefrLevel}" />
-                                </Border>
                             </StackPanel>
                         </Border>
 
