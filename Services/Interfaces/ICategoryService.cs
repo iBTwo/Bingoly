@@ -8,5 +8,6 @@ namespace Bingoly.Services.Interfaces
         Task<bool> CategoryNameExistsAsync(string categoryName);
         Task<IEnumerable<Category>> GetAllCategoriesAsync(int skip, int take, string? searchtext);
         Task<int?> GetCategoryIdByNameAsync(string? categoryName);
+        Task<string?> GetCategoryNameByIdAsync(int? categoryId);
     }
 }
