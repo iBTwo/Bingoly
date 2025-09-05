@@ -162,7 +162,9 @@
                             <Border Style="{StaticResource 30}">
                                 <TextBlock Style="{StaticResource 28}" Text="Xóa từ" />
                                 <Border.InputBindings>
-                                    <MouseBinding Command="{Binding DeleteCommand}" MouseAction="LeftClick" />
+                                    <MouseBinding Command="{Binding DeleteCommand}"
+                                                  CommandParameter="{Binding VocabularyDetail.VocabularyId}"
+                                                  MouseAction="LeftClick" />
                                 </Border.InputBindings>
                             </Border>
                         </StackPanel>
