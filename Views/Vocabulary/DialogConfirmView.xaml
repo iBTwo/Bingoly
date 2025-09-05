@@ -4,8 +4,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Bingoly.Views.Vocabulary"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             d:DesignHeight="243"
-             d:DesignWidth="350"
+             d:DesignHeight="666"
+             d:DesignWidth="666"
              mc:Ignorable="d">
     <UserControl.Resources>
         <ResourceDictionary>
@@ -15,7 +15,7 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <Grid>
+    <Grid Background="#B2000000">
         <Border Style="{StaticResource 1}">
             <StackPanel>
                 <ContentPresenter ContentTemplate="{StaticResource 2}" />
@@ -24,6 +24,9 @@
                 <DockPanel Style="{StaticResource 5}">
                     <Border Style="{StaticResource 6}">
                         <TextBlock Style="{StaticResource 7}" Text="Hủy bỏ" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding CloseCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
                     <Border Style="{StaticResource 8}">
                         <TextBlock Style="{StaticResource 7}" Text="Xóa ngay" />
