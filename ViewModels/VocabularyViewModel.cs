@@ -19,6 +19,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private DialogOfVocabularyViewModel? dialogOfVocabularyViewModel;
 
+        [ObservableProperty]
+        private DialogConfirmViewModel? dialogConfirmViewModel;
+
         public ObservableCollection<VocabularyItemDTO> VocabularyList { get; } = new();
 
         private int skip = 0;
@@ -112,6 +115,13 @@ namespace Bingoly.ViewModels
                     }
                 }
             }
+        }
+
+        [RelayCommand]
+        private void Delete()
+        {
+            System.Diagnostics.Debug.WriteLine("Delete Vocabulary");
+            DialogConfirmViewModel = _showDialogService.ShowDialogConfirm(() => DialogConfirmViewModel = null);
         }
 
         [RelayCommand]
@@ -226,6 +236,7 @@ namespace Bingoly.ViewModels
             VocabularyDetail = null;
             Series = null;
             DialogOfVocabularyViewModel = null;
+            DialogConfirmViewModel = null;
         }
     }
 }
