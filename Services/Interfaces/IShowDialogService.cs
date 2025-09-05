@@ -8,6 +8,6 @@ namespace Bingoly.Services.Interfaces
     {
         DialogOfVocabularyViewModel ShowDialogVocab(string icon, string title, Action<VocabularyItemDetailDTO?> onClose);
         DialogOfCategoryViewModel ShowDialogCategory(Action<Category?> onClose);
-        DialogConfirmViewModel ShowDialogConfirm();
+        DialogConfirmViewModel ShowDialogConfirm(Action onClose);
     }
 }
