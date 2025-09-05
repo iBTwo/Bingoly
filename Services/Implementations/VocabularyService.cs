@@ -91,5 +91,24 @@ namespace Bingoly.Services.Implementations
                 return null;
             }
         }
+
+        public async Task<int> DeleteVocabularyById(int vocabularyId)
+        {
+            try
+            {
+                var vocabulary = await _Context.Vocabularies.FindAsync(vocabularyId);
+                if (vocabulary != null)
+                {
+                    _Context.Vocabularies.Remove(vocabulary);
+                    await _Context.SaveChangesAsync();
+                }
+                return vocabularyId;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error deleting vocabulary: {ex.Message}");
+                return -1;
+            }
+        }
     }
 }

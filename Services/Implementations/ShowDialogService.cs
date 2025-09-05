@@ -9,14 +9,17 @@ namespace Bingoly.Services.Implementations
     {
         private readonly IDialogOfVocabService _DialogOfVacab;
         private readonly ICategoryService _CategoryService;
+        private readonly IVocabularyService _VocabularyService;
         public ShowDialogService
         (
             IDialogOfVocabService dialogOfVacab,
-            ICategoryService categoryService
+            ICategoryService categoryService,
+            IVocabularyService vocabularyService
         )
         {
             _DialogOfVacab = dialogOfVacab;
             _CategoryService = categoryService;
+            _VocabularyService = vocabularyService;
         }
         public DialogOfVocabularyViewModel ShowDialogVocab(string icon, string title, Action<VocabularyItemDetailDTO?> callback)
         {
@@ -31,9 +34,9 @@ namespace Bingoly.Services.Implementations
             return new DialogOfCategoryViewModel(callback, _CategoryService);
         }
 
-        public DialogConfirmViewModel ShowDialogConfirm(Action callback)
+        public DialogConfirmViewModel ShowDialogConfirm(Action<int?> callback)
         {
-            return new DialogConfirmViewModel(callback);
+            return new DialogConfirmViewModel(callback, _VocabularyService);
         }
 
     }
