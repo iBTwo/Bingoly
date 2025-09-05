@@ -9,51 +9,228 @@
     </Style>
 
     <!--  2  -->
-    <DataTemplate x:Key="2">
-        <Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                 Width="60"
-                 Margin="0,20,0,0"
-                 VerticalAlignment="Top"
-                 Stretch="Uniform">
-            <Canvas Name="svg10"
-                    Width="512.000000"
-                    Height="512.000000">
-                <Canvas.RenderTransform>
-                    <TranslateTransform X="0" Y="0" />
-                </Canvas.RenderTransform>
-                <Canvas.Resources />
-                <!--  Unknown tag: sodipodi:namedview  -->
-                <Canvas Name="g8">
+    <!--<DataTemplate x:Key="2">
+        <Grid Width="60"
+              Height="60"
+              Margin="0,20,0,0"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Top">
+
+            <Ellipse x:Name="PulseEllipse1"
+                     Width="60"
+                     Height="60"
+                     Opacity="0.4"
+                     RenderTransformOrigin="0.5,0.5">
+                <Ellipse.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FF4757" />
+                        <GradientStop Offset="1" Color="#FF3838" />
+                    </LinearGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.RenderTransform>
+                    <ScaleTransform />
+                </Ellipse.RenderTransform>
+            </Ellipse>
+            <Ellipse x:Name="PulseEllipse2"
+                     Width="60"
+                     Height="60"
+                     Opacity="0.4"
+                     RenderTransformOrigin="0.5,0.5">
+                <Ellipse.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FF4757" />
+                        <GradientStop Offset="1" Color="#FF3838" />
+                    </LinearGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.RenderTransform>
+                    <ScaleTransform />
+                </Ellipse.RenderTransform>
+            </Ellipse>
+
+
+            <Ellipse Width="40"
+                     Height="40"
+                     Fill="White" />
+            <Viewbox Width="60"
+                     Height="60"
+                     Stretch="Uniform">
+                <Canvas Width="512" Height="512">
                     <Canvas.RenderTransform>
                         <TransformGroup>
-                            <ScaleTransform ScaleX="0.100000" ScaleY="-0.100000" />
-                            <TranslateTransform X="0.000000" Y="512.000000" />
+                            <ScaleTransform ScaleX="0.1" ScaleY="-0.1" />
+                            <TranslateTransform Y="512" />
                         </TransformGroup>
                     </Canvas.RenderTransform>
-                    <Path xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                          Name="path2"
-                          Fill="#FC0005">
+                    <Path Fill="#FC0005">
                         <Path.Data>
                             <PathGeometry Figures="M2332 5109 c-320 -28 -653 -126 -940 -275 -249 -129 -431 -263 -637 -469 -203 -202 -337 -384 -464 -626 -295 -563 -367 -1219 -200 -1847 84 -317 256 -657 473 -932 86 -109 326 -344 436 -426 345 -259 697 -416 1094 -489 728 -133 1455 46 2046 504 104 80 335 309 416 411 267 338 445 729 519 1140 59 326 59 594 0 920 -72 400 -229 753 -489 1100 -84 112 -317 350 -431 440 -200 158 -482 317 -720 405 -334 123 -739 176 -1103 144z m702 -1075 c25 -26 26 -31 26 -145 l0 -119 -500 0 -500 0 0 119 c0 112 1 120 25 145 l24 26 449 0 449 0 27 -26z m603 -445 c38 -14 92 -67 109 -106 9 -22 14 -73 14 -153 l0 -120 -1200 0 -1200 0 0 119 c0 133 7 161 53 210 61 64 -7 60 1144 61 718 0 1061 -3 1080 -11z m-74 -546 c2 -5 -27 -429 -65 -943 -50 -687 -72 -944 -83 -968 -8 -17 -29 -41 -47 -52 -32 -19 -52 -20 -813 -20 -761 0 -781 1 -813 20 -18 11 -39 35 -47 52 -11 25 -31 276 -79 968 -35 514 -61 938 -59 943 5 9 2001 9 2006 0z" FillRule="NonZero" />
                         </Path.Data>
                     </Path>
-                    <Path xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                          Name="path4"
-                          Fill="#FC0005">
+                    <Path Fill="#FC0005">
                         <Path.Data>
                             <PathGeometry Figures="M2199 2744 l-24 -26 0 -625 0 -625 28 -24 c15 -13 37 -24 48 -24 28 0 75 26 83 45 3 9 6 295 6 636 l0 620 -25 24 c-33 34 -83 34 -116 -1z" FillRule="NonZero" />
                         </Path.Data>
                     </Path>
-                    <Path xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                          Name="path6"
-                          Fill="#FC0005">
+                    <Path Fill="#FC0005">
                         <Path.Data>
                             <PathGeometry Figures="M2805 2745 l-25 -24 0 -626 0 -626 25 -24 c15 -16 36 -25 55 -25 19 0 40 9 55 25 l25 24 0 630 0 630 -26 20 c-36 28 -79 27 -109 -4z" FillRule="NonZero" />
                         </Path.Data>
                     </Path>
                 </Canvas>
-            </Canvas>
-        </Viewbox>
+            </Viewbox>
+            <Grid.Resources>
+                <Storyboard x:Key="RippleAnimation" RepeatBehavior="Forever">
+
+                    <DoubleAnimation RepeatBehavior="Forever"
+                                     Storyboard.TargetName="PulseEllipse1"
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                     From="1"
+                                     To="2"
+                                     Duration="0:0:2" />
+                    <DoubleAnimation RepeatBehavior="Forever"
+                                     Storyboard.TargetName="PulseEllipse1"
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                     From="1"
+                                     To="2"
+                                     Duration="0:0:2" />
+                    <DoubleAnimation RepeatBehavior="Forever"
+                                     Storyboard.TargetName="PulseEllipse1"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0.4"
+                                     To="0"
+                                     Duration="0:0:2" />
+
+                    <DoubleAnimation BeginTime="0:0:1"
+                                     RepeatBehavior="Forever"
+                                     Storyboard.TargetName="PulseEllipse2"
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                     From="1"
+                                     To="2"
+                                     Duration="0:0:2" />
+                    <DoubleAnimation BeginTime="0:0:1"
+                                     RepeatBehavior="Forever"
+                                     Storyboard.TargetName="PulseEllipse2"
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                     From="1"
+                                     To="2"
+                                     Duration="0:0:2" />
+                    <DoubleAnimation BeginTime="0:0:1"
+                                     RepeatBehavior="Forever"
+                                     Storyboard.TargetName="PulseEllipse2"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0.4"
+                                     To="0"
+                                     Duration="0:0:2" />
+                </Storyboard>
+            </Grid.Resources>
+
+
+            <Grid.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard Storyboard="{StaticResource RippleAnimation}" />
+                </EventTrigger>
+            </Grid.Triggers>
+        </Grid>
+    </DataTemplate>-->
+
+    <!--  animation 2  -->
+    <DataTemplate x:Key="2">
+        <Grid Width="60"
+              Height="60"
+              Margin="0,20,0,0"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Top">
+            <Ellipse x:Name="PulseEllipse"
+                     Width="60"
+                     Height="60"
+                     Opacity="0.4"
+                     RenderTransformOrigin="0.5,0.5">
+                <Ellipse.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FF4757" />
+                        <GradientStop Offset="1" Color="#FF3838" />
+                    </LinearGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.RenderTransform>
+                    <ScaleTransform />
+                </Ellipse.RenderTransform>
+                <Ellipse.Effect>
+                    <DropShadowEffect BlurRadius="20"
+                                      Opacity="0.3"
+                                      ShadowDepth="0"
+                                      Color="#FF4757" />
+                </Ellipse.Effect>
+            </Ellipse>
+
+            <Ellipse Width="40"
+                     Height="40"
+                     Fill="White" />
+
+            <Viewbox Width="60"
+                     Height="60"
+                     Stretch="Uniform">
+                <Canvas Width="512" Height="512">
+                    <Canvas.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform ScaleX="0.1" ScaleY="-0.1" />
+                            <TranslateTransform Y="512" />
+                        </TransformGroup>
+                    </Canvas.RenderTransform>
+                    <Path Fill="#FC0005">
+                        <Path.Data>
+                            <PathGeometry Figures="M2332 5109 c-320 -28 -653 -126 -940 -275 -249 -129 -431 -263 -637 -469 -203 -202 -337 -384 -464 -626 -295 -563 -367 -1219 -200 -1847 84 -317 256 -657 473 -932 86 -109 326 -344 436 -426 345 -259 697 -416 1094 -489 728 -133 1455 46 2046 504 104 80 335 309 416 411 267 338 445 729 519 1140 59 326 59 594 0 920 -72 400 -229 753 -489 1100 -84 112 -317 350 -431 440 -200 158 -482 317 -720 405 -334 123 -739 176 -1103 144z m702 -1075 c25 -26 26 -31 26 -145 l0 -119 -500 0 -500 0 0 119 c0 112 1 120 25 145 l24 26 449 0 449 0 27 -26z m603 -445 c38 -14 92 -67 109 -106 9 -22 14 -73 14 -153 l0 -120 -1200 0 -1200 0 0 119 c0 133 7 161 53 210 61 64 -7 60 1144 61 718 0 1061 -3 1080 -11z m-74 -546 c2 -5 -27 -429 -65 -943 -50 -687 -72 -944 -83 -968 -8 -17 -29 -41 -47 -52 -32 -19 -52 -20 -813 -20 -761 0 -781 1 -813 20 -18 11 -39 35 -47 52 -11 25 -31 276 -79 968 -35 514 -61 938 -59 943 5 9 2001 9 2006 0z" FillRule="NonZero" />
+                        </Path.Data>
+                    </Path>
+                    <Path Fill="#FC0005">
+                        <Path.Data>
+                            <PathGeometry Figures="M2199 2744 l-24 -26 0 -625 0 -625 28 -24 c15 -13 37 -24 48 -24 28 0 75 26 83 45 3 9 6 295 6 636 l0 620 -25 24 c-33 34 -83 34 -116 -1z" FillRule="NonZero" />
+                        </Path.Data>
+                    </Path>
+                    <Path Fill="#FC0005">
+                        <Path.Data>
+                            <PathGeometry Figures="M2805 2745 l-25 -24 0 -626 0 -626 25 -24 c15 -16 36 -25 55 -25 19 0 40 9 55 25 l25 24 0 630 0 630 -26 20 c-36 28 -79 27 -109 -4z" FillRule="NonZero" />
+                        </Path.Data>
+                    </Path>
+                </Canvas>
+            </Viewbox>
+            <Grid.Resources>
+                <Storyboard x:Key="PulseAnimation" RepeatBehavior="Forever">
+
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PulseEllipse" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)">
+                        <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:1" Value="1.5">
+                            <EasingDoubleKeyFrame.EasingFunction>
+                                <CubicEase EasingMode="EaseInOut" />
+                            </EasingDoubleKeyFrame.EasingFunction>
+                        </EasingDoubleKeyFrame>
+                        <EasingDoubleKeyFrame KeyTime="0:0:2" Value="1" />
+                    </DoubleAnimationUsingKeyFrames>
+
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PulseEllipse" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)">
+                        <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:1" Value="1.5">
+                            <EasingDoubleKeyFrame.EasingFunction>
+                                <CubicEase EasingMode="EaseInOut" />
+                            </EasingDoubleKeyFrame.EasingFunction>
+                        </EasingDoubleKeyFrame>
+                        <EasingDoubleKeyFrame KeyTime="0:0:2" Value="1" />
+                    </DoubleAnimationUsingKeyFrames>
+
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PulseEllipse" Storyboard.TargetProperty="Opacity">
+                        <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0.4" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:1" Value="0" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:2" Value="0.4" />
+                    </DoubleAnimationUsingKeyFrames>
+                </Storyboard>
+            </Grid.Resources>
+
+            <Grid.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard Storyboard="{StaticResource PulseAnimation}" />
+                </EventTrigger>
+            </Grid.Triggers>
+
+        </Grid>
     </DataTemplate>
 
     <!--  3  -->
