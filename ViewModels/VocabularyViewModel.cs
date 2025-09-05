@@ -121,7 +121,24 @@ namespace Bingoly.ViewModels
         private void Delete()
         {
             System.Diagnostics.Debug.WriteLine("Delete Vocabulary");
-            DialogConfirmViewModel = _showDialogService.ShowDialogConfirm(() => DialogConfirmViewModel = null);
+            DialogConfirmViewModel = _showDialogService.ShowDialogConfirm(
+            (deleteVocab) =>
+            {
+                DialogConfirmViewModel = null;
+                if (deleteVocab != 0)
+                {
+                    var itemToRemove = VocabularyList.FirstOrDefault(xuanly => xuanly.VocabularyId == deleteVocab);
+                    if (itemToRemove != null)
+                    {
+                        VocabularyList.Remove(itemToRemove);
+                    }
+                    VocabularyDetail = null;
+                    Series = null;
+                }
+            });
+
+            // binding vocabularyid to delete
+            DialogConfirmViewModel.VocabularyId = VocabularyDetail!.VocabularyId;
         }
 
         [RelayCommand]
