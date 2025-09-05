@@ -1,0 +1,139 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--  1  -->
+    <Style x:Key="1" TargetType="Border">
+        <Setter Property="Background" Value="#1E2A42" />
+        <Setter Property="CornerRadius" Value="15" />
+    </Style>
+
+    <!--  2  -->
+    <DataTemplate x:Key="2">
+        <Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 Width="60"
+                 Margin="0,20,0,0"
+                 VerticalAlignment="Top"
+                 Stretch="Uniform">
+            <Canvas Name="svg10"
+                    Width="512.000000"
+                    Height="512.000000">
+                <Canvas.RenderTransform>
+                    <TranslateTransform X="0" Y="0" />
+                </Canvas.RenderTransform>
+                <Canvas.Resources />
+                <!--  Unknown tag: sodipodi:namedview  -->
+                <Canvas Name="g8">
+                    <Canvas.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform ScaleX="0.100000" ScaleY="-0.100000" />
+                            <TranslateTransform X="0.000000" Y="512.000000" />
+                        </TransformGroup>
+                    </Canvas.RenderTransform>
+                    <Path xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                          Name="path2"
+                          Fill="#FC0005">
+                        <Path.Data>
+                            <PathGeometry Figures="M2332 5109 c-320 -28 -653 -126 -940 -275 -249 -129 -431 -263 -637 -469 -203 -202 -337 -384 -464 -626 -295 -563 -367 -1219 -200 -1847 84 -317 256 -657 473 -932 86 -109 326 -344 436 -426 345 -259 697 -416 1094 -489 728 -133 1455 46 2046 504 104 80 335 309 416 411 267 338 445 729 519 1140 59 326 59 594 0 920 -72 400 -229 753 -489 1100 -84 112 -317 350 -431 440 -200 158 -482 317 -720 405 -334 123 -739 176 -1103 144z m702 -1075 c25 -26 26 -31 26 -145 l0 -119 -500 0 -500 0 0 119 c0 112 1 120 25 145 l24 26 449 0 449 0 27 -26z m603 -445 c38 -14 92 -67 109 -106 9 -22 14 -73 14 -153 l0 -120 -1200 0 -1200 0 0 119 c0 133 7 161 53 210 61 64 -7 60 1144 61 718 0 1061 -3 1080 -11z m-74 -546 c2 -5 -27 -429 -65 -943 -50 -687 -72 -944 -83 -968 -8 -17 -29 -41 -47 -52 -32 -19 -52 -20 -813 -20 -761 0 -781 1 -813 20 -18 11 -39 35 -47 52 -11 25 -31 276 -79 968 -35 514 -61 938 -59 943 5 9 2001 9 2006 0z" FillRule="NonZero" />
+                        </Path.Data>
+                    </Path>
+                    <Path xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                          Name="path4"
+                          Fill="#FC0005">
+                        <Path.Data>
+                            <PathGeometry Figures="M2199 2744 l-24 -26 0 -625 0 -625 28 -24 c15 -13 37 -24 48 -24 28 0 75 26 83 45 3 9 6 295 6 636 l0 620 -25 24 c-33 34 -83 34 -116 -1z" FillRule="NonZero" />
+                        </Path.Data>
+                    </Path>
+                    <Path xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                          Name="path6"
+                          Fill="#FC0005">
+                        <Path.Data>
+                            <PathGeometry Figures="M2805 2745 l-25 -24 0 -626 0 -626 25 -24 c15 -16 36 -25 55 -25 19 0 40 9 55 25 l25 24 0 630 0 630 -26 20 c-36 28 -79 27 -109 -4z" FillRule="NonZero" />
+                        </Path.Data>
+                    </Path>
+                </Canvas>
+            </Canvas>
+        </Viewbox>
+    </DataTemplate>
+
+    <!--  3  -->
+    <Style x:Key="3" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,15" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
+    <!--  4  -->
+    <Style x:Key="4" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#B8C5D6" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="Margin" Value="40,0" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Regular" />
+    </Style>
+
+    <!--  5  -->
+    <Style x:Key="5" TargetType="DockPanel">
+        <Setter Property="Width" Value="230" />
+        <Setter Property="Margin" Value="0,25,0,0" />
+    </Style>
+
+    <!--  6  -->
+    <Style x:Key="6" TargetType="Border">
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Width" Value="90" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                    <LinearGradientBrush.RelativeTransform>
+                        <TransformGroup>
+                            <ScaleTransform CenterX="0.5" CenterY="0.5" />
+                            <SkewTransform CenterX="0.5" CenterY="0.5" />
+                            <RotateTransform Angle="-72" CenterX="0.5" CenterY="0.5" />
+                            <TranslateTransform />
+                        </TransformGroup>
+                    </LinearGradientBrush.RelativeTransform>
+                    <GradientStop Color="#FF4A5568" />
+                    <GradientStop Offset="1" Color="#FF2D3748" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  7  -->
+    <Style x:Key="7" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+
+    <!--  8  -->
+    <Style x:Key="8" TargetType="Border">
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Width" Value="90" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                    <LinearGradientBrush.RelativeTransform>
+                        <TransformGroup>
+                            <ScaleTransform CenterX="0.5" CenterY="0.5" />
+                            <SkewTransform CenterX="0.5" CenterY="0.5" />
+                            <RotateTransform Angle="-72" CenterX="0.5" CenterY="0.5" />
+                            <TranslateTransform />
+                        </TransformGroup>
+                    </LinearGradientBrush.RelativeTransform>
+                    <GradientStop Color="#DD3F4C" />
+                    <GradientStop Offset="1" Color="#FC0005" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

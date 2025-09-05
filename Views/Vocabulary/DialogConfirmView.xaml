@@ -1,0 +1,35 @@
+﻿<UserControl x:Class="Bingoly.Views.Vocabulary.DialogConfirmView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:Bingoly.Views.Vocabulary"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             d:DesignHeight="243"
+             d:DesignWidth="350"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Assets/Styles/DialogConfirmStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Border Style="{StaticResource 1}">
+            <StackPanel>
+                <ContentPresenter ContentTemplate="{StaticResource 2}" />
+                <TextBlock Style="{StaticResource 3}" Text="Xác nhận xóa" />
+                <TextBlock Style="{StaticResource 4}" Text="Bạn có chắc muốn xóa từ vựng này không? Hành động này không thể hoàn tác." />
+                <DockPanel Style="{StaticResource 5}">
+                    <Border Style="{StaticResource 6}">
+                        <TextBlock Style="{StaticResource 7}" Text="Hủy bỏ" />
+                    </Border>
+                    <Border Style="{StaticResource 8}">
+                        <TextBlock Style="{StaticResource 7}" Text="Xóa ngay" />
+                    </Border>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
