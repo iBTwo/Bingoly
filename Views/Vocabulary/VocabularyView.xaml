@@ -161,6 +161,9 @@
                             <!--  Delete  -->
                             <Border Style="{StaticResource 30}">
                                 <TextBlock Style="{StaticResource 28}" Text="Xóa từ" />
+                                <Border.InputBindings>
+                                    <MouseBinding Command="{Binding DeleteCommand}" MouseAction="LeftClick" />
+                                </Border.InputBindings>
                             </Border>
                         </StackPanel>
 
@@ -266,6 +269,15 @@
             <ContentControl.Resources>
                 <DataTemplate DataType="{x:Type vm:DialogOfVocabularyViewModel}">
                     <views:DialogOfVocabularyView />
+                </DataTemplate>
+            </ContentControl.Resources>
+        </ContentControl>
+
+        <!--  Hiển thị dialog confirm  -->
+        <ContentControl Grid.ColumnSpan="5" Content="{Binding DialogConfirmViewModel}">
+            <ContentControl.Resources>
+                <DataTemplate DataType="{x:Type vm:DialogConfirmViewModel}">
+                    <views:DialogConfirmView />
                 </DataTemplate>
             </ContentControl.Resources>
         </ContentControl>
