@@ -51,11 +51,37 @@
                                Text="Kho từ vựng" />
                     <!--  Button thêm từ vựng  -->
                     <Border Grid.Column="1" Style="{StaticResource 3}">
+                        <Border.Triggers>
+                            <EventTrigger RoutedEvent="MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="AddIcon"
+                                                         Storyboard.TargetProperty="(RenderTransform).(RotateTransform.Angle)"
+                                                         To="180"
+                                                         Duration="0:0:0.3" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="MouseLeave">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="AddIcon"
+                                                         Storyboard.TargetProperty="(RenderTransform).(RotateTransform.Angle)"
+                                                         To="0"
+                                                         Duration="0:0:0.3" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Border.Triggers>
                         <Border.InputBindings>
                             <MouseBinding Command="{Binding OpenDialogVocabCommand}" MouseAction="LeftClick" />
                         </Border.InputBindings>
                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                            <Image Style="{StaticResource 4}" />
+                            <Image x:Name="AddIcon" Style="{StaticResource 4}">
+                                <Image.RenderTransform>
+                                    <RotateTransform Angle="0" CenterX="10" CenterY="10" />
+                                </Image.RenderTransform>
+                            </Image>
                             <TextBlock Style="{StaticResource 5}" Text="Thêm từ vựng" />
                         </StackPanel>
                     </Border>
