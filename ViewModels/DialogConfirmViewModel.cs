@@ -16,6 +16,7 @@ namespace Bingoly.ViewModels
         private void Close()
         {
             _callback?.Invoke();
+            _callback = null;
         }
     }
 }
