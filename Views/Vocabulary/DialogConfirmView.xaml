@@ -30,6 +30,9 @@
                     </Border>
                     <Border Style="{StaticResource 8}">
                         <TextBlock Style="{StaticResource 7}" Text="Xóa ngay" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding ConfirmCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
                 </DockPanel>
             </StackPanel>
