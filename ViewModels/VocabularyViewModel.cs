@@ -57,7 +57,7 @@ namespace Bingoly.ViewModels
         {
             SearchText = SearchText?.Trim();
 
-            if (string.IsNullOrWhiteSpace(SearchText) || SearchText == currentSearchText)
+            if (SearchText == currentSearchText)
             {
                 return;
             }
