@@ -15,13 +15,16 @@ namespace Bingoly.Services.Implementations
             _Context = context;
         }
 
-        public async Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take)
+        public async Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take, string? searchText)
         {
-            var data = await _Context.Vocabularies.AsNoTracking()
-                                                  .OrderByDescending(xuanly => xuanly.CreatedDate)
-                                                  .Skip(skip)
-                                                  .Take(take)
-                                                  .ToListAsync();
+            var query = _Context.Vocabularies.AsNoTracking();
+
+            if (!string.IsNullOrWhiteSpace(searchText))
+            {
+                query = query.Where(xuanly => EF.Functions.Like(xuanly.EnglishWord, $"%{searchText.Trim()}%"));
+            }
+
+            var data = await query.OrderByDescending(xuanly => xuanly.CreatedDate).Skip(skip).Take(take).ToListAsync();
 
             return data.Select(xuanly => new VocabularyItemDTO
             {
@@ -33,7 +36,6 @@ namespace Bingoly.Services.Implementations
                 CefrLevel = xuanly.CefrLevel,
                 CorrectCount = xuanly.CorrectCount,
                 WrongCount = xuanly.WrongCount,
-                TotalStudyCount = xuanly.TotalStudyCount,
                 IsFavorite = xuanly.IsFavorite
             });
         }

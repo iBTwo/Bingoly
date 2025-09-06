@@ -91,9 +91,17 @@
                 <Border Grid.Row="1" Style="{StaticResource 6}">
                     <StackPanel Style="{StaticResource 7}">
                         <Grid Style="{StaticResource 8}">
-                            <TextBox Style="{StaticResource 9}" />
+                            <TextBox Style="{StaticResource 9}" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}">
+                                <TextBox.InputBindings>
+                                    <KeyBinding Key="Enter" Command="{Binding SearchWordCommand}" />
+                                </TextBox.InputBindings>
+                            </TextBox>
                         </Grid>
-                        <Image Style="{StaticResource 10}" />
+                        <Image Style="{StaticResource 10}">
+                            <Image.InputBindings>
+                                <MouseBinding Command="{Binding SearchWordCommand}" MouseAction="LeftClick" />
+                            </Image.InputBindings>
+                        </Image>
                     </StackPanel>
                 </Border>
 

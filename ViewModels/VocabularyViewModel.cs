@@ -35,6 +35,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private IEnumerable<ISeries>? series;
 
+        public string? SearchText { get; set; }
+        private string? currentSearchText;
+
         public VocabularyViewModel(IShowDialogService showDialogService, IVocabularyService vocabularyService, IVoiceService voiceService)
         {
             System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 created_111111111111111111111111111");
@@ -47,6 +50,23 @@ namespace Bingoly.ViewModels
         ~VocabularyViewModel()
         {
             System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 destroyed_111111111111111111111111111");
+        }
+
+        [RelayCommand]
+        private async Task SearchWord()
+        {
+
+            if (string.IsNullOrWhiteSpace(SearchText) || SearchText == currentSearchText)
+            {
+                return;
+            }
+
+            currentSearchText = SearchText;
+            VocabularyList.Clear();
+            skip = 0;
+            isLoading = false;
+            hasMoreData = true;
+            await LazyLoadingGetVocabularies(currentSearchText);
         }
 
         [RelayCommand]
@@ -206,7 +226,7 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private async Task LazyLoadingGetVocabularies()
+        private async Task LazyLoadingGetVocabularies(string? currentSearchText)
         {
             if (isLoading || !hasMoreData)
             {
@@ -217,7 +237,7 @@ namespace Bingoly.ViewModels
             {
                 await Task.Delay(100);
 
-                var newVocabularies = await _vocabularyService.GetAllVocabulariesAsync(skip, take);
+                var newVocabularies = await _vocabularyService.GetAllVocabulariesAsync(skip, take, currentSearchText);
                 var itemList = newVocabularies.ToList();
 
                 if (itemList.Count == 0)
