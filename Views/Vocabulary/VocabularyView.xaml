@@ -123,8 +123,25 @@
                         <!--  List từ  -->
                         <ListView Grid.Row="1" Style="{StaticResource 15}" />
 
-                        <!--  No data  -->
-                        <ContentPresenter Grid.Row="1" ContentTemplate="{StaticResource 58}" />
+                        <!--  No data - hiển thị khi không có data  -->
+                        <DockPanel Grid.Row="1">
+                            <DockPanel.Style>
+                                <Style TargetType="DockPanel">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding IsInitialLoading}" Value="False" />
+                                                <Condition Binding="{Binding VocabularyList.Count}" Value="0" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DockPanel.Style>
+                            <ContentPresenter ContentTemplate="{StaticResource 58}" />
+                        </DockPanel>
+
                     </Grid>
 
                 </Border>

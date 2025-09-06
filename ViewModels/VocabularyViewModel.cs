@@ -35,8 +35,11 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private IEnumerable<ISeries>? series;
 
-        public string? SearchText { get; set; }
-        private string? currentSearchText;
+        public string SearchText { get; set; } = string.Empty;
+        private string currentSearchText = string.Empty;
+
+        [ObservableProperty]
+        private bool isInitialLoading = true;
 
         public VocabularyViewModel(IShowDialogService showDialogService, IVocabularyService vocabularyService, IVoiceService voiceService)
         {
@@ -52,13 +55,17 @@ namespace Bingoly.ViewModels
             System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 destroyed_111111111111111111111111111");
         }
 
+        int count = 0;
+
         [RelayCommand]
         private async Task SearchWord()
         {
-            SearchText = SearchText?.Trim();
+            SearchText = SearchText.Trim();
 
             if (SearchText == currentSearchText)
             {
+                count++;
+                System.Diagnostics.Debug.WriteLine($"SearchText unchanged. Count: {count}");
                 return;
             }
 
@@ -67,6 +74,7 @@ namespace Bingoly.ViewModels
             skip = 0;
             isLoading = false;
             hasMoreData = true;
+            IsInitialLoading = true; // Reset khi search mới
             await LazyLoadingGetVocabularies(currentSearchText);
         }
 
@@ -244,6 +252,7 @@ namespace Bingoly.ViewModels
                 if (itemList.Count == 0)
                 {
                     hasMoreData = false;
+                    IsInitialLoading = false; // Load xong rồi
                     return;
                 }
                 foreach (var item in itemList)
@@ -252,11 +261,13 @@ namespace Bingoly.ViewModels
                 }
                 skip += itemList.Count;
                 hasMoreData = itemList.Count == take;
+                IsInitialLoading = false; // Load xong rồi
             }
             catch
             {
                 System.Diagnostics.Debug.WriteLine("Error loading Vocabularies.");
                 hasMoreData = false;
+                IsInitialLoading = false; // Load xong rồi
             }
             finally
             {
@@ -271,12 +282,13 @@ namespace Bingoly.ViewModels
             skip = 0;
             isLoading = false;
             hasMoreData = true;
+            IsInitialLoading = true; // Reset khi navigate
             VocabularyDetail = null;
             Series = null;
             DialogOfVocabularyViewModel = null;
             DialogConfirmViewModel = null;
-            currentSearchText = null;
-            SearchText = null;
+            currentSearchText = string.Empty;
+            SearchText = string.Empty;
         }
     }
 }
