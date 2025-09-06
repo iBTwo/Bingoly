@@ -2,6 +2,7 @@
 using Bingoly.Services.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.Windows.Input;
 
 namespace Bingoly.ViewModels
 {
@@ -35,7 +36,15 @@ namespace Bingoly.ViewModels
             _callback?.Invoke(null);
             _callback = null!;
         }
-
+        [RelayCommand]
+        private void KeyDown(KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                e.Handled = true;
+                CloseDialogCategory();
+            }
+        }
         // 2. Add category
         [RelayCommand]
         private async Task AddCategory()
