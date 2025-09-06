@@ -18,6 +18,12 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
+    <i:Interaction.Triggers>
+        <i:KeyTrigger Key="Escape">
+            <i:InvokeCommandAction Command="{Binding CloseDialogVocabCommand}" />
+        </i:KeyTrigger>
+    </i:Interaction.Triggers>
+
     <Grid Background="#B2000000" FocusManager.FocusedElement="{Binding ElementName=focus}">
         <Border Style="{StaticResource 1}">
             <StackPanel>
