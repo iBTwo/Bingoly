@@ -123,6 +123,8 @@
                         <!--  List từ  -->
                         <ListView Grid.Row="1" Style="{StaticResource 15}" />
 
+                        <!--  No data  -->
+                        <ContentPresenter Grid.Row="1" ContentTemplate="{StaticResource 58}" />
                     </Grid>
 
                 </Border>
