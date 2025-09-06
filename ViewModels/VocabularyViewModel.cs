@@ -275,6 +275,8 @@ namespace Bingoly.ViewModels
             Series = null;
             DialogOfVocabularyViewModel = null;
             DialogConfirmViewModel = null;
+            currentSearchText = null;
+            SearchText = null;
         }
     }
 }
