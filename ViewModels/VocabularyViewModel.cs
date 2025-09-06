@@ -55,6 +55,7 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private async Task SearchWord()
         {
+            SearchText = SearchText?.Trim();
 
             if (string.IsNullOrWhiteSpace(SearchText) || SearchText == currentSearchText)
             {

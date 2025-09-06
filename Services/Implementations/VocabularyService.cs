@@ -21,7 +21,7 @@ namespace Bingoly.Services.Implementations
 
             if (!string.IsNullOrWhiteSpace(searchText))
             {
-                query = query.Where(xuanly => EF.Functions.Like(xuanly.EnglishWord, $"%{searchText.Trim()}%"));
+                query = query.Where(xuanly => EF.Functions.Like(xuanly.EnglishWord, $"%{searchText}%"));
             }
 
             var data = await query.OrderByDescending(xuanly => xuanly.CreatedDate).Skip(skip).Take(take).ToListAsync();
