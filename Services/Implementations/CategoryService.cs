@@ -56,7 +56,9 @@ namespace Bingoly.Services.Implementations
                 query = query.Where(xuanly => EF.Functions.Like(xuanly.CategoryName, $"%{searchtext.Trim()}%"));
             }
 
-            return await query.OrderBy(c => c.CategoryName).Skip(skip).Take(take).ToListAsync();
+            // Sắp xếp theo chữ cái đầu tiên (A-Z), sau đó theo tên
+            return await query.OrderBy(c => c.CategoryName.ToUpper().Substring(0, 1)).ThenBy(c => c.CategoryName).Skip(skip).Take(take).ToListAsync();
+
         }
 
         public async Task<int?> GetCategoryIdByNameAsync(string? categoryName)
