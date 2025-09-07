@@ -460,24 +460,6 @@
                                             <ItemsPresenter />
                                         </ScrollViewer>
 
-                                        <!--  Loading...  -->
-                                        <TextBlock HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center"
-                                                   FontSize="14"
-                                                   Foreground="White"
-                                                   Text="Loading...">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
-                                                    <Setter Property="Visibility" Value="Collapsed" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsLoading}" Value="True">
-                                                            <Setter Property="Visibility" Value="Visible" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-
                                         <!--  Khi không có dữ liệu  -->
                                         <TextBlock HorizontalAlignment="Center"
                                                    VerticalAlignment="Center"

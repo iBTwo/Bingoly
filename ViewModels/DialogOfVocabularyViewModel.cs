@@ -36,7 +36,6 @@ namespace Bingoly.ViewModels
         private bool hasMoreData = true;
         [ObservableProperty]
         private bool isLoading = false;
-        private bool IsloadOnce = false;
 
         [ObservableProperty]
         private string? searchText;
@@ -249,11 +248,6 @@ namespace Bingoly.ViewModels
             IsLoading = true;
             try
             {
-                if (CategoryList.Count == 0 && !IsloadOnce)
-                {
-                    await Task.Delay(200);
-                    IsloadOnce = true;
-                }
                 var newItems = await _CategoryService.GetAllCategoriesAsync(skip, take, SearchText);
                 var itemsList = newItems.ToList();
 
