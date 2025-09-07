@@ -1808,7 +1808,7 @@
         <Setter Property="ItemsSource" Value="{Binding CategoryList}" />
         <Setter Property="DisplayMemberPath" Value="CategoryName" />
         <Setter Property="StaysOpenOnEdit" Value="True" />
-        <Setter Property="Text" Value="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+        <Setter Property="Text" Value="{Binding SearchText2, UpdateSourceTrigger=PropertyChanged}" />
         <Setter Property="IsTextSearchEnabled" Value="False" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Margin" Value="11,0" />
@@ -1955,24 +1955,6 @@
                                             </ScrollViewer.Resources>
                                             <ItemsPresenter />
                                         </ScrollViewer>
-
-                                        <!--  Loading...  -->
-                                        <TextBlock HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center"
-                                                   FontSize="14"
-                                                   Foreground="White"
-                                                   Text="Loading...">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
-                                                    <Setter Property="Visibility" Value="Collapsed" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsLoading2}" Value="True">
-                                                            <Setter Property="Visibility" Value="Visible" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
 
                                         <!--  Khi không có dữ liệu  -->
                                         <TextBlock HorizontalAlignment="Center"

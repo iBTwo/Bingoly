@@ -1,4 +1,5 @@
 ﻿using Bingoly.Assets;
+using Bingoly.Models;
 using Bingoly.Services.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -15,6 +16,7 @@ namespace Bingoly.ViewModels
         private readonly IShowDialogService _showDialogService;
         private readonly IVocabularyService _vocabularyService;
         private readonly IVoiceService _voiceService;
+        private readonly ICategoryService _categoryService;
 
         [ObservableProperty]
         private DialogOfVocabularyViewModel? dialogOfVocabularyViewModel;
@@ -41,18 +43,105 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private bool isInitialLoading = true;
 
-        public VocabularyViewModel(IShowDialogService showDialogService, IVocabularyService vocabularyService, IVoiceService voiceService)
+        public ObservableCollection<Category> CategoryList { get; } = new();
+
+        private int skip2 = 0;
+        private int take2 = 10;
+        [ObservableProperty]
+        private bool isLoading2 = false;
+        private bool hasMoreData2 = true;
+
+        [ObservableProperty]
+        private string? searchText2;
+
+        private CancellationTokenSource? _debounce;
+
+        public VocabularyViewModel(IShowDialogService showDialogService, IVocabularyService vocabularyService, IVoiceService voiceService, ICategoryService categoryService)
         {
             System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 created_111111111111111111111111111");
 
             _showDialogService = showDialogService;
             _vocabularyService = vocabularyService;
             _voiceService = voiceService;
+            _categoryService = categoryService;
         }
 
         ~VocabularyViewModel()
         {
             System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 destroyed_111111111111111111111111111");
+        }
+
+        partial void OnSearchText2Changed(string? value)
+        {
+            _debounce?.Cancel();
+            _debounce?.Dispose();
+            _debounce = new CancellationTokenSource();
+
+            _ = DebounceSearchText(value, _debounce.Token);
+        }
+
+        private async Task DebounceSearchText(string? value, CancellationToken cancel)
+        {
+
+            await Task.Delay(500, cancel);
+
+            if (!cancel.IsCancellationRequested)
+            {
+
+                hasMoreData2 = true;
+
+                for (int i = CategoryList.Count - 1; i >= 0; i--)
+                {
+                    if (!CategoryList[i].CategoryName.Equals(SearchText2, StringComparison.OrdinalIgnoreCase))
+                    {
+                        CategoryList.RemoveAt(i);
+                    }
+                }
+                skip2 = CategoryList.Count;
+
+                await GetCategoriesName(value);
+            }
+        }
+
+        [RelayCommand]
+        private async Task GetCategoriesName(string? value)
+        {
+            if (IsLoading2 || !hasMoreData2)
+            {
+                return;
+            }
+            IsLoading2 = true;
+            try
+            {
+                var newItems = await _categoryService.GetAllCategoriesAsync(skip2, take2, SearchText2);
+                var itemsList = newItems.ToList();
+
+                if (itemsList.Count == 0)
+                {
+                    hasMoreData2 = false;
+                    return;
+                }
+                if (itemsList.Count < take2)
+                {
+                    hasMoreData2 = false;
+                }
+                foreach (var item in itemsList)
+                {
+                    if (!CategoryList.Any(c => c.CategoryId == item.CategoryId))
+                    {
+                        CategoryList.Add(item);
+                    }
+                }
+                skip2 += take2;
+            }
+            catch
+            {
+                System.Diagnostics.Debug.WriteLine("Error loading categories.");
+            }
+            finally
+            {
+                IsLoading2 = false;
+            }
         }
 
 
@@ -286,6 +375,14 @@ namespace Bingoly.ViewModels
             DialogConfirmViewModel = null;
             currentSearchText = string.Empty;
             SearchText = string.Empty;
+            CategoryList.Clear();
+            skip2 = 0;
+            IsLoading2 = false;
+            hasMoreData2 = true;
+            SearchText2 = string.Empty;
+            _debounce?.Cancel();
+            _debounce?.Dispose();
+            _debounce = null;
         }
     }
 }
