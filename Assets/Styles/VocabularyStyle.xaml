@@ -1847,7 +1847,8 @@
                                      CaretBrush="White"
                                      FontSize="13"
                                      FontWeight="Medium"
-                                     Foreground="White" />
+                                     Foreground="White"
+                                     IsReadOnly="True" />
 
                             <!--  Nút dropdown  -->
                             <ToggleButton Grid.Column="1"
@@ -2003,6 +2004,13 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
                             <Setter Property="BorderBrush" Value="#3E659F" />
+                        </Trigger>
+                        <!--  THÊM TRIGGER NÀY  -->
+                        <Trigger Property="IsDropDownOpen" Value="True">
+                            <Setter TargetName="PART_EditableTextBox" Property="IsReadOnly" Value="False" />
+                        </Trigger>
+                        <Trigger Property="IsDropDownOpen" Value="False">
+                            <Setter TargetName="PART_EditableTextBox" Property="IsReadOnly" Value="True" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
