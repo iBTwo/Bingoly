@@ -55,7 +55,6 @@ namespace Bingoly.ViewModels
             System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 destroyed_111111111111111111111111111");
         }
 
-        int count = 0;
 
         [RelayCommand]
         private async Task SearchWord()
@@ -64,8 +63,6 @@ namespace Bingoly.ViewModels
 
             if (SearchText == currentSearchText)
             {
-                count++;
-                System.Diagnostics.Debug.WriteLine($"SearchText unchanged. Count: {count}");
                 return;
             }
 
