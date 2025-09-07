@@ -109,7 +109,7 @@
                 <Border Grid.Row="2" Style="{StaticResource 11}">
                     <StackPanel Style="{StaticResource 59}">
                         <ComboBox Style="{StaticResource 60}">
-                            <ComboBoxItem Content="CEFR" IsSelected="True" />
+                            <ComboBoxItem Content="Tất cả CEFR" IsSelected="True" />
                             <ComboBoxItem Content="A1" />
                             <ComboBoxItem Content="A2" />
                             <ComboBoxItem Content="B1" />
@@ -118,7 +118,7 @@
                             <ComboBoxItem Content="C2" />
                         </ComboBox>
                         <ComboBox Style="{StaticResource 60}">
-                            <ComboBoxItem Content="Loại từ" IsSelected="True" />
+                            <ComboBoxItem Content="Tất cả loại từ" IsSelected="True" />
                             <ComboBoxItem Content="Noun" />
                             <ComboBoxItem Content="Verb" />
                             <ComboBoxItem Content="Adjective" />
