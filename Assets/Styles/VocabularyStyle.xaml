@@ -1808,7 +1808,7 @@
         <Setter Property="ItemsSource" Value="{Binding CategoryList}" />
         <Setter Property="DisplayMemberPath" Value="CategoryName" />
         <Setter Property="SelectedValuePath" Value="CategoryId" />
-        <Setter Property="SelectedValue" Value="{Binding Test}" />
+        <Setter Property="SelectedValue" Value="{Binding FilterCategory}" />
         <Setter Property="StaysOpenOnEdit" Value="True" />
         <Setter Property="Text" Value="{Binding SearchText2, UpdateSourceTrigger=PropertyChanged}" />
         <Setter Property="IsTextSearchEnabled" Value="False" />
