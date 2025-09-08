@@ -112,7 +112,7 @@
                                   SelectedValuePath="Content"
                                   Style="{StaticResource 60}">
                             <ComboBoxItem Content="Tất cả CEFR" />
-                            <ComboBoxItem Content="None" />
+                            <ComboBoxItem Content="Chưa xác định" />
                             <ComboBoxItem Content="A1" />
                             <ComboBoxItem Content="A2" />
                             <ComboBoxItem Content="B1" />
@@ -124,7 +124,7 @@
                                   SelectedValuePath="Content"
                                   Style="{StaticResource 60}">
                             <ComboBoxItem Content="Tất cả loại từ" />
-                            <ComboBoxItem Content="None" />
+                            <ComboBoxItem Content="Chưa xác định" />
                             <ComboBoxItem Content="Noun" />
                             <ComboBoxItem Content="Verb" />
                             <ComboBoxItem Content="Adjective" />

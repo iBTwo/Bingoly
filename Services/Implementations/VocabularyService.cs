@@ -28,7 +28,7 @@ namespace Bingoly.Services.Implementations
             // filter by CEFR level
             if (cefrFilter != "Tất cả CEFR")
             {
-                if (cefrFilter == "None")
+                if (cefrFilter == "Chưa xác định")
                 {
                     query = query.Where(xuanly => xuanly.CefrLevel == "-");
                 }
@@ -41,7 +41,7 @@ namespace Bingoly.Services.Implementations
             // filter by word type
             if (wordTypeFilter != "Tất cả loại từ")
             {
-                if (wordTypeFilter == "None")
+                if (wordTypeFilter == "Chưa xác định")
                 {
                     query = query.Where(xuanly => xuanly.WordType == "-");
                 }
