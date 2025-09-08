@@ -108,8 +108,10 @@
                 <!--  Filter  -->
                 <Border Grid.Row="2" Style="{StaticResource 11}">
                     <StackPanel Style="{StaticResource 59}">
-                        <ComboBox Style="{StaticResource 60}">
-                            <ComboBoxItem Content="Tất cả CEFR" IsSelected="True" />
+                        <ComboBox SelectedValue="{Binding FilterCefr}"
+                                  SelectedValuePath="Content"
+                                  Style="{StaticResource 60}">
+                            <ComboBoxItem Content="Tất cả CEFR" />
                             <ComboBoxItem Content="A1" />
                             <ComboBoxItem Content="A2" />
                             <ComboBoxItem Content="B1" />
@@ -117,15 +119,19 @@
                             <ComboBoxItem Content="C1" />
                             <ComboBoxItem Content="C2" />
                         </ComboBox>
-                        <ComboBox Style="{StaticResource 60}">
-                            <ComboBoxItem Content="Tất cả loại từ" IsSelected="True" />
+                        <ComboBox SelectedValue="{Binding FilterTypeOfWord}"
+                                  SelectedValuePath="Content"
+                                  Style="{StaticResource 60}">
+                            <ComboBoxItem Content="Tất cả loại từ" />
                             <ComboBoxItem Content="Noun" />
                             <ComboBoxItem Content="Verb" />
                             <ComboBoxItem Content="Adjective" />
                             <ComboBoxItem Content="Adverb" />
                         </ComboBox>
-                        <ComboBox Style="{StaticResource 60}">
-                            <ComboBoxItem Content="Trạng thái" IsSelected="True" />
+                        <ComboBox SelectedValue="{Binding FilterStatus}"
+                                  SelectedValuePath="Content"
+                                  Style="{StaticResource 60}">
+                            <ComboBoxItem Content="Trạng thái" />
                             <ComboBoxItem Content="Thành thạo" />
                             <ComboBoxItem Content="Đang học" />
                             <ComboBoxItem Content="Yêu thích" />

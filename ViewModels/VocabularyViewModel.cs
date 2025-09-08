@@ -56,6 +56,15 @@ namespace Bingoly.ViewModels
 
         private CancellationTokenSource? _debounce;
 
+
+        [ObservableProperty]
+        private string? filterCefr = "Tất cả CEFR";
+        [ObservableProperty]
+        private string? filterTypeOfWord = "Tất cả loại từ";
+        [ObservableProperty]
+        private string? filterStatus = "Trạng thái";
+        private int? FilterCategory;
+
         public VocabularyViewModel(IShowDialogService showDialogService, IVocabularyService vocabularyService, IVoiceService voiceService, ICategoryService categoryService)
         {
             System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 created_111111111111111111111111111");
