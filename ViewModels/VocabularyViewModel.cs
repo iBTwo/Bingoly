@@ -52,7 +52,7 @@ namespace Bingoly.ViewModels
         private bool hasMoreData2 = true;
 
         [ObservableProperty]
-        private string? searchText2;
+        private string? searchText2 = string.Empty;
 
         private CancellationTokenSource? _debounce;
 
@@ -125,6 +125,17 @@ namespace Bingoly.ViewModels
                 {
                     hasMoreData2 = false;
                 }
+
+                if (skip2 == 0 && string.IsNullOrEmpty(SearchText2))
+                {
+                    var allCategoriesItem = new Category
+                    {
+                        CategoryId = 0,
+                        CategoryName = "Tất cả thể loại"
+                    };
+                    CategoryList.Insert(0, allCategoriesItem);
+                }
+
                 foreach (var item in itemsList)
                 {
                     if (!CategoryList.Any(c => c.CategoryId == item.CategoryId))

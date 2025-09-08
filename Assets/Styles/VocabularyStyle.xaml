@@ -1807,6 +1807,8 @@
         <Setter Property="IsEditable" Value="True" />
         <Setter Property="ItemsSource" Value="{Binding CategoryList}" />
         <Setter Property="DisplayMemberPath" Value="CategoryName" />
+        <Setter Property="SelectedValuePath" Value="CategoryId" />
+        <Setter Property="SelectedValue" Value="{Binding Test}" />
         <Setter Property="StaysOpenOnEdit" Value="True" />
         <Setter Property="Text" Value="{Binding SearchText2, UpdateSourceTrigger=PropertyChanged}" />
         <Setter Property="IsTextSearchEnabled" Value="False" />
@@ -1848,7 +1850,21 @@
                                      FontSize="13"
                                      FontWeight="Medium"
                                      Foreground="White"
+                                     IsInactiveSelectionHighlightEnabled="False"
                                      IsReadOnly="True" />
+
+
+                            <!--  THÊM PLACEHOLDER TEXT  -->
+                            <TextBlock x:Name="PlaceholderText"
+                                       Grid.Column="0"
+                                       Padding="10,0,0,0"
+                                       VerticalAlignment="Center"
+                                       FontSize="13"
+                                       FontWeight="Medium"
+                                       Foreground="White"
+                                       IsHitTestVisible="False"
+                                       Text="Tất cả thể loại"
+                                       Visibility="Collapsed" />
 
                             <!--  Nút dropdown  -->
                             <ToggleButton Grid.Column="1"
@@ -1993,6 +2009,14 @@
                         </Trigger>
                         <Trigger Property="IsDropDownOpen" Value="False">
                             <Setter TargetName="PART_EditableTextBox" Property="IsReadOnly" Value="True" />
+                        </Trigger>
+
+                        <DataTrigger Binding="{Binding SearchText2}" Value="">
+                            <Setter TargetName="PlaceholderText" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+
+                        <Trigger Property="IsDropDownOpen" Value="True">
+                            <Setter TargetName="PlaceholderText" Property="Visibility" Value="Collapsed" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
