@@ -26,7 +26,7 @@ namespace Bingoly.Services.Implementations
             }
 
             // filter by CEFR level
-            if (!string.IsNullOrWhiteSpace(cefrFilter) && cefrFilter != "Tất cả CEFR")
+            if (cefrFilter != "Tất cả CEFR")
             {
                 if (cefrFilter == "None")
                 {
@@ -39,7 +39,7 @@ namespace Bingoly.Services.Implementations
             }
 
             // filter by word type
-            if (!string.IsNullOrWhiteSpace(wordTypeFilter) && wordTypeFilter != "Tất cả loại từ")
+            if (wordTypeFilter != "Tất cả loại từ")
             {
                 if (wordTypeFilter == "None")
                 {
@@ -57,7 +57,7 @@ namespace Bingoly.Services.Implementations
             }
 
             // filter by status
-            if (!string.IsNullOrWhiteSpace(statusFilter) && statusFilter != "Trạng thái")
+            if (statusFilter != "Trạng thái")
             {
                 switch (statusFilter)
                 {
