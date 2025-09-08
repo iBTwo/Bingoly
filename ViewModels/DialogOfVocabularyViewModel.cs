@@ -308,6 +308,19 @@ namespace Bingoly.ViewModels
             SelectedCefr = _DialogOfVocab.ToggleCefr(item, CefrList);
         }
 
+        // Auto-capitalize first letter of English word
+        partial void OnEnglishWordChanged(string value)
+        {
+            if (!string.IsNullOrEmpty(value) && value.Length > 0)
+            {
+                var firstChar = value[0];
+                if (char.IsLower(firstChar))
+                {
+                    EnglishWord = char.ToUpper(firstChar) + value.Substring(1);
+                }
+            }
+        }
+
         // 1. close dialog
         [RelayCommand]
         private void CloseDialogVocab()
