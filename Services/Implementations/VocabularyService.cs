@@ -15,7 +15,7 @@ namespace Bingoly.Services.Implementations
             _Context = context;
         }
 
-        public async Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take, string? searchText, string? cefrFilter)
+        public async Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take, string? searchText, string? cefrFilter, string? wordTypeFilter)
         {
             var query = _Context.Vocabularies.AsNoTracking();
 
@@ -35,6 +35,24 @@ namespace Bingoly.Services.Implementations
                 else
                 {
                     query = query.Where(xuanly => xuanly.CefrLevel == cefrFilter);
+                }
+            }
+
+            // filter by word type
+            if (!string.IsNullOrWhiteSpace(wordTypeFilter) && wordTypeFilter != "Tất cả loại từ")
+            {
+                if (wordTypeFilter == "None")
+                {
+                    query = query.Where(xuanly => xuanly.WordType == "-");
+                }
+                else
+                {
+                    query = query.Where(xuanly => 
+                        EF.Functions.Like(xuanly.WordType, $"{wordTypeFilter},%") ||  // Bắt đầu
+                        EF.Functions.Like(xuanly.WordType, $"%, {wordTypeFilter},%") ||  // Giữa
+                        EF.Functions.Like(xuanly.WordType, $"%, {wordTypeFilter}") ||  // Cuối
+                        xuanly.WordType == wordTypeFilter  // Chỉ có một từ
+                    );
                 }
             }
 
