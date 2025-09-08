@@ -2001,6 +2001,10 @@
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Border" Property="BorderBrush" Value="#3E659F" />
+                            <Setter TargetName="Border" Property="Background" Value="#2A3A4D" />
+                        </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
                             <Setter Property="BorderBrush" Value="#3E659F" />
                         </Trigger>
