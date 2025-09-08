@@ -297,6 +297,12 @@ namespace Bingoly.ViewModels
                     if (itemToRemove != null)
                     {
                         VocabularyList.Remove(itemToRemove);
+                        
+                        // Auto-load more items if list has less than 10 items after deletion
+                        if (VocabularyList.Count < 10 && hasMoreData && !isLoading)
+                        {
+                            _ = LazyLoadingGetVocabularies();
+                        }
                     }
                     VocabularyDetail = null;
                     Series = null;
