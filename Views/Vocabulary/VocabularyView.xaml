@@ -149,7 +149,14 @@
                         </Grid.RowDefinitions>
                         <!--  Danh sách từ vựng  -->
                         <Border Grid.Row="0" Style="{StaticResource 13}">
-                            <TextBlock Style="{StaticResource 14}" Text="Danh sách từ vựng" />
+                            <DockPanel>
+                                <TextBlock Style="{StaticResource 14}" Text="Danh sách từ vựng" />
+                                <TextBlock Style="{StaticResource 62}">
+                                    <Run Foreground="White" Text="Đang tìm kiếm:  &quot;" />
+                                    <Run Foreground="Yellow" Text="{Binding CurrentSearchText}" />
+                                    <Run Foreground="White" Text="&quot;" />
+                                </TextBlock>
+                            </DockPanel>
                         </Border>
                         <!--  List từ  -->
                         <ListView Grid.Row="1" Style="{StaticResource 15}" />
