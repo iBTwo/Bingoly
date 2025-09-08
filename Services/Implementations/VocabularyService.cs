@@ -28,7 +28,7 @@ namespace Bingoly.Services.Implementations
             // filter by CEFR level
             if (!string.IsNullOrWhiteSpace(cefrFilter) && cefrFilter != "Tất cả CEFR")
             {
-                if (cefrFilter == "No CEFR")
+                if (cefrFilter == "None")
                 {
                     query = query.Where(xuanly => xuanly.CefrLevel == "-");
                 }
