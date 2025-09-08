@@ -15,7 +15,7 @@ namespace Bingoly.Services.Implementations
             _Context = context;
         }
 
-        public async Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take, string? searchText, string? cefrFilter, string? wordTypeFilter)
+        public async Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take, string? searchText, string? cefrFilter, string? wordTypeFilter, string? statusFilter)
         {
             var query = _Context.Vocabularies.AsNoTracking();
 
@@ -47,12 +47,29 @@ namespace Bingoly.Services.Implementations
                 }
                 else
                 {
-                    query = query.Where(xuanly => 
+                    query = query.Where(xuanly =>
                         EF.Functions.Like(xuanly.WordType, $"{wordTypeFilter},%") ||  // Bắt đầu
                         EF.Functions.Like(xuanly.WordType, $"%, {wordTypeFilter},%") ||  // Giữa
                         EF.Functions.Like(xuanly.WordType, $"%, {wordTypeFilter}") ||  // Cuối
                         xuanly.WordType == wordTypeFilter  // Chỉ có một từ
                     );
+                }
+            }
+
+            // filter by status
+            if (!string.IsNullOrWhiteSpace(statusFilter) && statusFilter != "Trạng thái")
+            {
+                switch (statusFilter)
+                {
+                    case "Yêu thích":
+                        query = query.Where(xuanly => xuanly.IsFavorite == true);
+                        break;
+                    case "Thành thạo":
+                        query = query.Where(xuanly => xuanly.Proficient >= 100);
+                        break;
+                    case "Đang học":
+                        query = query.Where(xuanly => xuanly.Proficient < 100);
+                        break;
                 }
             }
 

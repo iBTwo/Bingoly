@@ -101,6 +101,16 @@ namespace Bingoly.ViewModels
             _ = LazyLoadingGetVocabularies();
         }
 
+        partial void OnFilterStatusChanged(string? value)
+        {
+            VocabularyList.Clear();
+            skip = 0;
+            isLoading = false;
+            hasMoreData = true;
+            IsInitialLoading = true;
+            _ = LazyLoadingGetVocabularies();
+        }
+
         partial void OnSearchText2Changed(string? value)
         {
             _debounce?.Cancel();
@@ -373,7 +383,7 @@ namespace Bingoly.ViewModels
             {
                 await Task.Delay(100);
 
-                var newVocabularies = await _vocabularyService.GetAllVocabulariesAsync(skip, take, CurrentSearchText, FilterCefr, FilterTypeOfWord);
+                var newVocabularies = await _vocabularyService.GetAllVocabulariesAsync(skip, take, CurrentSearchText, FilterCefr, FilterTypeOfWord, FilterStatus);
                 var itemList = newVocabularies.ToList();
 
                 if (itemList.Count == 0)
