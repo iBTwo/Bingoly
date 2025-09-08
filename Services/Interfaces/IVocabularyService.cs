@@ -4,7 +4,7 @@ namespace Bingoly.Services.Interfaces
 {
     public interface IVocabularyService
     {
-        Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take, string? searchText);
+        Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take, string? searchText, string? cefrFilter);
         Task<bool?> UpdateFavoriteAsync(int vocabularyId, bool isFavorite);
         Task<VocabularyItemDetailDTO?> GetVocabularyByIdAsync(int vocabularyId);
         Task<int> DeleteVocabularyById(int vocabularyId);

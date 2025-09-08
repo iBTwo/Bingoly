@@ -15,13 +15,27 @@ namespace Bingoly.Services.Implementations
             _Context = context;
         }
 
-        public async Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take, string? searchText)
+        public async Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take, string? searchText, string? cefrFilter)
         {
             var query = _Context.Vocabularies.AsNoTracking();
 
+            // search
             if (!string.IsNullOrWhiteSpace(searchText))
             {
                 query = query.Where(xuanly => EF.Functions.Like(xuanly.EnglishWord, $"%{searchText}%"));
+            }
+
+            // filter by CEFR level
+            if (!string.IsNullOrWhiteSpace(cefrFilter) && cefrFilter != "Tất cả CEFR")
+            {
+                if (cefrFilter == "No CEFR")
+                {
+                    query = query.Where(xuanly => xuanly.CefrLevel == "-");
+                }
+                else
+                {
+                    query = query.Where(xuanly => xuanly.CefrLevel == cefrFilter);
+                }
             }
 
             var data = await query.OrderByDescending(xuanly => xuanly.CreatedDate).Skip(skip).Take(take).ToListAsync();

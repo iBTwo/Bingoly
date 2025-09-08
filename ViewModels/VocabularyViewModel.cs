@@ -38,6 +38,7 @@ namespace Bingoly.ViewModels
         private IEnumerable<ISeries>? series;
 
         public string SearchText { get; set; } = string.Empty;
+        [ObservableProperty]
         private string currentSearchText = string.Empty;
 
         [ObservableProperty]
@@ -78,6 +79,16 @@ namespace Bingoly.ViewModels
         ~VocabularyViewModel()
         {
             System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 destroyed_111111111111111111111111111");
+        }
+
+        partial void OnFilterCefrChanged(string? value)
+        {
+            VocabularyList.Clear();
+            skip = 0;
+            isLoading = false;
+            hasMoreData = true;
+            IsInitialLoading = true;
+            _ = LazyLoadingGetVocabularies();
         }
 
         partial void OnSearchText2Changed(string? value)
@@ -170,18 +181,18 @@ namespace Bingoly.ViewModels
         {
             SearchText = SearchText.Trim();
 
-            if (SearchText == currentSearchText)
+            if (SearchText == CurrentSearchText)
             {
                 return;
             }
 
-            currentSearchText = SearchText;
+            CurrentSearchText = SearchText;
             VocabularyList.Clear();
             skip = 0;
             isLoading = false;
             hasMoreData = true;
             IsInitialLoading = true; // Reset khi search mới
-            await LazyLoadingGetVocabularies(currentSearchText);
+            await LazyLoadingGetVocabularies();
         }
 
         [RelayCommand]
@@ -341,7 +352,7 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private async Task LazyLoadingGetVocabularies(string? currentSearchText)
+        private async Task LazyLoadingGetVocabularies()
         {
             if (isLoading || !hasMoreData)
             {
@@ -352,7 +363,7 @@ namespace Bingoly.ViewModels
             {
                 await Task.Delay(100);
 
-                var newVocabularies = await _vocabularyService.GetAllVocabulariesAsync(skip, take, currentSearchText);
+                var newVocabularies = await _vocabularyService.GetAllVocabulariesAsync(skip, take, CurrentSearchText, FilterCefr);
                 var itemList = newVocabularies.ToList();
 
                 if (itemList.Count == 0)
@@ -393,7 +404,7 @@ namespace Bingoly.ViewModels
             Series = null;
             DialogOfVocabularyViewModel = null;
             DialogConfirmViewModel = null;
-            currentSearchText = string.Empty;
+            CurrentSearchText = string.Empty;
             SearchText = string.Empty;
             CategoryList.Clear();
             skip2 = 0;
@@ -403,6 +414,10 @@ namespace Bingoly.ViewModels
             _debounce?.Cancel();
             _debounce?.Dispose();
             _debounce = null;
+            FilterCefr = "Tất cả CEFR";
+            FilterTypeOfWord = "Tất cả loại từ";
+            FilterStatus = "Trạng thái";
+            FilterCategory = null;
         }
     }
 }
