@@ -1973,7 +1973,8 @@
                                         </ScrollViewer>
 
                                         <!--  Khi không có dữ liệu  -->
-                                        <TextBlock HorizontalAlignment="Center"
+                                        <TextBlock Margin="-10,0,0,0"
+                                                   HorizontalAlignment="Center"
                                                    VerticalAlignment="Center"
                                                    FontSize="14"
                                                    Foreground="White"
