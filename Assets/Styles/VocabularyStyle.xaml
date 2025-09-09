@@ -1820,8 +1820,6 @@
         <Setter Property="IsEditable" Value="True" />
         <Setter Property="ItemsSource" Value="{Binding CategoryList}" />
         <Setter Property="DisplayMemberPath" Value="CategoryName" />
-        <Setter Property="SelectedValuePath" Value="CategoryId" />
-        <Setter Property="SelectedValue" Value="{Binding FilterCategory}" />
         <Setter Property="StaysOpenOnEdit" Value="True" />
         <Setter Property="Text" Value="{Binding SearchText2, UpdateSourceTrigger=PropertyChanged}" />
         <Setter Property="IsTextSearchEnabled" Value="False" />
@@ -2059,6 +2057,11 @@
                                         Padding="{TemplateBinding Padding}"
                                         Background="Transparent"
                                         CornerRadius="5">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="MouseLeftButtonUp">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.FilterCategoryCommand, RelativeSource={RelativeSource AncestorType=ComboBox}}" CommandParameter="{Binding CategoryId}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
                                     <TextBlock MaxWidth="170"
                                                VerticalAlignment="Center"
                                                Foreground="{TemplateBinding Foreground}"

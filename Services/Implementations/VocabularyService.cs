@@ -15,7 +15,7 @@ namespace Bingoly.Services.Implementations
             _Context = context;
         }
 
-        public async Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take, string? searchText, string? cefrFilter, string? wordTypeFilter, string? statusFilter)
+        public async Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take, string? searchText, string? cefrFilter, string? wordTypeFilter, string? statusFilter, int categoryFilter)
         {
             var query = _Context.Vocabularies.AsNoTracking();
 
@@ -71,6 +71,12 @@ namespace Bingoly.Services.Implementations
                         query = query.Where(xuanly => xuanly.Proficient < 100);
                         break;
                 }
+            }
+
+            // filter by category
+            if (categoryFilter != 0)
+            {
+                query = query.Where(xuanly => xuanly.CategoryId == categoryFilter);
             }
 
             var data = await query.OrderByDescending(xuanly => xuanly.CreatedDate).Skip(skip).Take(take).ToListAsync();

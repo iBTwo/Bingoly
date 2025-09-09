@@ -64,7 +64,7 @@ namespace Bingoly.ViewModels
         private string? filterTypeOfWord = "Tất cả loại từ";
         [ObservableProperty]
         private string? filterStatus = "Trạng thái";
-        private int? FilterCategory;
+        private int CategoryId;
 
         public VocabularyViewModel(IShowDialogService showDialogService, IVocabularyService vocabularyService, IVoiceService voiceService, ICategoryService categoryService)
         {
@@ -79,6 +79,18 @@ namespace Bingoly.ViewModels
         ~VocabularyViewModel()
         {
             System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 destroyed_111111111111111111111111111");
+        }
+
+        [RelayCommand]
+        private async Task FilterCategory(int categoryid)
+        {
+            CategoryId = categoryid;
+            VocabularyList.Clear();
+            skip = 0;
+            isLoading = false;
+            hasMoreData = true;
+            IsInitialLoading = true;
+            await LazyLoadingGetVocabularies();
         }
 
         partial void OnFilterCefrChanged(string? value)
@@ -297,7 +309,7 @@ namespace Bingoly.ViewModels
                     if (itemToRemove != null)
                     {
                         VocabularyList.Remove(itemToRemove);
-                        
+
                         // Auto-load more items if list has less than 10 items after deletion
                         if (VocabularyList.Count < 10 && hasMoreData && !isLoading)
                         {
@@ -389,7 +401,7 @@ namespace Bingoly.ViewModels
             {
                 await Task.Delay(100);
 
-                var newVocabularies = await _vocabularyService.GetAllVocabulariesAsync(skip, take, CurrentSearchText, FilterCefr, FilterTypeOfWord, FilterStatus);
+                var newVocabularies = await _vocabularyService.GetAllVocabulariesAsync(skip, take, CurrentSearchText, FilterCefr, FilterTypeOfWord, FilterStatus, CategoryId);
                 var itemList = newVocabularies.ToList();
 
                 if (itemList.Count == 0)
@@ -443,7 +455,7 @@ namespace Bingoly.ViewModels
             FilterCefr = "Tất cả CEFR";
             FilterTypeOfWord = "Tất cả loại từ";
             FilterStatus = "Trạng thái";
-            FilterCategory = null;
+            CategoryId = 0;
         }
     }
 }
