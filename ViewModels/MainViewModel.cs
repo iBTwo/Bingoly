@@ -1,28 +1,40 @@
 ﻿using Bingoly.Assets;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 
 namespace Bingoly.ViewModels
 {
     public partial class MainViewModel : ObservableObject
     {
+        private readonly VocabularyViewModel _vocabularyViewModel;
+        private readonly PracticeViewModel _practiceViewModel;
+        private readonly StatisticsViewModel _statisticsViewModel;
+
         [ObservableProperty]
-        private ObservableObject? currentViewModel = App.Builder.GetRequiredService<StatisticsViewModel>();
+        private ObservableObject? currentViewModel;
 
         [ObservableProperty]
         private string? selectedMenu;
 
-        public MainViewModel()
+        public MainViewModel
+        (
+            VocabularyViewModel vocabularyViewModel,
+            PracticeViewModel practiceViewModel,
+            StatisticsViewModel statisticsViewModel)
         {
+            _vocabularyViewModel = vocabularyViewModel;
+            _practiceViewModel = practiceViewModel;
+            _statisticsViewModel = statisticsViewModel;
 
+            // Set default view to Statistics
+            CurrentViewModel = _statisticsViewModel;
         }
 
         [RelayCommand]
         private void VocabularyView()
         {
-            CurrentViewModel = App.Builder.GetRequiredService<VocabularyViewModel>();
+            CurrentViewModel = _vocabularyViewModel;
             SelectedMenu = MenuType.VocabularyView.ToString();
         }
 
@@ -33,7 +45,7 @@ namespace Bingoly.ViewModels
             {
                 clean.OnNavigatedFrom();
             }
-            CurrentViewModel = App.Builder.GetRequiredService<PracticeViewModel>();
+            CurrentViewModel = _practiceViewModel;
             SelectedMenu = MenuType.PracticeView.ToString();
         }
 
@@ -44,7 +56,7 @@ namespace Bingoly.ViewModels
             {
                 clean.OnNavigatedFrom();
             }
-            CurrentViewModel = App.Builder.GetRequiredService<StatisticsViewModel>();
+            CurrentViewModel = _statisticsViewModel;
             SelectedMenu = MenuType.StatisticsView.ToString();
         }
 
