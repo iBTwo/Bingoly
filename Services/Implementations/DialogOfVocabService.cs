@@ -109,7 +109,7 @@ namespace Bingoly.Services.Implementations
             };
         }
 
-        private readonly ApplicationDbContext _context;
+        private readonly IDbContextFactory<ApplicationDbContext> _contextFactory;
         private readonly ICategoryService _CategoryService;
         private static readonly HttpClient _httpClient = new HttpClient();
         private static readonly Lazy<Dictionary<string, string>> _cefrDict = new(() => LoadCefrData());
@@ -139,9 +139,9 @@ namespace Bingoly.Services.Implementations
         }
 
 
-        public DialogOfVocabService(ApplicationDbContext context, ICategoryService categoryService)
+        public DialogOfVocabService(IDbContextFactory<ApplicationDbContext> contextFactory, ICategoryService categoryService)
         {
-            _context = context;
+            _contextFactory = contextFactory;
             _CategoryService = categoryService;
         }
 
@@ -277,7 +277,8 @@ namespace Bingoly.Services.Implementations
 
             try
             {
-                if (await _context.Vocabularies.AsNoTracking().AnyAsync(xuanly => EF.Functions.Collate(xuanly.EnglishWord, "NOCASE") == englishWord))
+                using var context = _contextFactory.CreateDbContext();
+                if (await context.Vocabularies.AsNoTracking().AnyAsync(xuanly => EF.Functions.Collate(xuanly.EnglishWord, "NOCASE") == englishWord))
                 {
                     error.ErrorEnglish = "Từ này đã có trong từ điển rồi";
                     return null;
@@ -303,8 +304,8 @@ namespace Bingoly.Services.Implementations
                     Note = note
                 };
 
-                _context.Vocabularies.Add(newvocabulary);
-                await _context.SaveChangesAsync();
+                context.Vocabularies.Add(newvocabulary);
+                await context.SaveChangesAsync();
 
                 return new VocabularyItemDetailDTO
                 {
@@ -373,7 +374,8 @@ namespace Bingoly.Services.Implementations
                         return null;
                     }
                 }
-                var updateVocabulary = await _context.Vocabularies.FindAsync(vocabularyId);
+                using var context = _contextFactory.CreateDbContext();
+                var updateVocabulary = await context.Vocabularies.FindAsync(vocabularyId);
                 if (updateVocabulary != null)
                 {
                     updateVocabulary.VietnameseWord = vietnameseWord;
@@ -384,7 +386,7 @@ namespace Bingoly.Services.Implementations
                     updateVocabulary.Note = note;
                 }
 
-                await _context.SaveChangesAsync();
+                await context.SaveChangesAsync();
 
                 return new VocabularyItemDetailDTO
                 {

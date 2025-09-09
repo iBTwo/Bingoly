@@ -7,17 +7,17 @@ namespace Bingoly.Services.Implementations
 {
     public partial class VocabularyService : IVocabularyService
     {
+        private readonly IDbContextFactory<ApplicationDbContext> _contextFactory;
 
-        private readonly ApplicationDbContext _Context;
-
-        public VocabularyService(ApplicationDbContext context)
+        public VocabularyService(IDbContextFactory<ApplicationDbContext> contextFactory)
         {
-            _Context = context;
+            _contextFactory = contextFactory;
         }
 
         public async Task<IEnumerable<VocabularyItemDTO>> GetAllVocabulariesAsync(int skip, int take, string? searchText, string? cefrFilter, string? wordTypeFilter, string? statusFilter, int categoryFilter)
         {
-            var query = _Context.Vocabularies.AsNoTracking();
+            using var context = _contextFactory.CreateDbContext();
+            var query = context.Vocabularies.AsNoTracking();
 
             // search
             if (!string.IsNullOrWhiteSpace(searchText))
@@ -99,11 +99,12 @@ namespace Bingoly.Services.Implementations
         {
             try
             {
-                var vocabulary = await _Context.Vocabularies.FindAsync(vocabularyId);
+                using var context = _contextFactory.CreateDbContext();
+                var vocabulary = await context.Vocabularies.FindAsync(vocabularyId);
                 if (vocabulary != null)
                 {
                     vocabulary.IsFavorite = !isFavorite;
-                    await _Context.SaveChangesAsync();
+                    await context.SaveChangesAsync();
                     return vocabulary.IsFavorite;
                 }
                 return null;
@@ -118,7 +119,8 @@ namespace Bingoly.Services.Implementations
         {
             try
             {
-                var vocabulary = await _Context.Vocabularies.Include(xuanly => xuanly.Category).AsNoTracking().FirstOrDefaultAsync(v => v.VocabularyId == vocabularyId);
+                using var context = _contextFactory.CreateDbContext();
+                var vocabulary = await context.Vocabularies.Include(xuanly => xuanly.Category).AsNoTracking().FirstOrDefaultAsync(v => v.VocabularyId == vocabularyId);
                 if (vocabulary != null)
                 {
                     return new VocabularyItemDetailDTO
@@ -153,11 +155,12 @@ namespace Bingoly.Services.Implementations
         {
             try
             {
-                var vocabulary = await _Context.Vocabularies.FindAsync(vocabularyId);
+                using var context = _contextFactory.CreateDbContext();
+                var vocabulary = await context.Vocabularies.FindAsync(vocabularyId);
                 if (vocabulary != null)
                 {
-                    _Context.Vocabularies.Remove(vocabulary);
-                    await _Context.SaveChangesAsync();
+                    context.Vocabularies.Remove(vocabulary);
+                    await context.SaveChangesAsync();
                 }
                 return vocabularyId;
             }

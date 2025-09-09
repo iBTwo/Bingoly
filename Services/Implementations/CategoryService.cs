@@ -6,11 +6,11 @@ namespace Bingoly.Services.Implementations
 {
     public class CategoryService : ICategoryService
     {
-        private readonly ApplicationDbContext _Context;
+        private readonly IDbContextFactory<ApplicationDbContext> _contextFactory;
 
-        public CategoryService(ApplicationDbContext context)
+        public CategoryService(IDbContextFactory<ApplicationDbContext> contextFactory)
         {
-            _Context = context;
+            _contextFactory = contextFactory;
         }
 
         public async Task<string> AddCategoryAsync(Category category)
@@ -32,8 +32,9 @@ namespace Bingoly.Services.Implementations
 
             try
             {
-                _Context.Categories.Add(category);
-                await _Context.SaveChangesAsync();
+                using var context = _contextFactory.CreateDbContext();
+                context.Categories.Add(category);
+                await context.SaveChangesAsync();
                 return string.Empty;
             }
             catch
@@ -44,12 +45,14 @@ namespace Bingoly.Services.Implementations
 
         public async Task<bool> CategoryNameExistsAsync(string categoryName)
         {
-            return await _Context.Categories.AsNoTracking().AnyAsync(xuanly => EF.Functions.Collate(xuanly.CategoryName, "NOCASE") == categoryName);
+            using var context = _contextFactory.CreateDbContext();
+            return await context.Categories.AsNoTracking().AnyAsync(xuanly => EF.Functions.Collate(xuanly.CategoryName, "NOCASE") == categoryName);
         }
 
         public async Task<IEnumerable<Category>> GetAllCategoriesAsync(int skip, int take, string? searchtext)
         {
-            var query = _Context.Categories.AsNoTracking();
+            using var context = _contextFactory.CreateDbContext();
+            var query = context.Categories.AsNoTracking();
 
             if (!string.IsNullOrWhiteSpace(searchtext))
             {
@@ -63,12 +66,14 @@ namespace Bingoly.Services.Implementations
 
         public async Task<int?> GetCategoryIdByNameAsync(string? categoryName)
         {
-            return await _Context.Categories.AsNoTracking().Where(xuanly => EF.Functions.Collate(xuanly.CategoryName, "NOCASE") == categoryName).Select(c => (int?)c.CategoryId).FirstOrDefaultAsync();
+            using var context = _contextFactory.CreateDbContext();
+            return await context.Categories.AsNoTracking().Where(xuanly => EF.Functions.Collate(xuanly.CategoryName, "NOCASE") == categoryName).Select(c => (int?)c.CategoryId).FirstOrDefaultAsync();
         }
 
         public async Task<string?> GetCategoryNameByIdAsync(int? categoryId)
         {
-            return await _Context.Categories.AsNoTracking().Where(xuanly => xuanly.CategoryId == categoryId).Select(c => c.CategoryName).FirstOrDefaultAsync();
+            using var context = _contextFactory.CreateDbContext();
+            return await context.Categories.AsNoTracking().Where(xuanly => xuanly.CategoryId == categoryId).Select(c => c.CategoryName).FirstOrDefaultAsync();
         }
 
     }

@@ -76,11 +76,6 @@ namespace Bingoly.ViewModels
             _categoryService = categoryService;
         }
 
-        ~VocabularyViewModel()
-        {
-            System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 destroyed_111111111111111111111111111");
-        }
-
         [RelayCommand]
         private async Task FilterCategory(int categoryid)
         {

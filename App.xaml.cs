@@ -3,6 +3,7 @@ using Bingoly.Services.Implementations;
 using Bingoly.Services.Interfaces;
 using Bingoly.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
 using System.Windows;
 
 namespace Bingoly
@@ -34,8 +35,15 @@ namespace Bingoly
 
         private void ConfigureServices(IServiceCollection services)
         {
-            // Đăng ký data context
-            services.AddDbContext<ApplicationDbContext>();
+            // Đăng ký DbContextFactory thay vì DbContext trực tiếp để tránh memory leak
+            services.AddDbContextFactory<ApplicationDbContext>(options => 
+            {
+                // Sử dụng cùng config như trong ApplicationDbContext.OnConfiguring
+                string folderPath = @"C:\Workspace\Sqlite\Database";
+                string dbPath = System.IO.Path.Combine(folderPath, "demo.db");
+                System.IO.Directory.CreateDirectory(folderPath);
+                options.UseSqlite($"Data Source={dbPath}");
+            });
 
             // Đăng ký các menu ViewModels
             services.AddSingleton<MainViewModel>();
