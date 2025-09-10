@@ -7,11 +7,132 @@
              d:DesignHeight="770"
              d:DesignWidth="1100"
              mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Assets/Styles/PracticeStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid Background="Transparent">
-        <TextBlock HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   FontSize="32"
-                   Foreground="White"
-                   Text="Practice2" />
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Header  -->
+        <StackPanel Grid.Row="0" Style="{StaticResource 1}">
+            <TextBlock Style="{StaticResource 2}" Text="Luyện tập từ vựng" />
+            <TextBlock Style="{StaticResource 3}" Text="Sẵn sàng luyện tập? Chọn chế độ phù hợp để bắt đầu!" />
+        </StackPanel>
+
+        <!--  Content  -->
+        <StackPanel Grid.Row="1" Margin="5,0,5,5">
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                <!--  Practice  -->
+                <Border Style="{StaticResource 4}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="/Assets/Images/eng.png" Style="{StaticResource 5}" />
+                            <TextBlock Style="{StaticResource 6}" Text="Luyện tập" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource 7}" Text="Tổng hợp các từ chưa thuộc. Luyện tập ngay!" />
+                        <Rectangle Height="1.5"
+                                   Margin="0,27,0,0"
+                                   Fill="#0059FF" />
+                        <TextBlock Style="{StaticResource 8}" Text="3,120" />
+                    </StackPanel>
+                </Border>
+                <!--  Favorite  -->
+                <Border Style="{StaticResource 4}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="/Assets/Images/bookmark2.png" Style="{StaticResource 5}" />
+                            <TextBlock Style="{StaticResource 6}" Text="Yêu thích" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource 7}" Text="Luyện tập các từ mà bạn đã đánh dấu" />
+                        <Rectangle Height="1.5"
+                                   Margin="0,27,0,0"
+                                   Fill="#0059FF" />
+                        <TextBlock Style="{StaticResource 8}" Text="73" />
+                    </StackPanel>
+                </Border>
+                <!--  Category  -->
+                <Border Style="{StaticResource 4}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="/Assets/Images/tag.png" Style="{StaticResource 5}" />
+                            <TextBlock Style="{StaticResource 6}" Text="Thể loại" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource 7}" Text="Luyện tập theo chủ đề đã chọn" />
+                        <Rectangle Height="1.5"
+                                   Margin="0,27,0,0"
+                                   Fill="#0059FF" />
+                        <TextBlock Style="{StaticResource 8}" Text="23" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                <!--  Proficient  -->
+                <Border Style="{StaticResource 4}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="/Assets/Images/medal.png" Style="{StaticResource 5}" />
+                            <TextBlock Style="{StaticResource 6}" Text="Thành thạo" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource 7}" Text="Ôn lại các từ đã thuộc để duy trì khả năng ghi nhớ" />
+                        <Rectangle Height="1.5"
+                                   Margin="0,27,0,0"
+                                   Fill="#0059FF" />
+                        <TextBlock Style="{StaticResource 8}" Text="73" />
+                    </StackPanel>
+                </Border>
+                <!--  New vocabulary  -->
+                <Border Style="{StaticResource 4}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="/Assets/Images/plant-seedling.png" Style="{StaticResource 5}" />
+                            <TextBlock Style="{StaticResource 6}" Text="Từ mới" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource 7}" Text="Các từ vừa được thêm hôm nay. Bắt đầu ôn luyện" />
+                        <Rectangle Height="1.5"
+                                   Margin="0,27,0,0"
+                                   Fill="#0059FF" />
+                        <TextBlock Style="{StaticResource 8}" Text="73" />
+                    </StackPanel>
+                </Border>
+                <!--  Wrong word  -->
+                <Border Style="{StaticResource 4}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="/Assets/Images/alert (2).png" Style="{StaticResource 5}" />
+                            <TextBlock Style="{StaticResource 6}" Text="Từ sai" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource 7}" Text="Các từ đã sai hôm nay. Luyện tập lại để cải thiện" />
+                        <Rectangle Height="1.5"
+                                   Margin="0,27,0,0"
+                                   Fill="#0059FF" />
+                        <TextBlock Style="{StaticResource 8}" Text="73" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <!--  Footer  -->
+        <Border Grid.Row="2"
+                Height="250"
+                Margin="20,0,20,15"
+                Background="#A6000000"
+                BorderBrush="#0400FF"
+                BorderThickness="5"
+                CornerRadius="20">
+
+        </Border>
+
+
+
     </Grid>
 </UserControl>
