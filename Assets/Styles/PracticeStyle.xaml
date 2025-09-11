@@ -173,7 +173,7 @@
         <Setter Property="BorderThickness" Value="1.5" />
         <Setter Property="BorderBrush" Value="#3E659F" />
         <Setter Property="CornerRadius" Value="15" />
-        <Setter Property="Background" Value="#A6000000" />
+        <Setter Property="Background" Value="#66000000" />
         <Setter Property="Margin" Value="13,8.5" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
@@ -186,7 +186,7 @@
             <Setter.Value>
                 <DropShadowEffect BlurRadius="15"
                                   Direction="270"
-                                  Opacity="0.5"
+                                  Opacity="0.4"
                                   ShadowDepth="2"
                                   Color="Black" />
             </Setter.Value>
