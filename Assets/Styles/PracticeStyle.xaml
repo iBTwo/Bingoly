@@ -157,6 +157,533 @@
         <Setter Property="Margin" Value="20,2" />
     </Style>
 
+    <!--  9  -->
+    <Style x:Key="9" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="17" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <!--  10  -->
+    <Style x:Key="10" TargetType="Border">
+        <Setter Property="Width" Value="140" />
+        <Setter Property="Height" Value="75" />
+        <Setter Property="BorderThickness" Value="1.5" />
+        <Setter Property="BorderBrush" Value="#3E659F" />
+        <Setter Property="CornerRadius" Value="15" />
+        <Setter Property="Background" Value="#A6000000" />
+        <Setter Property="Margin" Value="13,8.5" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <ScaleTransform ScaleX="1" ScaleY="1" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="15"
+                                  Direction="270"
+                                  Opacity="0.5"
+                                  ShadowDepth="2"
+                                  Color="Black" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="0.95"
+                                         Duration="0:0:0.1" />
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="0.95"
+                                         Duration="0:0:0.1" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="1"
+                                         Duration="0:0:0.1" />
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="1"
+                                         Duration="0:0:0.1" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="MouseLeave">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="1"
+                                         Duration="0:0:0.1" />
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="1"
+                                         Duration="0:0:0.1" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  11  -->
+    <Style x:Key="11" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,12,0,8" />
+    </Style>
+
+    <!--  12  -->
+    <Style x:Key="12" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#9CA3AF" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="Regular" />
+    </Style>
+
+    <!--  13  -->
+    <Style x:Key="13" TargetType="Border">
+        <Setter Property="Width" Value="260" />
+        <Setter Property="Height" Value="120" />
+        <Setter Property="BorderThickness" Value="1.5" />
+        <Setter Property="BorderBrush" Value="#3E659F" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Background" Value="#A6000000" />
+        <Setter Property="Margin" Value="20,20,20,30" />
+    </Style>
+
+    <!--  14  -->
+    <Style x:Key="14" TargetType="Border">
+        <Setter Property="Width" Value="260" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Background" Value="#209A18" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <ScaleTransform ScaleX="1" ScaleY="1" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <EventTrigger RoutedEvent="MouseEnter">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="1.05"
+                                         Duration="0:0:0.3">
+                            <DoubleAnimation.EasingFunction>
+                                <CubicEase EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="1.05"
+                                         Duration="0:0:0.3">
+                            <DoubleAnimation.EasingFunction>
+                                <CubicEase EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+
+            <EventTrigger RoutedEvent="MouseLeave">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="1"
+                                         Duration="0:0:0.3">
+                            <DoubleAnimation.EasingFunction>
+                                <CubicEase EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="1"
+                                         Duration="0:0:0.3">
+                            <DoubleAnimation.EasingFunction>
+                                <CubicEase EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  15  -->
+    <Style x:Key="15" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!--  16  -->
+    <Style x:Key="16" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#0059FF" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="20,20,20,11" />
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
+    <!--  17  -->
+    <Style x:Key="17" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#9CA3AF" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <!--  18  -->
+    <Style x:Key="18" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Margin" Value="20,20,20,16" />
+    </Style>
+
+    <!--  19  -->
+    <Style x:Key="19" TargetType="TextBlock">
+        <Setter Property="Margin" Value="22,0,20,5" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!--  20  -->
+    <Style x:Key="20" TargetType="ComboBox">
+        <Setter Property="Width" Value="235" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Margin" Value="20,0,25,00" />
+        <Setter Property="IsEditable" Value="False" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="12"
+                                  Opacity="0.5"
+                                  ShadowDepth="4"
+                                  Color="#1A1A1A" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <Border x:Name="MainBorder"
+                                Background="#223043"
+                                BorderThickness="1.2"
+                                CornerRadius="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="30" />
+                                </Grid.ColumnDefinitions>
+
+                                <!--  Display Text  -->
+                                <ContentPresenter x:Name="ContentSite"
+                                                  Grid.Column="0"
+                                                  Margin="10,0,0,0"
+                                                  HorizontalAlignment="Left"
+                                                  VerticalAlignment="Center"
+                                                  Content="{TemplateBinding SelectionBoxItem}"
+                                                  IsHitTestVisible="False" />
+
+                                <!--  Dropdown Arrow with Animation  -->
+                                <Path x:Name="Arrow"
+                                      Grid.Column="1"
+                                      Width="10"
+                                      Height="10"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      Data="M19 9l-7 7-7-7"
+                                      RenderTransformOrigin="0.5,0.5"
+                                      Stretch="Uniform"
+                                      Stroke="White"
+                                      StrokeThickness="2">
+                                    <Path.RenderTransform>
+                                        <RotateTransform x:Name="ArrowRotation" Angle="0" />
+                                    </Path.RenderTransform>
+                                </Path>
+
+                                <!--  Toggle Button (Invisible but clickable)  -->
+                                <ToggleButton x:Name="ToggleButton"
+                                              Grid.ColumnSpan="2"
+                                              Background="Transparent"
+                                              ClickMode="Press"
+                                              Focusable="false"
+                                              IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border Background="Transparent" />
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                            </Grid>
+                        </Border>
+
+                        <!--  Dropdown Popup  -->
+                        <Popup x:Name="Popup"
+                               AllowsTransparency="True"
+                               Focusable="False"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               Placement="Bottom"
+                               PopupAnimation="Slide">
+                            <Grid x:Name="DropDown"
+                                  MinWidth="{TemplateBinding ActualWidth}"
+                                  MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                  SnapsToDevicePixels="True">
+                                <Border x:Name="DropDownBorder"
+                                        Margin="0,2,0,0"
+                                        Background="#2A3A4D"
+                                        BorderBrush="#3E659F"
+                                        BorderThickness="1.2"
+                                        CornerRadius="10">
+                                    <ScrollViewer Margin="4,6,4,6" SnapsToDevicePixels="True">
+                                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Grid>
+                        </Popup>
+                    </Grid>
+
+                    <!--  Triggers for visual states  -->
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter TargetName="MainBorder" Property="BorderBrush" Value="#3E659F" />
+                            <Setter TargetName="MainBorder" Property="Background" Value="#2A3A4D" />
+                        </Trigger>
+                        <Trigger Property="IsDropDownOpen" Value="true">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ArrowRotation"
+                                                         Storyboard.TargetProperty="Angle"
+                                                         To="180"
+                                                         Duration="0:0:0.2" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ArrowRotation"
+                                                         Storyboard.TargetProperty="Angle"
+                                                         To="0"
+                                                         Duration="0:0:0.2" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  Style cho ComboBoxItem  -->
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="ItemBorder"
+                            Margin="2"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="6">
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="true">
+                            <Setter TargetName="ItemBorder" Property="Background" Value="#3A4A5C" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="true">
+                            <Setter TargetName="ItemBorder" Property="Background" Value="#138DE4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  21  -->
+    <Style x:Key="21" TargetType="Slider">
+        <Setter Property="Width" Value="310" />
+        <Setter Property="Height" Value="45" />
+        <Setter Property="Margin" Value="0,0,25,0" />
+        <Setter Property="Minimum" Value="20" />
+        <Setter Property="Maximum" Value="100" />
+        <Setter Property="Value" Value="100" />
+        <Setter Property="SmallChange" Value="10" />
+        <Setter Property="LargeChange" Value="10" />
+        <Setter Property="TickFrequency" Value="10" />
+        <Setter Property="IsSnapToTickEnabled" Value="True" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="12"
+                                  Opacity="0.5"
+                                  ShadowDepth="4"
+                                  Color="#1A1A1A" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="18" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <Border x:Name="TrackBackground"
+                                    Height="8"
+                                    Background="#223043"
+                                    BorderBrush="#3E659F"
+                                    BorderThickness="1"
+                                    CornerRadius="4" />
+
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton x:Name="DecreaseRepeatButton"
+                                                  Height="8"
+                                                  Background="#28D8C6"
+                                                  Command="Slider.DecreaseLarge">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate>
+                                                <Border Background="#28D8C6" CornerRadius="4,0,0,4" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+
+                                <Track.Thumb>
+                                    <Thumb x:Name="Thumb"
+                                           Width="20"
+                                           Height="20"
+                                           Background="White"
+                                           BorderBrush="#28D8C6"
+                                           BorderThickness="2"
+                                           Cursor="Hand">
+                                        <Thumb.Template>
+                                            <ControlTemplate>
+                                                <Ellipse x:Name="ThumbEllipse"
+                                                         Fill="White"
+                                                         Stroke="#28D8C6"
+                                                         StrokeThickness="2">
+                                                    <Ellipse.Effect>
+                                                        <DropShadowEffect BlurRadius="4"
+                                                                          Opacity="0.3"
+                                                                          ShadowDepth="1"
+                                                                          Color="Black" />
+                                                    </Ellipse.Effect>
+                                                </Ellipse>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ThumbEllipse" Property="Fill" Value="#F0F0F0" />
+                                                        <Setter TargetName="ThumbEllipse" Property="StrokeThickness" Value="3" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton x:Name="IncreaseRepeatButton"
+                                                  Height="8"
+                                                  Background="Transparent"
+                                                  Command="Slider.IncreaseLarge">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate>
+                                                <Border Background="Transparent" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+
+                        <!--  Tick marks with numbers  -->
+                        <Canvas Grid.Row="1"
+                                Height="15"
+                                Margin="0,3,0,0">
+                            <TextBlock Canvas.Left="2"
+                                       FontSize="14"
+                                       FontWeight="Medium"
+                                       Foreground="#9CA3AF"
+                                       Text="20" />
+                            <TextBlock Canvas.Left="38"
+                                       FontSize="14"
+                                       FontWeight="Medium"
+                                       Foreground="#9CA3AF"
+                                       Text="30" />
+                            <TextBlock Canvas.Left="74"
+                                       FontSize="14"
+                                       FontWeight="Medium"
+                                       Foreground="#9CA3AF"
+                                       Text="40" />
+                            <TextBlock Canvas.Left="111"
+                                       FontSize="14"
+                                       FontWeight="Medium"
+                                       Foreground="#9CA3AF"
+                                       Text="50" />
+                            <TextBlock Canvas.Left="147"
+                                       FontSize="14"
+                                       FontWeight="Medium"
+                                       Foreground="#9CA3AF"
+                                       Text="60" />
+                            <TextBlock Canvas.Left="183"
+                                       FontSize="14"
+                                       FontWeight="Medium"
+                                       Foreground="#9CA3AF"
+                                       Text="70" />
+                            <TextBlock Canvas.Left="220"
+                                       FontSize="14"
+                                       FontWeight="Medium"
+                                       Foreground="#9CA3AF"
+                                       Text="80" />
+                            <TextBlock Canvas.Left="256"
+                                       FontSize="14"
+                                       FontWeight="Medium"
+                                       Foreground="#9CA3AF"
+                                       Text="90" />
+                            <TextBlock Canvas.Left="290"
+                                       FontSize="14"
+                                       FontWeight="Medium"
+                                       Foreground="#9CA3AF"
+                                       Text="100" />
+                        </Canvas>
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="TrackBackground" Property="BorderBrush" Value="#28D8C6" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
 
 
 
