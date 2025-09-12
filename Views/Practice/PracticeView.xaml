@@ -185,8 +185,14 @@
                     <TextBlock Style="{StaticResource 18}" Text="Cài đặt" />
                     <TextBlock Style="{StaticResource 19}" Text="Chọn giọng để phát âm" />
                     <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
-                        <ComboBox Style="{StaticResource 20}" />
-                        <Image Source="/Assets/Images/radio (1).png" />
+                        <ComboBox ItemsSource="{Binding AvailableVoices}"
+                                  SelectedItem="{Binding SelectedVoice}"
+                                  Style="{StaticResource 20}" />
+                        <Image Source="/Assets/Images/radio (1).png" Style="{StaticResource 22}">
+                            <Image.InputBindings>
+                                <MouseBinding Command="{Binding PreviewVoiceCommand}" MouseAction="LeftClick" />
+                            </Image.InputBindings>
+                        </Image>
                     </StackPanel>
                     <TextBlock Style="{StaticResource 19}" Text="Số câu trong 1 phiên" />
                     <Slider Style="{StaticResource 21}" />

@@ -1,16 +1,40 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Bingoly.Services.Interfaces;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Collections.ObjectModel;
 
 namespace Bingoly.ViewModels
 {
     public partial class PracticeViewModel : ObservableObject
     {
-        public PracticeViewModel()
+        private readonly IVoiceService _voiceService;
+
+        public ObservableCollection<string> AvailableVoices { get; }
+
+        public string SelectedVoice { get; set; }
+        private string? cacheVoice;
+
+
+        public PracticeViewModel(IVoiceService voiceService)
         {
-            System.Diagnostics.Debug.WriteLine("222222222222222222222222222_PracticeViewModel created222222222222222222222222222");
+            _voiceService = voiceService;
+
+            AvailableVoices = new ObservableCollection<string>(_voiceService.GetAvailableVoices());
+
+            SelectedVoice = AvailableVoices.FirstOrDefault()!;
+            cacheVoice = SelectedVoice;
+
         }
-        ~PracticeViewModel()
+
+        [RelayCommand]
+        private void PreviewVoice()
         {
-            System.Diagnostics.Debug.WriteLine("222222222222222222222222222_PracticeViewModel destroyed_222222222222222222222222222");
+            if (!string.Equals(cacheVoice, SelectedVoice))
+            {
+                _voiceService.SetVoice(SelectedVoice);
+                cacheVoice = SelectedVoice;
+            }
+            _voiceService.SpeakText("Hello, this is a voice preview test.");
         }
     }
 }

@@ -4,5 +4,6 @@
     {
         void SpeakText(string text);
         IReadOnlyList<string> GetAvailableVoices();
+        void SetVoice(string voiceName);
     }
 }

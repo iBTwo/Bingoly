@@ -14,8 +14,12 @@ namespace Bingoly.Services.Implementations
 
             _synthesizer.Rate = 0;
             _synthesizer.Volume = 100;
-            _synthesizer.SelectVoice("Microsoft Zira");
+        }
 
+        public void SetVoice(string voiceName)
+        {
+            _synthesizer.SpeakAsyncCancelAll();
+            _synthesizer.SelectVoice(voiceName);
         }
 
         public void SpeakText(string text)
