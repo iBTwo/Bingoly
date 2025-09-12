@@ -2,8 +2,8 @@
 using Bingoly.Services.Implementations;
 using Bingoly.Services.Interfaces;
 using Bingoly.ViewModels;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 
 namespace Bingoly
@@ -36,7 +36,7 @@ namespace Bingoly
         private void ConfigureServices(IServiceCollection services)
         {
             // Đăng ký DbContextFactory thay vì DbContext trực tiếp để tránh memory leak
-            services.AddDbContextFactory<ApplicationDbContext>(options => 
+            services.AddDbContextFactory<ApplicationDbContext>(options =>
             {
                 // Sử dụng cùng config như trong ApplicationDbContext.OnConfiguring
                 string folderPath = @"C:\Workspace\Sqlite\Database";
@@ -48,9 +48,10 @@ namespace Bingoly
             // Đăng ký các menu ViewModels
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<VocabularyViewModel>();
-            services.AddSingleton<PracticeViewModel>();
-            services.AddSingleton<StatisticsViewModel>();
             services.AddSingleton<IVocabularyService, VocabularyService>();
+            services.AddSingleton<PracticeViewModel>();
+            services.AddSingleton<IPracticeService, PracticeService>();
+            services.AddSingleton<StatisticsViewModel>();
 
             services.AddSingleton<IShowDialogService, ShowDialogService>();
             services.AddTransient<IDialogOfVocabService, DialogOfVocabService>();
