@@ -452,11 +452,9 @@
                                         BorderBrush="#3E659F"
                                         BorderThickness="1.2"
                                         CornerRadius="10">
-
                                     <ScrollViewer CanContentScroll="False"
                                                   HorizontalScrollBarVisibility="Disabled"
                                                   VerticalScrollBarVisibility="Auto">
-
                                         <ScrollViewer.Resources>
                                             <Style TargetType="ScrollBar">
                                                 <Setter Property="Template">
