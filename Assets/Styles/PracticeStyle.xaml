@@ -558,7 +558,7 @@
         <Setter Property="Margin" Value="0,0,25,0" />
         <Setter Property="Minimum" Value="20" />
         <Setter Property="Maximum" Value="100" />
-        <Setter Property="Value" Value="100" />
+        <Setter Property="Value" Value="{Binding SelectedSlider}" />
         <Setter Property="SmallChange" Value="10" />
         <Setter Property="LargeChange" Value="10" />
         <Setter Property="TickFrequency" Value="10" />

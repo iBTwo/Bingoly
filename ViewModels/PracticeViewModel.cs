@@ -13,6 +13,7 @@ namespace Bingoly.ViewModels
 
         public string SelectedVoice { get; set; }
         private string? cacheVoice;
+        public int SelectedSlider { get; set; } = 20;
 
 
         public PracticeViewModel(IVoiceService voiceService)
@@ -29,7 +30,7 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void PreviewVoice()
         {
-            if (!string.Equals(cacheVoice, SelectedVoice))
+            if (!string.Equals(cacheVoice, SelectedVoice, StringComparison.Ordinal))
             {
                 _voiceService.SetVoice(SelectedVoice);
                 cacheVoice = SelectedVoice;
