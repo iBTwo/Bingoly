@@ -35,6 +35,23 @@ namespace Bingoly.Services.Implementations
                 System.Diagnostics.Debug.WriteLine($"Error in SpeakText: {ex.Message}");
             }
         }
+        public IReadOnlyList<string> GetAvailableVoices()
+        {
+            if (_disposed)
+            {
+                return [];
+            }
+
+            try
+            {
+                return _synthesizer.GetInstalledVoices().Where(voice => voice.Enabled).Select(voice => voice.VoiceInfo.Name).ToList();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error in GetAvailableVoices: {ex.Message}");
+                return [];
+            }
+        }
 
         public void Dispose()
         {
