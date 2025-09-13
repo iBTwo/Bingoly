@@ -333,6 +333,14 @@
         <Setter Property="Margin" Value="20,20,20,11" />
         <Setter Property="FontSize" Value="32" />
         <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="25"
+                                  Opacity="0.9"
+                                  ShadowDepth="0"
+                                  Color="#0059FF" />
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <!--  17  -->
@@ -948,6 +956,57 @@
         </Style.Triggers>
     </Style>
 
+    <!--  35  -->
+    <Style x:Key="35"
+           BasedOn="{StaticResource 10}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeType}" Value="Text">
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#28D8C6" />
+                <Setter Property="Background" Value="#4028D8C6" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  36  -->
+    <Style x:Key="36"
+           BasedOn="{StaticResource 10}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeType}" Value="Listen">
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#28D8C6" />
+                <Setter Property="Background" Value="#4028D8C6" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  37  -->
+    <Style x:Key="37"
+           BasedOn="{StaticResource 10}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeType}" Value="Choice">
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#28D8C6" />
+                <Setter Property="Background" Value="#4028D8C6" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  38  -->
+    <Style x:Key="38"
+           BasedOn="{StaticResource 10}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeType}" Value="Match">
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#28D8C6" />
+                <Setter Property="Background" Value="#4028D8C6" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
 
 
 

@@ -26,6 +26,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? selectedPracticeMode;
 
+        [ObservableProperty]
+        private string? selectedPracticeType;
+
         public PracticeViewModel(IVoiceService voiceService, IPracticeService practiceService)
         {
             _voiceService = voiceService;
@@ -45,6 +48,12 @@ namespace Bingoly.ViewModels
             TotalCagegory = await _practiceService.CountCategoryAsync();
             TotalVocabularyProficient = await _practiceService.CountVocabularyProficientAsync();
             TotalVocabularyNew = await _practiceService.CountVocabularyNewAsync();
+        }
+
+        [RelayCommand]
+        private void SelectPracticeType(string type)
+        {
+            SelectedPracticeType = type;
         }
 
         [RelayCommand]

@@ -154,13 +154,23 @@
                     <StackPanel Margin="0,-5,0,0"
                                 HorizontalAlignment="Center"
                                 Orientation="Horizontal">
-                        <Border Style="{StaticResource 10}">
+                        <Border Style="{StaticResource 35}">
+                            <Border.InputBindings>
+                                <MouseBinding Command="{Binding SelectPracticeTypeCommand}"
+                                              CommandParameter="Text"
+                                              MouseAction="LeftClick" />
+                            </Border.InputBindings>
                             <StackPanel>
                                 <TextBlock Style="{StaticResource 11}" Text="Text" />
                                 <TextBlock Style="{StaticResource 12}" Text="Việt -&gt; Anh" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource 10}">
+                        <Border Style="{StaticResource 36}">
+                            <Border.InputBindings>
+                                <MouseBinding Command="{Binding SelectPracticeTypeCommand}"
+                                              CommandParameter="Listen"
+                                              MouseAction="LeftClick" />
+                            </Border.InputBindings>
                             <StackPanel>
                                 <TextBlock Style="{StaticResource 11}" Text="Listen" />
                                 <TextBlock Style="{StaticResource 12}" Text="Nghe -&gt; Viết" />
@@ -168,13 +178,23 @@
                         </Border>
                     </StackPanel>
                     <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                        <Border Style="{StaticResource 10}">
+                        <Border Style="{StaticResource 37}">
+                            <Border.InputBindings>
+                                <MouseBinding Command="{Binding SelectPracticeTypeCommand}"
+                                              CommandParameter="Choice"
+                                              MouseAction="LeftClick" />
+                            </Border.InputBindings>
                             <StackPanel>
                                 <TextBlock Style="{StaticResource 11}" Text="Choice" />
                                 <TextBlock Style="{StaticResource 12}" Text="Nghe -&gt; Chọn" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource 10}">
+                        <Border Style="{StaticResource 38}">
+                            <Border.InputBindings>
+                                <MouseBinding Command="{Binding SelectPracticeTypeCommand}"
+                                              CommandParameter="Match"
+                                              MouseAction="LeftClick" />
+                            </Border.InputBindings>
                             <StackPanel>
                                 <TextBlock Style="{StaticResource 11}" Text="Match" />
                                 <TextBlock Style="{StaticResource 12}" Text="Nối thẻ" />
