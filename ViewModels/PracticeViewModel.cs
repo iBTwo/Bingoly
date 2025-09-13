@@ -13,20 +13,11 @@ namespace Bingoly.ViewModels
         public ObservableCollection<string> AvailableVoices { get; }
 
 
-        [ObservableProperty]
-        private int totalVocabulary;
-
-        [ObservableProperty]
-        private int totalVocabularyFavorite;
-
-        [ObservableProperty]
-        private int totalCagegory;
-
-        [ObservableProperty]
-        private int totalVocabularyProficient;
-
-        [ObservableProperty]
-        private int totalVocabularyNew;
+        public int TotalVocabulary { get; set; }
+        public int TotalVocabularyFavorite { get; set; }
+        public int TotalCagegory { get; set; }
+        public int TotalVocabularyProficient { get; set; }
+        public int TotalVocabularyNew { get; set; }
 
         public string SelectedVoice { get; set; }
         private string? cacheVoice;
