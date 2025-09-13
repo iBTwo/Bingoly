@@ -39,12 +39,13 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private void PracticeView()
+        private async Task PracticeView()
         {
             if (CurrentViewModel is VocabularyViewModel clean)
             {
                 clean.OnNavigatedFrom();
             }
+            await _practiceViewModel.LoadCountDataAsync();
             CurrentViewModel = _practiceViewModel;
             SelectedMenu = MenuType.PracticeView.ToString();
         }
