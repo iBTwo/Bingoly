@@ -273,6 +273,22 @@
             </Setter.Value>
         </Setter>
         <Style.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding SelectedPracticeMode}" Value="{x:Null}" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#666666" />
+                <Setter Property="Cursor" Value="No" />
+                <Setter Property="Opacity" Value="0.5" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding SelectedPracticeType}" Value="{x:Null}" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#666666" />
+                <Setter Property="Cursor" Value="No" />
+                <Setter Property="Opacity" Value="0.5" />
+            </MultiDataTrigger>
             <EventTrigger RoutedEvent="MouseEnter">
                 <BeginStoryboard>
                     <Storyboard>
