@@ -88,7 +88,7 @@ namespace Bingoly.ViewModels
                 _voiceService.SetVoice(SelectedVoice);
                 cacheVoice = SelectedVoice;
             }
-            _voiceService.SpeakText("Hello, this is a voice preview test.");
+            _voiceService.SpeakText("Hello, this is a voice preview test. Nice too meet you");
         }
     }
 }
