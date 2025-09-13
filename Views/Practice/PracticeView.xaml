@@ -33,7 +33,7 @@
         <StackPanel Grid.Row="1" Margin="5,0,5,5">
             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                 <!--  Practice  -->
-                <Border Style="{StaticResource PracticeModeAll}">
+                <Border Style="{StaticResource 23}">
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding SelectPracticeModeCommand}"
                                       CommandParameter="All"
@@ -45,12 +45,12 @@
                             <TextBlock Style="{StaticResource 6}" Text="Toàn bộ" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Tổng hợp các từ chưa thuộc. Luyện tập ngay!" />
-                        <Rectangle Style="{StaticResource PracticeRectangleAll}" />
+                        <Rectangle Style="{StaticResource 29}" />
                         <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabulary}" />
                     </StackPanel>
                 </Border>
                 <!--  Favorite  -->
-                <Border Style="{StaticResource PracticeModeFavorite}">
+                <Border Style="{StaticResource 24}">
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding SelectPracticeModeCommand}"
                                       CommandParameter="Favorite"
@@ -62,12 +62,12 @@
                             <TextBlock Style="{StaticResource 6}" Text="Yêu thích" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Luyện tập các từ mà bạn đã đánh dấu" />
-                        <Rectangle Style="{StaticResource PracticeRectangleFavorite}" />
+                        <Rectangle Style="{StaticResource 30}" />
                         <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyFavorite}" />
                     </StackPanel>
                 </Border>
                 <!--  Category  -->
-                <Border Style="{StaticResource PracticeModeCategory}">
+                <Border Style="{StaticResource 25}">
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding SelectPracticeModeCommand}"
                                       CommandParameter="Category"
@@ -79,7 +79,7 @@
                             <TextBlock Style="{StaticResource 6}" Text="Thể loại" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Luyện tập theo chủ đề đã chọn" />
-                        <Rectangle Style="{StaticResource PracticeRectangleCategory}" />
+                        <Rectangle Style="{StaticResource 31}" />
                         <TextBlock Style="{StaticResource 8}" Text="{Binding TotalCagegory}" />
                     </StackPanel>
                 </Border>
@@ -87,7 +87,7 @@
 
             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                 <!--  Proficient  -->
-                <Border Style="{StaticResource PracticeModeProficient}">
+                <Border Style="{StaticResource 26}">
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding SelectPracticeModeCommand}"
                                       CommandParameter="Proficient"
@@ -99,12 +99,12 @@
                             <TextBlock Style="{StaticResource 6}" Text="Thành thạo" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Ôn lại các từ đã thuộc để duy trì khả năng ghi nhớ" />
-                        <Rectangle Style="{StaticResource PracticeRectangleProficient}" />
+                        <Rectangle Style="{StaticResource 32}" />
                         <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyProficient}" />
                     </StackPanel>
                 </Border>
                 <!--  New vocabulary  -->
-                <Border Style="{StaticResource PracticeModeNew}">
+                <Border Style="{StaticResource 27}">
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding SelectPracticeModeCommand}"
                                       CommandParameter="New"
@@ -116,12 +116,12 @@
                             <TextBlock Style="{StaticResource 6}" Text="Từ mới" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Các từ vừa được thêm hôm nay. Bắt đầu ôn luyện" />
-                        <Rectangle Style="{StaticResource PracticeRectangleNew}" />
+                        <Rectangle Style="{StaticResource 33}" />
                         <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyNew}" />
                     </StackPanel>
                 </Border>
                 <!--  Wrong word  -->
-                <Border Style="{StaticResource PracticeModeWrong}">
+                <Border Style="{StaticResource 28}">
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding SelectPracticeModeCommand}"
                                       CommandParameter="Wrong"
@@ -133,7 +133,7 @@
                             <TextBlock Style="{StaticResource 6}" Text="Từ sai" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Các từ đã sai hôm nay. Luyện tập lại để cải thiện" />
-                        <Rectangle Style="{StaticResource PracticeRectangleWrong}" />
+                        <Rectangle Style="{StaticResource 34}" />
                         <TextBlock Style="{StaticResource 8}" Text="Chưa làm" />
                     </StackPanel>
                 </Border>
