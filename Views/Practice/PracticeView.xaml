@@ -33,44 +33,53 @@
         <StackPanel Grid.Row="1" Margin="5,0,5,5">
             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                 <!--  Practice  -->
-                <Border Style="{StaticResource 4}">
+                <Border Style="{StaticResource PracticeModeAll}">
+                    <Border.InputBindings>
+                        <MouseBinding Command="{Binding SelectPracticeModeCommand}"
+                                      CommandParameter="All"
+                                      MouseAction="LeftClick" />
+                    </Border.InputBindings>
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/Assets/Images/eng.png" Style="{StaticResource 5}" />
                             <TextBlock Style="{StaticResource 6}" Text="Toàn bộ" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Tổng hợp các từ chưa thuộc. Luyện tập ngay!" />
-                        <Rectangle Height="1.5"
-                                   Margin="0,27,0,0"
-                                   Fill="#0059FF" />
+                        <Rectangle Style="{StaticResource PracticeRectangleAll}" />
                         <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabulary}" />
                     </StackPanel>
                 </Border>
                 <!--  Favorite  -->
-                <Border Style="{StaticResource 4}">
+                <Border Style="{StaticResource PracticeModeFavorite}">
+                    <Border.InputBindings>
+                        <MouseBinding Command="{Binding SelectPracticeModeCommand}"
+                                      CommandParameter="Favorite"
+                                      MouseAction="LeftClick" />
+                    </Border.InputBindings>
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/Assets/Images/bookmark2.png" Style="{StaticResource 5}" />
                             <TextBlock Style="{StaticResource 6}" Text="Yêu thích" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Luyện tập các từ mà bạn đã đánh dấu" />
-                        <Rectangle Height="1.5"
-                                   Margin="0,27,0,0"
-                                   Fill="#0059FF" />
+                        <Rectangle Style="{StaticResource PracticeRectangleFavorite}" />
                         <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyFavorite}" />
                     </StackPanel>
                 </Border>
                 <!--  Category  -->
-                <Border Style="{StaticResource 4}">
+                <Border Style="{StaticResource PracticeModeCategory}">
+                    <Border.InputBindings>
+                        <MouseBinding Command="{Binding SelectPracticeModeCommand}"
+                                      CommandParameter="Category"
+                                      MouseAction="LeftClick" />
+                    </Border.InputBindings>
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/Assets/Images/tag.png" Style="{StaticResource 5}" />
                             <TextBlock Style="{StaticResource 6}" Text="Thể loại" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Luyện tập theo chủ đề đã chọn" />
-                        <Rectangle Height="1.5"
-                                   Margin="0,27,0,0"
-                                   Fill="#0059FF" />
+                        <Rectangle Style="{StaticResource PracticeRectangleCategory}" />
                         <TextBlock Style="{StaticResource 8}" Text="{Binding TotalCagegory}" />
                     </StackPanel>
                 </Border>
@@ -78,44 +87,53 @@
 
             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                 <!--  Proficient  -->
-                <Border Style="{StaticResource 4}">
+                <Border Style="{StaticResource PracticeModeProficient}">
+                    <Border.InputBindings>
+                        <MouseBinding Command="{Binding SelectPracticeModeCommand}"
+                                      CommandParameter="Proficient"
+                                      MouseAction="LeftClick" />
+                    </Border.InputBindings>
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/Assets/Images/medal.png" Style="{StaticResource 5}" />
                             <TextBlock Style="{StaticResource 6}" Text="Thành thạo" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Ôn lại các từ đã thuộc để duy trì khả năng ghi nhớ" />
-                        <Rectangle Height="1.5"
-                                   Margin="0,27,0,0"
-                                   Fill="#0059FF" />
+                        <Rectangle Style="{StaticResource PracticeRectangleProficient}" />
                         <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyProficient}" />
                     </StackPanel>
                 </Border>
                 <!--  New vocabulary  -->
-                <Border Style="{StaticResource 4}">
+                <Border Style="{StaticResource PracticeModeNew}">
+                    <Border.InputBindings>
+                        <MouseBinding Command="{Binding SelectPracticeModeCommand}"
+                                      CommandParameter="New"
+                                      MouseAction="LeftClick" />
+                    </Border.InputBindings>
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/Assets/Images/plant-seedling.png" Style="{StaticResource 5}" />
                             <TextBlock Style="{StaticResource 6}" Text="Từ mới" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Các từ vừa được thêm hôm nay. Bắt đầu ôn luyện" />
-                        <Rectangle Height="1.5"
-                                   Margin="0,27,0,0"
-                                   Fill="#0059FF" />
+                        <Rectangle Style="{StaticResource PracticeRectangleNew}" />
                         <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyNew}" />
                     </StackPanel>
                 </Border>
                 <!--  Wrong word  -->
-                <Border Style="{StaticResource 4}">
+                <Border Style="{StaticResource PracticeModeWrong}">
+                    <Border.InputBindings>
+                        <MouseBinding Command="{Binding SelectPracticeModeCommand}"
+                                      CommandParameter="Wrong"
+                                      MouseAction="LeftClick" />
+                    </Border.InputBindings>
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/Assets/Images/alert (2).png" Style="{StaticResource 5}" />
                             <TextBlock Style="{StaticResource 6}" Text="Từ sai" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Các từ đã sai hôm nay. Luyện tập lại để cải thiện" />
-                        <Rectangle Height="1.5"
-                                   Margin="0,27,0,0"
-                                   Fill="#0059FF" />
+                        <Rectangle Style="{StaticResource PracticeRectangleWrong}" />
                         <TextBlock Style="{StaticResource 8}" Text="Chưa làm" />
                     </StackPanel>
                 </Border>

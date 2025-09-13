@@ -23,6 +23,8 @@ namespace Bingoly.ViewModels
         private string? cacheVoice;
         public int SelectedSlider { get; set; } = 20;
 
+        [ObservableProperty]
+        private string? selectedPracticeMode;
 
         public PracticeViewModel(IVoiceService voiceService, IPracticeService practiceService)
         {
@@ -35,6 +37,7 @@ namespace Bingoly.ViewModels
             cacheVoice = SelectedVoice;
 
         }
+
         public async Task LoadCountDataAsync()
         {
             TotalVocabulary = await _practiceService.CountVocabulariesBelowProficientAsync();
@@ -42,6 +45,12 @@ namespace Bingoly.ViewModels
             TotalCagegory = await _practiceService.CountCategoryAsync();
             TotalVocabularyProficient = await _practiceService.CountVocabularyProficientAsync();
             TotalVocabularyNew = await _practiceService.CountVocabularyNewAsync();
+        }
+
+        [RelayCommand]
+        private void SelectPracticeMode(string mode)
+        {
+            SelectedPracticeMode = mode;
         }
 
         [RelayCommand]

@@ -36,7 +36,7 @@
         <Setter Property="Margin" Value="10" />
         <Setter Property="BorderThickness" Value="1.5" />
         <Setter Property="BorderBrush" Value="#0059FF" />
-        <Setter Property="Background" Value="#66000000" />
+        <Setter Property="Background" Value="#660B1A3F" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Effect">
             <Setter.Value>
@@ -123,6 +123,158 @@
                     </BeginStoryboard>
                 </Trigger.ExitActions>
             </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  Practice Mode Styles  -->
+    <Style x:Key="PracticeModeAll"
+           BasedOn="{StaticResource 4}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="All">
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#28D8C6" />
+                <Setter Property="Background" Value="#3328D8C6" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PracticeModeFavorite"
+           BasedOn="{StaticResource 4}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Favorite">
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#28D8C6" />
+                <Setter Property="Background" Value="#3328D8C6" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PracticeModeCategory"
+           BasedOn="{StaticResource 4}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Category">
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#28D8C6" />
+                <Setter Property="Background" Value="#3328D8C6" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PracticeModeProficient"
+           BasedOn="{StaticResource 4}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Proficient">
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#28D8C6" />
+                <Setter Property="Background" Value="#3328D8C6" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PracticeModeNew"
+           BasedOn="{StaticResource 4}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="New">
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#28D8C6" />
+                <Setter Property="Background" Value="#3328D8C6" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PracticeModeWrong"
+           BasedOn="{StaticResource 4}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Wrong">
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#28D8C6" />
+                <Setter Property="Background" Value="#3328D8C6" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  Rectangle Styles for Practice Modes  -->
+    <Style x:Key="PracticeRectangleAll" TargetType="Rectangle">
+        <Setter Property="Height" Value="1.5" />
+        <Setter Property="Margin" Value="0,27,0,0" />
+        <Setter Property="Fill" Value="#0059FF" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="All">
+                <Setter Property="Fill" Value="#28D8C6" />
+                <Setter Property="Height" Value="2" />
+                <Setter Property="Margin" Value="0,26,0,0" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PracticeRectangleFavorite" TargetType="Rectangle">
+        <Setter Property="Height" Value="1.5" />
+        <Setter Property="Margin" Value="0,27,0,0" />
+        <Setter Property="Fill" Value="#0059FF" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Favorite">
+                <Setter Property="Fill" Value="#28D8C6" />
+                <Setter Property="Height" Value="2" />
+                <Setter Property="Margin" Value="0,26,0,0" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PracticeRectangleCategory" TargetType="Rectangle">
+        <Setter Property="Height" Value="1.5" />
+        <Setter Property="Margin" Value="0,27,0,0" />
+        <Setter Property="Fill" Value="#0059FF" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Category">
+                <Setter Property="Fill" Value="#28D8C6" />
+                <Setter Property="Height" Value="2" />
+                <Setter Property="Margin" Value="0,26,0,0" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PracticeRectangleProficient" TargetType="Rectangle">
+        <Setter Property="Height" Value="1.5" />
+        <Setter Property="Margin" Value="0,27,0,0" />
+        <Setter Property="Fill" Value="#0059FF" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Proficient">
+                <Setter Property="Fill" Value="#28D8C6" />
+                <Setter Property="Height" Value="2" />
+                <Setter Property="Margin" Value="0,26,0,0" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PracticeRectangleNew" TargetType="Rectangle">
+        <Setter Property="Height" Value="1.5" />
+        <Setter Property="Margin" Value="0,27,0,0" />
+        <Setter Property="Fill" Value="#0059FF" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="New">
+                <Setter Property="Fill" Value="#28D8C6" />
+                <Setter Property="Height" Value="2" />
+                <Setter Property="Margin" Value="0,26,0,0" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PracticeRectangleWrong" TargetType="Rectangle">
+        <Setter Property="Height" Value="1.5" />
+        <Setter Property="Margin" Value="0,27,0,0" />
+        <Setter Property="Fill" Value="#0059FF" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Wrong">
+                <Setter Property="Fill" Value="#28D8C6" />
+                <Setter Property="Height" Value="2" />
+                <Setter Property="Margin" Value="0,26,0,0" />
+            </DataTrigger>
         </Style.Triggers>
     </Style>
 
