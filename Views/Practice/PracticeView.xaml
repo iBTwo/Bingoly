@@ -43,7 +43,7 @@
                         <Rectangle Height="1.5"
                                    Margin="0,27,0,0"
                                    Fill="#0059FF" />
-                        <TextBlock Style="{StaticResource 8}" Text="3,120" />
+                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabulary}" />
                     </StackPanel>
                 </Border>
                 <!--  Favorite  -->
@@ -57,7 +57,7 @@
                         <Rectangle Height="1.5"
                                    Margin="0,27,0,0"
                                    Fill="#0059FF" />
-                        <TextBlock Style="{StaticResource 8}" Text="73" />
+                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyFavorite}" />
                     </StackPanel>
                 </Border>
                 <!--  Category  -->
@@ -71,7 +71,7 @@
                         <Rectangle Height="1.5"
                                    Margin="0,27,0,0"
                                    Fill="#0059FF" />
-                        <TextBlock Style="{StaticResource 8}" Text="23" />
+                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalCagegory}" />
                     </StackPanel>
                 </Border>
             </StackPanel>
@@ -88,7 +88,7 @@
                         <Rectangle Height="1.5"
                                    Margin="0,27,0,0"
                                    Fill="#0059FF" />
-                        <TextBlock Style="{StaticResource 8}" Text="73" />
+                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyProficient}" />
                     </StackPanel>
                 </Border>
                 <!--  New vocabulary  -->
@@ -102,7 +102,7 @@
                         <Rectangle Height="1.5"
                                    Margin="0,27,0,0"
                                    Fill="#0059FF" />
-                        <TextBlock Style="{StaticResource 8}" Text="73" />
+                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyNew}" />
                     </StackPanel>
                 </Border>
                 <!--  Wrong word  -->
@@ -116,7 +116,7 @@
                         <Rectangle Height="1.5"
                                    Margin="0,27,0,0"
                                    Fill="#0059FF" />
-                        <TextBlock Style="{StaticResource 8}" Text="73" />
+                        <TextBlock Style="{StaticResource 8}" Text="Chưa làm" />
                     </StackPanel>
                 </Border>
             </StackPanel>
