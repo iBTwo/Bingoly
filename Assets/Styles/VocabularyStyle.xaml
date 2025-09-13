@@ -814,7 +814,7 @@
                                         </Setter>
                                     </Trigger>
                                     <!--  selected  -->
-                                    <Trigger Property="IsSelected" Value="True">
+                                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
                                         <Setter TargetName="ItemList" Property="Background">
                                             <Setter.Value>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
@@ -823,7 +823,7 @@
                                                 </LinearGradientBrush>
                                             </Setter.Value>
                                         </Setter>
-                                    </Trigger>
+                                    </DataTrigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
                         </Setter.Value>

@@ -66,6 +66,8 @@ namespace Bingoly.ViewModels
         private string? filterStatus = "Trạng thái";
         private int CategoryId;
 
+        private VocabularyItemDTO? _lastSelectedItem;
+
         public VocabularyViewModel(IShowDialogService showDialogService, IVocabularyService vocabularyService, IVoiceService voiceService, ICategoryService categoryService)
         {
             System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 created_111111111111111111111111111");
@@ -74,6 +76,17 @@ namespace Bingoly.ViewModels
             _vocabularyService = vocabularyService;
             _voiceService = voiceService;
             _categoryService = categoryService;
+        }
+
+        private void SetSelected(VocabularyItemDTO item)
+        {
+            if (_lastSelectedItem != null)
+            {
+                _lastSelectedItem.IsSelected = false;
+            }
+
+            item.IsSelected = true;
+            _lastSelectedItem = item;
         }
 
         [RelayCommand]
@@ -330,6 +343,9 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private async Task Detail(int vocabularyId)
         {
+            var item = VocabularyList.FirstOrDefault(x => x.VocabularyId == vocabularyId);
+            if (item != null) SetSelected(item);
+
             if (VocabularyDetail?.VocabularyId == vocabularyId)
             {
                 System.Diagnostics.Debug.WriteLine("VocabularyDetail already loaded.");
@@ -367,6 +383,8 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private async Task Favorite(VocabularyItemDTO item)
         {
+            SetSelected(item);
+
             var result = await _vocabularyService.UpdateFavoriteAsync(item.VocabularyId, item.IsFavorite);
             if (result.HasValue)
             {
@@ -381,6 +399,9 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void Sound(string englishWord)
         {
+            var item = VocabularyList.FirstOrDefault(x => x.EnglishWord == englishWord);
+            if (item != null) SetSelected(item);
+
             _voiceService.SpeakText(englishWord);
         }
 

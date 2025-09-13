@@ -4,6 +4,8 @@ namespace Bingoly.Assets
 {
     public partial class VocabularyItemDTO : ObservableObject
     {
+        [ObservableProperty]
+        private bool isSelected;
         public int VocabularyId { get; set; }
         public string? EnglishWord { get; set; }
         public string? VietnameseWord { get; set; }
