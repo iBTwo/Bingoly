@@ -213,6 +213,9 @@
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource 14}">
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding StartPracticeCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                         <TextBlock Style="{StaticResource 15}" Text="Bắt đầu ôn tập" />
                     </Border>
                 </StackPanel>

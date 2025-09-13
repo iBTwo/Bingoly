@@ -1,7 +1,9 @@
 ﻿using Bingoly.Services.Interfaces;
+using Bingoly.Views.Practice;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using System.Windows;
 
 namespace Bingoly.ViewModels
 {
@@ -39,6 +41,22 @@ namespace Bingoly.ViewModels
             SelectedVoice = AvailableVoices.FirstOrDefault()!;
             cacheVoice = SelectedVoice;
 
+        }
+
+        [RelayCommand]
+        private void StartPractice()
+        {
+            if (string.IsNullOrEmpty(SelectedPracticeMode) || string.IsNullOrEmpty(SelectedPracticeType))
+            {
+                return;
+            }
+
+            var mainWindow = Application.Current.MainWindow;
+            mainWindow.Hide();
+
+            var practiceWindow = new PracticeWindow();
+            practiceWindow.Closed += (s, e) => mainWindow.Show();
+            practiceWindow.Show();
         }
 
         public async Task LoadCountDataAsync()
