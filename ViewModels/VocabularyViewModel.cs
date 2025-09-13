@@ -63,7 +63,7 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? filterTypeOfWord = "Tất cả loại từ";
         [ObservableProperty]
-        private string? filterStatus = "Trạng thái";
+        private string? filterStatus = "Tất cả trạng thái";
         private int CategoryId;
 
         private VocabularyItemDTO? _lastSelectedItem;
@@ -470,7 +470,7 @@ namespace Bingoly.ViewModels
             _debounce = null;
             FilterCefr = "Tất cả CEFR";
             FilterTypeOfWord = "Tất cả loại từ";
-            FilterStatus = "Trạng thái";
+            FilterStatus = "Tất cả trạng thái";
             CategoryId = 0;
         }
     }

@@ -133,7 +133,7 @@
                         <ComboBox SelectedValue="{Binding FilterStatus}"
                                   SelectedValuePath="Content"
                                   Style="{StaticResource 60}">
-                            <ComboBoxItem Content="Trạng thái" />
+                            <ComboBoxItem Content="Tất cả trạng thái" />
                             <ComboBoxItem Content="Thành thạo" />
                             <ComboBoxItem Content="Đang học" />
                             <ComboBoxItem Content="Yêu thích" />

@@ -1653,7 +1653,7 @@
 
     <!--  60  -->
     <Style x:Key="60" TargetType="ComboBox">
-        <Setter Property="Width" Value="130" />
+        <Setter Property="Width" Value="138" />
         <Setter Property="Height" Value="30" />
         <Setter Property="Margin" Value="11,0" />
         <Setter Property="IsEditable" Value="False" />

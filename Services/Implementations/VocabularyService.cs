@@ -57,7 +57,7 @@ namespace Bingoly.Services.Implementations
             }
 
             // filter by status
-            if (statusFilter != "Trạng thái")
+            if (statusFilter != "Tất cả trạng thái")
             {
                 switch (statusFilter)
                 {
