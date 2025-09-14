@@ -189,17 +189,6 @@
                                 <TextBlock Style="{StaticResource 12}" Text="Nghe -&gt; Chọn" />
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource 38}">
-                            <Border.InputBindings>
-                                <MouseBinding Command="{Binding SelectPracticeTypeCommand}"
-                                              CommandParameter="Match"
-                                              MouseAction="LeftClick" />
-                            </Border.InputBindings>
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource 11}" Text="Match" />
-                                <TextBlock Style="{StaticResource 12}" Text="Nối thẻ" />
-                            </StackPanel>
-                        </Border>
                     </StackPanel>
                 </StackPanel>
 
