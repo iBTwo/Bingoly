@@ -11,6 +11,7 @@ namespace Bingoly.ViewModels
     {
         private readonly IVoiceService _voiceService;
         private readonly IPracticeService _practiceService;
+        private readonly PracticeWindowViewModel _practiceWindowViewModel;
 
         public ObservableCollection<string> AvailableVoices { get; }
 
@@ -31,7 +32,7 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? selectedPracticeType;
 
-        public PracticeViewModel(IVoiceService voiceService, IPracticeService practiceService)
+        public PracticeViewModel(IVoiceService voiceService, IPracticeService practiceService, PracticeWindowViewModel practiceWindowViewModel)
         {
             _voiceService = voiceService;
             _practiceService = practiceService;
@@ -41,6 +42,7 @@ namespace Bingoly.ViewModels
             SelectedVoice = AvailableVoices.FirstOrDefault()!;
             cacheVoice = SelectedVoice;
 
+            _practiceWindowViewModel = practiceWindowViewModel;
         }
 
         [RelayCommand]
@@ -54,7 +56,10 @@ namespace Bingoly.ViewModels
             var mainWindow = Application.Current.MainWindow;
             mainWindow.Hide();
 
-            var practiceWindow = new PracticeWindow();
+            var practiceWindow = new PracticeWindow()
+            {
+                DataContext = _practiceWindowViewModel
+            };
             practiceWindow.Closed += (s, e) => mainWindow.Show();
             practiceWindow.Show();
         }
