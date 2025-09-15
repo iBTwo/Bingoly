@@ -27,6 +27,10 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
+            <Grid.InputBindings>
+                <MouseBinding Command="{Binding DragMoveCommand}" MouseAction="LeftClick" />
+            </Grid.InputBindings>
+
             <!--  header  -->
             <Grid Grid.Row="0" Style="{StaticResource 3}">
 
