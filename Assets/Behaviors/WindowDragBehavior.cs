@@ -14,17 +14,13 @@ namespace Bingoly.Assets.Behaviors
 
         protected override void OnDetaching()
         {
-            base.OnDetaching();
             AssociatedObject.MouseLeftButtonDown -= OnMouseLeftButtonDown;
+            base.OnDetaching();
         }
 
         private void OnMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            var window = Window.GetWindow(AssociatedObject);
-            if (window != null)
-            {
-                window.DragMove();
-            }
+            Window.GetWindow(AssociatedObject).DragMove();
         }
     }
 }
