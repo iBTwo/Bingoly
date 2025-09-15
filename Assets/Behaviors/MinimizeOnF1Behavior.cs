@@ -14,8 +14,8 @@ namespace Bingoly.Assets.Behaviors
 
         protected override void OnDetaching()
         {
-            base.OnDetaching();
             AssociatedObject.KeyDown -= OnKeyDown;
+            base.OnDetaching();
         }
 
         private void OnKeyDown(object sender, KeyEventArgs e)
