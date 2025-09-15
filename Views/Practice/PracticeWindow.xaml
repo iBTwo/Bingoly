@@ -96,6 +96,9 @@
                         <Image Source="/Assets/Images/logout.png" Style="{StaticResource 5}" />
                         <TextBlock Style="{StaticResource 6}" Text="Thoát" />
                     </StackPanel>
+                    <Border.InputBindings>
+                        <MouseBinding Command="{Binding ClosePracticeWindowCommand}" Gesture="LeftClick" />
+                    </Border.InputBindings>
                 </Border>
 
             </Grid>
