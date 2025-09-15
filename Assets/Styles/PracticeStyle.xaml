@@ -161,20 +161,20 @@
     <Style x:Key="9" TargetType="TextBlock">
         <Setter Property="Foreground" Value="White" />
         <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="Margin" Value="17" />
+        <Setter Property="Margin" Value="17,17,17,7" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="FontSize" Value="16" />
     </Style>
 
     <!--  10  -->
     <Style x:Key="10" TargetType="Border">
-        <Setter Property="Width" Value="140" />
-        <Setter Property="Height" Value="75" />
+        <Setter Property="Width" Value="264" />
+        <Setter Property="Height" Value="40" />
         <Setter Property="BorderThickness" Value="1.5" />
         <Setter Property="BorderBrush" Value="#3E659F" />
         <Setter Property="CornerRadius" Value="15" />
         <Setter Property="Background" Value="#66000000" />
-        <Setter Property="Margin" Value="13,8.5" />
+        <Setter Property="Margin" Value="23,10" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
         <Setter Property="RenderTransform">
@@ -237,7 +237,7 @@
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="FontSize" Value="16" />
         <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="Margin" Value="0,12,0,8" />
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <!--  12  -->
@@ -246,6 +246,7 @@
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="FontSize" Value="15" />
         <Setter Property="FontWeight" Value="Regular" />
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <!--  13  -->
@@ -1009,6 +1010,14 @@
                 <Setter Property="Background" Value="#4028D8C6" />
             </DataTrigger>
         </Style.Triggers>
+    </Style>
+
+    <!--  38  -->
+    <Style x:Key="38" TargetType="Image">
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
+        <Setter Property="Margin" Value="25,0,0,0" />
+        <Setter Property="Width" Value="25" />
+        <Setter Property="Height" Value="25" />
     </Style>
 
 
