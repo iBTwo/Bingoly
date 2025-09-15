@@ -1,7 +1,9 @@
 ﻿<Window x:Class="Bingoly.Views.Practice.PracticeWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:behaviors="clr-namespace:Bingoly.Assets.Behaviors"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:Bingoly.Views.Practice"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         Width="1350"
@@ -20,6 +22,12 @@
         </ResourceDictionary>
     </Window.Resources>
 
+    <i:Interaction.Behaviors>
+        <behaviors:MinimizeOnF1Behavior />
+        <behaviors:ToggleFullscreenOnF2Behavior />
+        <behaviors:CenterOnF3Behavior />
+    </i:Interaction.Behaviors>
+
     <Border Style="{StaticResource 1}">
         <Grid Style="{StaticResource 2}">
             <Grid.RowDefinitions>
@@ -29,9 +37,9 @@
 
             <!--  header  -->
             <Grid Grid.Row="0" Style="{StaticResource 3}">
-                <Grid.InputBindings>
-                    <MouseBinding Command="{Binding DragMoveCommand}" MouseAction="LeftClick" />
-                </Grid.InputBindings>
+                <i:Interaction.Behaviors>
+                    <behaviors:WindowDragBehavior />
+                </i:Interaction.Behaviors>
 
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
