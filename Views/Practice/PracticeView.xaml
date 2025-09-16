@@ -36,7 +36,7 @@
                 <Border Style="{StaticResource 23}">
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding SelectPracticeModeCommand}"
-                                      CommandParameter="All"
+                                      CommandParameter="Toàn bộ"
                                       MouseAction="LeftClick" />
                     </Border.InputBindings>
                     <StackPanel>
@@ -53,7 +53,7 @@
                 <Border Style="{StaticResource 24}">
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding SelectPracticeModeCommand}"
-                                      CommandParameter="Favorite"
+                                      CommandParameter="Yêu thích"
                                       MouseAction="LeftClick" />
                     </Border.InputBindings>
                     <StackPanel>
@@ -70,7 +70,7 @@
                 <Border Style="{StaticResource 25}">
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding SelectPracticeModeCommand}"
-                                      CommandParameter="Category"
+                                      CommandParameter="Thể loại"
                                       MouseAction="LeftClick" />
                     </Border.InputBindings>
                     <StackPanel>
@@ -90,7 +90,7 @@
                 <Border Style="{StaticResource 26}">
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding SelectPracticeModeCommand}"
-                                      CommandParameter="Proficient"
+                                      CommandParameter="Thành thạo"
                                       MouseAction="LeftClick" />
                     </Border.InputBindings>
                     <StackPanel>
@@ -107,7 +107,7 @@
                 <Border Style="{StaticResource 27}">
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding SelectPracticeModeCommand}"
-                                      CommandParameter="New"
+                                      CommandParameter="Từ mới"
                                       MouseAction="LeftClick" />
                     </Border.InputBindings>
                     <StackPanel>
@@ -124,7 +124,7 @@
                 <Border Style="{StaticResource 28}">
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding SelectPracticeModeCommand}"
-                                      CommandParameter="Wrong"
+                                      CommandParameter="Từ sai"
                                       MouseAction="LeftClick" />
                     </Border.InputBindings>
                     <StackPanel>

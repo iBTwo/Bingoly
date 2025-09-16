@@ -816,7 +816,7 @@
            BasedOn="{StaticResource 4}"
            TargetType="Border">
         <Style.Triggers>
-            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="All">
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Toàn bộ">
                 <Setter Property="BorderThickness" Value="2" />
                 <Setter Property="BorderBrush" Value="#28D8C6" />
                 <Setter Property="Background" Value="#3328D8C6" />
@@ -829,7 +829,7 @@
            BasedOn="{StaticResource 4}"
            TargetType="Border">
         <Style.Triggers>
-            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Favorite">
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Yêu thích">
                 <Setter Property="BorderThickness" Value="2" />
                 <Setter Property="BorderBrush" Value="#28D8C6" />
                 <Setter Property="Background" Value="#3328D8C6" />
@@ -842,7 +842,7 @@
            BasedOn="{StaticResource 4}"
            TargetType="Border">
         <Style.Triggers>
-            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Category">
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Thể loại">
                 <Setter Property="BorderThickness" Value="2" />
                 <Setter Property="BorderBrush" Value="#28D8C6" />
                 <Setter Property="Background" Value="#3328D8C6" />
@@ -855,7 +855,7 @@
            BasedOn="{StaticResource 4}"
            TargetType="Border">
         <Style.Triggers>
-            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Proficient">
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Thành thạo">
                 <Setter Property="BorderThickness" Value="2" />
                 <Setter Property="BorderBrush" Value="#28D8C6" />
                 <Setter Property="Background" Value="#3328D8C6" />
@@ -868,7 +868,7 @@
            BasedOn="{StaticResource 4}"
            TargetType="Border">
         <Style.Triggers>
-            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="New">
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Từ mới">
                 <Setter Property="BorderThickness" Value="2" />
                 <Setter Property="BorderBrush" Value="#28D8C6" />
                 <Setter Property="Background" Value="#3328D8C6" />
@@ -881,7 +881,7 @@
            BasedOn="{StaticResource 4}"
            TargetType="Border">
         <Style.Triggers>
-            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Wrong">
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Từ sai">
                 <Setter Property="BorderThickness" Value="2" />
                 <Setter Property="BorderBrush" Value="#28D8C6" />
                 <Setter Property="Background" Value="#3328D8C6" />
@@ -895,7 +895,7 @@
         <Setter Property="Margin" Value="0,27,0,0" />
         <Setter Property="Fill" Value="#0059FF" />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="All">
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Toàn bộ">
                 <Setter Property="Fill" Value="#28D8C6" />
                 <Setter Property="Height" Value="2" />
                 <Setter Property="Margin" Value="0,26,0,0" />
@@ -909,7 +909,7 @@
         <Setter Property="Margin" Value="0,27,0,0" />
         <Setter Property="Fill" Value="#0059FF" />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Favorite">
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Yêu thích">
                 <Setter Property="Fill" Value="#28D8C6" />
                 <Setter Property="Height" Value="2" />
                 <Setter Property="Margin" Value="0,26,0,0" />
@@ -923,7 +923,7 @@
         <Setter Property="Margin" Value="0,27,0,0" />
         <Setter Property="Fill" Value="#0059FF" />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Category">
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Thể loại">
                 <Setter Property="Fill" Value="#28D8C6" />
                 <Setter Property="Height" Value="2" />
                 <Setter Property="Margin" Value="0,26,0,0" />
@@ -937,7 +937,7 @@
         <Setter Property="Margin" Value="0,27,0,0" />
         <Setter Property="Fill" Value="#0059FF" />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Proficient">
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Thành thạo">
                 <Setter Property="Fill" Value="#28D8C6" />
                 <Setter Property="Height" Value="2" />
                 <Setter Property="Margin" Value="0,26,0,0" />
@@ -951,7 +951,7 @@
         <Setter Property="Margin" Value="0,27,0,0" />
         <Setter Property="Fill" Value="#0059FF" />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="New">
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Từ mới">
                 <Setter Property="Fill" Value="#28D8C6" />
                 <Setter Property="Height" Value="2" />
                 <Setter Property="Margin" Value="0,26,0,0" />
@@ -965,7 +965,7 @@
         <Setter Property="Margin" Value="0,27,0,0" />
         <Setter Property="Fill" Value="#0059FF" />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Wrong">
+            <DataTrigger Binding="{Binding SelectedPracticeMode}" Value="Từ sai">
                 <Setter Property="Fill" Value="#28D8C6" />
                 <Setter Property="Height" Value="2" />
                 <Setter Property="Margin" Value="0,26,0,0" />
