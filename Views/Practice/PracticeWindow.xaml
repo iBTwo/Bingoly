@@ -120,7 +120,7 @@
 
             <!--  Main  -->
             <Grid Grid.Row="1">
-
+                <ContentControl Content="{Binding CurrentViewPractice}" />
             </Grid>
 
 
