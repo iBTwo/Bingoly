@@ -48,7 +48,7 @@ namespace Bingoly.ViewModels
 
             Application.Current.Dispatcher.Invoke(() =>
             {
-                ElapsedTime = $"{elapsed.Minutes:D2}:{elapsed.Seconds:D2}";
+                ElapsedTime = $"{(int)elapsed.TotalMinutes:D2}:{elapsed.Seconds:D2}";
             });
         }
 
