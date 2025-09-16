@@ -98,7 +98,8 @@
                                    Height="20"
                                    Fill="#A2B3CC" />
                         <Image Source="/Assets/Images/hot-deal.png" Style="{StaticResource 8}" />
-                        <TextBlock Margin="6,0,25,0"
+                        <TextBlock Width="50"
+                                   Margin="6,0,25,0"
                                    Style="{StaticResource 9}"
                                    Text="{Binding ElapsedTime}" />
                     </StackPanel>
