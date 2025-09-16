@@ -100,6 +100,28 @@
         </Style.Triggers>
     </Style>
 
+    <!--  11  -->
+    <Style x:Key="11" TargetType="ProgressBar">
+        <Setter Property="Height" Value="15" />
+        <Setter Property="Margin" Value="75,20,75,50" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Border Name="PART_Track"
+                            Background="#CC1C481C"
+                            CornerRadius="10">
+                        <Grid ClipToBounds="True">
+                            <Border Name="PART_Indicator"
+                                    HorizontalAlignment="Left"
+                                    Background="#05DD05"
+                                    CornerRadius="10" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 
 
 </ResourceDictionary>
