@@ -740,6 +740,8 @@
     <!--  22  -->
     <Style x:Key="22" TargetType="Image">
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="RenderTransform">
             <Setter.Value>

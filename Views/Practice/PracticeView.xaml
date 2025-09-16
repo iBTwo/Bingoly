@@ -224,7 +224,7 @@
                         <ComboBox ItemsSource="{Binding AvailableVoices}"
                                   SelectedItem="{Binding SelectedVoice}"
                                   Style="{StaticResource 20}" />
-                        <Image Source="/Assets/Images/radio (1).png" Style="{StaticResource 22}">
+                        <Image Source="/Assets/Images/radio.png" Style="{StaticResource 22}">
                             <Image.InputBindings>
                                 <MouseBinding Command="{Binding PreviewVoiceCommand}" MouseAction="LeftClick" />
                             </Image.InputBindings>
