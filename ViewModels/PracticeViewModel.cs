@@ -60,6 +60,50 @@ namespace Bingoly.ViewModels
             {
                 DataContext = _practiceWindowViewModel
             };
+            _practiceWindowViewModel.Mode = SelectedPracticeMode;
+            switch (_practiceWindowViewModel.Mode)
+            {
+                case "Toàn bộ":
+                    _practiceWindowViewModel.ModeImage = "/Assets/Images/eng.png";
+                    break;
+                case "Yêu thích":
+                    _practiceWindowViewModel.ModeImage = "/Assets/Images/bookmark2.png";
+                    break;
+                case "Thể loại":
+                    _practiceWindowViewModel.ModeImage = "/Assets/Images/tag.png";
+                    break;
+                case "Thành thạo":
+                    _practiceWindowViewModel.ModeImage = "/Assets/Images/medal.png";
+                    break;
+                case "Từ mới":
+                    _practiceWindowViewModel.ModeImage = "/Assets/Images/plant-seedling.png";
+                    break;
+                case "Từ sai":
+                    _practiceWindowViewModel.ModeImage = "/Assets/Images/alert (2).png";
+                    break;
+            }
+
+            _practiceWindowViewModel.Type = SelectedPracticeType;
+            switch (_practiceWindowViewModel.Type)
+            {
+                case "Text":
+                    _practiceWindowViewModel.TypeImage = "/Assets/Images/edit-text.png";
+                    break;
+                case "Listen":
+                    _practiceWindowViewModel.TypeImage = "/Assets/Images/headphones.png";
+                    break;
+                case "Choice":
+                    _practiceWindowViewModel.TypeImage = "/Assets/Images/choice.png";
+                    break;
+            }
+
+            _practiceWindowViewModel.TotalQuestions = SelectedSlider;
+            _practiceWindowViewModel.CurrentQuestionIndex = 0;
+            _practiceWindowViewModel.CorrectAnswers = 0;
+            _practiceWindowViewModel.IncorrectAnswers = 0;
+            _practiceWindowViewModel.Accuracy = 100;
+            _practiceWindowViewModel.StartTimer();
+
             practiceWindow.Closed += (s, e) => mainWindow.Show();
             practiceWindow.Show();
         }
