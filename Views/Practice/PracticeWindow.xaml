@@ -51,20 +51,23 @@
                 <StackPanel Grid.Column="0" Orientation="Horizontal">
                     <Border Style="{StaticResource 4}">
                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                            <Image Source="/Assets/Images/bookmark2.png" Style="{StaticResource 5}" />
-                            <TextBlock Style="{StaticResource 6}" Text="Yêu thích" />
+                            <Image Source="{Binding ModeImage}" Style="{StaticResource 5}" />
+                            <TextBlock Style="{StaticResource 6}" Text="{Binding Mode}" />
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource 4}">
                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                            <Image Source="/Assets/Images/edit-text.png" Style="{StaticResource 5}" />
-                            <TextBlock Style="{StaticResource 6}" Text="Text" />
+                            <Image Source="{Binding TypeImage}" Style="{StaticResource 5}" />
+                            <TextBlock Style="{StaticResource 6}" Text="{Binding Type}" />
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource 4}">
                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                            <Image Source="/Assets/Images/sword-and-shield.png" Style="{StaticResource 5}" />
-                            <TextBlock Style="{StaticResource 6}" Text="40 câu" />
+                            <Image Width="27"
+                                   Height="27"
+                                   Source="/Assets/Images/sword-and-shield.png"
+                                   Style="{StaticResource 5}" />
+                            <TextBlock Style="{StaticResource 6}" Text="{Binding TotalQuestions, StringFormat={}{0} câu}" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -75,29 +78,29 @@
                         <Image Margin="25,0,0,0"
                                Source="/Assets/Images/clipboard.png"
                                Style="{StaticResource 8}" />
-                        <TextBlock Style="{StaticResource 9}" Text="16" />
+                        <TextBlock Style="{StaticResource 9}" Text="{Binding CurrentQuestionIndex}" />
                         <Rectangle Width="1"
                                    Height="20"
                                    Fill="#A2B3CC" />
                         <Image Source="/Assets/Images/check.png" Style="{StaticResource 8}" />
-                        <TextBlock Style="{StaticResource 9}" Text="12" />
+                        <TextBlock Style="{StaticResource 9}" Text="{Binding CorrectAnswers}" />
                         <Rectangle Width="1"
                                    Height="20"
                                    Fill="#A2B3CC" />
                         <Image Source="/Assets/Images/letter-x.png" Style="{StaticResource 8}" />
-                        <TextBlock Style="{StaticResource 9}" Text="3" />
+                        <TextBlock Style="{StaticResource 9}" Text="{Binding IncorrectAnswers}" />
                         <Rectangle Width="1"
                                    Height="20"
                                    Fill="#A2B3CC" />
                         <Image Source="/Assets/Images/accuracy.png" Style="{StaticResource 8}" />
-                        <TextBlock Style="{StaticResource 9}" Text="80%" />
+                        <TextBlock Style="{StaticResource 9}" Text="{Binding Accuracy, StringFormat={}{0}%}" />
                         <Rectangle Width="1"
                                    Height="20"
                                    Fill="#A2B3CC" />
                         <Image Source="/Assets/Images/hot-deal.png" Style="{StaticResource 8}" />
                         <TextBlock Margin="6,0,25,0"
                                    Style="{StaticResource 9}"
-                                   Text="30:20" />
+                                   Text="{Binding ElapsedTime}" />
                     </StackPanel>
                 </Border>
 
