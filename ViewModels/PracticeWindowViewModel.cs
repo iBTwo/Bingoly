@@ -29,6 +29,8 @@ namespace Bingoly.ViewModels
         private Timer? timer;
         private DateTime startTime;
 
+        public object? CurrentViewPractice { get; set; }
+
         public void StartTimer()
         {
             StopTimer();

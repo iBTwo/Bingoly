@@ -88,12 +88,15 @@ namespace Bingoly.ViewModels
             {
                 case "Text":
                     _practiceWindowViewModel.TypeImage = "/Assets/Images/edit-text.png";
+                    _practiceWindowViewModel.CurrentViewPractice = new TextandListenView();
                     break;
                 case "Listen":
                     _practiceWindowViewModel.TypeImage = "/Assets/Images/headphones.png";
+                    _practiceWindowViewModel.CurrentViewPractice = new TextandListenView();
                     break;
                 case "Choice":
                     _practiceWindowViewModel.TypeImage = "/Assets/Images/choice.png";
+                    _practiceWindowViewModel.CurrentViewPractice = new ChoiceView();
                     break;
             }
 
