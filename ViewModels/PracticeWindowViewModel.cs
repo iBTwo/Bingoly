@@ -27,14 +27,14 @@ namespace Bingoly.ViewModels
         private string? elapsedTime;
 
         private Timer? timer;
-        private DateTime startTime;
+        private int elapsedSeconds;
 
         public object? CurrentViewPractice { get; set; }
 
         public void StartTimer()
         {
             StopTimer();
-            startTime = DateTime.Now;
+            elapsedSeconds = 0;
             ElapsedTime = "00:00";
 
             timer = new Timer(1000);
@@ -44,11 +44,14 @@ namespace Bingoly.ViewModels
 
         private void Timer_Elapsed(object? sender, ElapsedEventArgs e)
         {
-            var elapsed = DateTime.Now - startTime;
+            elapsedSeconds++;
+
+            var minutes = elapsedSeconds / 60;
+            var seconds = elapsedSeconds % 60;
 
             Application.Current.Dispatcher.Invoke(() =>
             {
-                ElapsedTime = $"{(int)elapsed.TotalMinutes:D2}:{elapsed.Seconds:D2}";
+                ElapsedTime = $"{minutes:D2}:{seconds:D2}";
             });
         }
 
