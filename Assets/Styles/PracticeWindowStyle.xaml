@@ -212,6 +212,7 @@
         <Setter Property="Margin" Value="0,35" />
         <Setter Property="Width" Value="500" />
         <Setter Property="Height" Value="50" />
+        <Setter Property="Padding" Value="10,0" />
         <Setter Property="CaretBrush" Value="White" />
         <Setter Property="Template">
             <Setter.Value>
