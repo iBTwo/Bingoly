@@ -7,10 +7,56 @@
              d:DesignHeight="740"
              d:DesignWidth="1350"
              mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Assets/Styles/PracticeWindowStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
-        <TextBlock HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   Foreground="Red"
-                   Text="Text and list" />
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ProgressBar Grid.Row="0"
+                     Maximum="{Binding TotalQuestions}"
+                     Style="{StaticResource 11}"
+                     Value="60" />
+
+        <StackPanel Grid.Row="1">
+            <!--  Text  -->
+            <TextBlock Style="{StaticResource 12}" Text="Xin chào" />
+            <!--  Voice  -->
+            <Image Style="{StaticResource 13}" />
+            <TextBox Style="{StaticResource 14}" />
+            <DockPanel Width="500">
+                <Border Style="{StaticResource 15}">
+                    <TextBlock Style="{StaticResource 17}" Text="Gợi ý (2)" />
+                </Border>
+                <Border Style="{StaticResource 16}">
+                    <TextBlock Style="{StaticResource 17}" Text="Kiểm tra" />
+                </Border>
+            </DockPanel>
+            <!--<Border Style="{StaticResource 19}">
+                <TextBlock Style="{StaticResource 17}" Text="Tiếp tục - Nhấn Space" />
+            </Border>
+
+            <Border Style="{StaticResource 20}">
+                <TextBlock Style="{StaticResource 22}" Text="Correct!" />
+            </Border>
+
+            <TextBlock Style="{StaticResource 21}" Text="The instructions were ambiguous and confusing." />-->
+
+        </StackPanel>
+
+        <ProgressBar Grid.Row="2"
+                     Style="{StaticResource 18}"
+                     Value="{Binding Accuracy}" />
     </Grid>
 </UserControl>

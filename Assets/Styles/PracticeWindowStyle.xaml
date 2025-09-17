@@ -122,6 +122,142 @@
         </Setter>
     </Style>
 
+    <!--  12  -->
+    <Style x:Key="12" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="40" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Type}" Value="Text">
+                <Setter Property="Visibility" Value="Visible" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  13  -->
+    <Style x:Key="13" TargetType="Image">
+        <Setter Property="Width" Value="80" />
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
+        <Setter Property="Source" Value="/Assets/Images/radio.png" />
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Type}" Value="Listen">
+                <Setter Property="Visibility" Value="Visible" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  14  -->
+    <Style x:Key="14" TargetType="TextBox">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,35" />
+        <Setter Property="Width" Value="500" />
+        <Setter Property="Height" Value="50" />
+        <Setter Property="CaretBrush" Value="White" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Border"
+                            BorderBrush="#138DE4"
+                            BorderThickness="2"
+                            CornerRadius="10">
+                        <ScrollViewer x:Name="PART_ContentHost" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  15  -->
+    <Style x:Key="15" TargetType="Border">
+        <Setter Property="Width" Value="220" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="BorderThickness" Value="1.5" />
+        <Setter Property="BorderBrush" Value="#1DA927" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Background" Value="#36223043" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <!--  16  -->
+    <Style x:Key="16" TargetType="Border">
+        <Setter Property="Width" Value="220" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Background" Value="#22A22B" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <!--  17  -->
+    <Style x:Key="17" TargetType="TextBlock">
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <!--  18  -->
+    <Style x:Key="18" TargetType="ProgressBar">
+        <Setter Property="Height" Value="15" />
+        <Setter Property="Width" Value="500" />
+        <Setter Property="Margin" Value="0,0,0,30" />
+        <Setter Property="Maximum" Value="100" />
+        <Setter Property="Background" Value="#B91111" />
+        <Setter Property="Foreground" Value="#11B911" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Clip">
+            <Setter.Value>
+                <RectangleGeometry RadiusX="10"
+                                   RadiusY="10"
+                                   Rect="0,0,500,15" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  19  -->
+    <Style x:Key="19"
+           BasedOn="{StaticResource 16}"
+           TargetType="Border">
+        <Setter Property="Width" Value="500" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <!--  20  -->
+    <Style x:Key="20" TargetType="Border">
+        <Setter Property="Width" Value="325" />
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Margin" Value="0,35,0,50" />
+        <Setter Property="BorderBrush" Value="#05DD05" />
+        <Setter Property="Background" Value="#1A05DD05" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="CornerRadius" Value="15" />
+    </Style>
+
+    <!--  21  -->
+    <Style x:Key="21"
+           BasedOn="{StaticResource 17}"
+           TargetType="TextBlock">
+        <Setter Property="Width" Value="500" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!--  22  -->
+    <Style x:Key="22"
+           BasedOn="{StaticResource 17}"
+           TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#1ED72A" />
+    </Style>
+
+
 
 
 </ResourceDictionary>
