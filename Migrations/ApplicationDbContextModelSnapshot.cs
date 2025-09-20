@@ -52,6 +52,9 @@ namespace Bingoly.Migrations
                     b.Property<int>("CorrectCount")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("CorrectTracking")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("TEXT");
 
@@ -62,6 +65,9 @@ namespace Bingoly.Migrations
 
                     b.Property<bool>("IsFavorite")
                         .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("LastStudiedDate")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Note")
                         .HasMaxLength(500)

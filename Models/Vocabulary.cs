@@ -46,6 +46,11 @@ namespace Bingoly.Models
         [Required]
         public double Proficient { get; set; } = 0;
 
+        public int CorrectTracking { get; set; } = 0;
+
+        [Required]
+        public DateTime LastStudiedDate { get; set; } = DateTime.Now;
+
         public int? CategoryId { get; set; }
 
         [ForeignKey("CategoryId")]
