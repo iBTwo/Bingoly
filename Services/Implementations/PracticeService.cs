@@ -13,68 +13,38 @@ namespace Bingoly.Services.Implementations
             _contextFactory = contextFactory;
         }
 
-        public async Task<int> CountVocabulariesBelowProficientAsync()
+        public async Task<PracticeStatistics> GetPracticeStatisticsAsync()
         {
             try
             {
                 using var context = _contextFactory.CreateDbContext();
-                return await context.Vocabularies.AsNoTracking().CountAsync(Xuanly => Xuanly.Proficient < 100 && Xuanly.CreatedDate.Date != DateTime.Today);
-            }
-            catch
-            {
-                return 0;
-            }
-        }
+                var today = DateTime.Today;
 
-        public async Task<int> CountVocabulariesFavoriteAsync()
-        {
-            try
-            {
-                using var context = _contextFactory.CreateDbContext();
-                return await context.Vocabularies.AsNoTracking().CountAsync(Xuanly => Xuanly.IsFavorite);
-            }
-            catch
-            {
-                return 0;
-            }
-        }
+                var vocabStats = await context.Vocabularies
+                    .AsNoTracking()
+                    .GroupBy(_ => 1)
+                    .Select(g => new
+                    {
+                        BelowProficient = g.Count(v => v.Proficient < 100 && v.CreatedDate.Date != today),
+                        Favorite = g.Count(v => v.IsFavorite),
+                        Proficient = g.Count(v => v.Proficient == 100),
+                        NewToday = g.Count(v => v.CreatedDate.Date == today)
+                    })
+                    .FirstOrDefaultAsync();
 
-        public async Task<int> CountCategoryAsync()
-        {
-            try
-            {
-                using var context = _contextFactory.CreateDbContext();
-                return await context.Categories.AsNoTracking().CountAsync();
-            }
-            catch
-            {
-                return 0;
-            }
-        }
+                var categoryCount = await context.Categories.AsNoTracking().CountAsync();
 
-        public async Task<int> CountVocabularyProficientAsync()
-        {
-            try
-            {
-                using var context = _contextFactory.CreateDbContext();
-                return await context.Vocabularies.AsNoTracking().CountAsync(Xuanly => Xuanly.Proficient == 100);
+                return new PracticeStatistics(
+                    vocabStats?.BelowProficient ?? 0,
+                    vocabStats?.Favorite ?? 0,
+                    categoryCount,
+                    vocabStats?.Proficient ?? 0,
+                    vocabStats?.NewToday ?? 0
+                );
             }
             catch
             {
-                return 0;
-            }
-        }
-
-        public async Task<int> CountVocabularyNewAsync()
-        {
-            try
-            {
-                using var context = _contextFactory.CreateDbContext();
-                return await context.Vocabularies.AsNoTracking().CountAsync(Xuanly => Xuanly.CreatedDate.Date == DateTime.Today);
-            }
-            catch
-            {
-                return 0;
+                return new PracticeStatistics(0, 0, 0, 0, 0);
             }
         }
     }

@@ -113,11 +113,12 @@ namespace Bingoly.ViewModels
 
         public async Task LoadCountDataAsync()
         {
-            TotalVocabulary = await _practiceService.CountVocabulariesBelowProficientAsync();
-            TotalVocabularyFavorite = await _practiceService.CountVocabulariesFavoriteAsync();
-            TotalCagegory = await _practiceService.CountCategoryAsync();
-            TotalVocabularyProficient = await _practiceService.CountVocabularyProficientAsync();
-            TotalVocabularyNew = await _practiceService.CountVocabularyNewAsync();
+            var count = await _practiceService.GetPracticeStatisticsAsync();
+            TotalVocabulary = count.BelowProficient;
+            TotalVocabularyFavorite = count.Favorite;
+            TotalCagegory = count.Categories;
+            TotalVocabularyProficient = count.Proficient;
+            TotalVocabularyNew = count.NewToday;
         }
 
         [RelayCommand]
