@@ -105,13 +105,13 @@ namespace Bingoly.ViewModels
                 return;
             }
             ShowContinueButton = true;
+            CurrentQuestionIndex++;
         }
 
         [RelayCommand]
         private void Continue()
         {
             ShowContinueButton = false;
-            CurrentQuestionIndex++;
             CurrentVietnameseWord = WordsinSession![CurrentQuestionIndex].VietnameseWord;
             CurrentEnglishWord = WordsinSession![CurrentQuestionIndex].EnglishWord;
         }
