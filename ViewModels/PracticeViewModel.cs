@@ -126,6 +126,7 @@ namespace Bingoly.ViewModels
                     break;
             }
 
+            _practiceWindowViewModel.ShuffleWords();
             _practiceWindowViewModel.TotalQuestions = _practiceWindowViewModel.WordsinSession.Count;
             _practiceWindowViewModel.CurrentQuestionIndex = 0;
             _practiceWindowViewModel.CorrectAnswers = 0;

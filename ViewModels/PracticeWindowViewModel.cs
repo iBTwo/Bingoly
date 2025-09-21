@@ -87,6 +87,13 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private bool shakeTextBox;
 
+        public void ShuffleWords()
+        {
+            var random = new Random();
+            var shuffledList = WordsinSession!.OrderBy(x => random.Next()).ToList();
+            WordsinSession!.Clear();
+            WordsinSession.AddRange(shuffledList);
+        }
 
         [RelayCommand]
         private async Task Check()
