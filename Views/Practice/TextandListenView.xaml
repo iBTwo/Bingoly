@@ -34,8 +34,8 @@
             <TextBlock Style="{StaticResource 12}" Text="Xin chào" />
             <!--  Voice  -->
             <Image Style="{StaticResource 13}" />
-            <TextBox Style="{StaticResource 14}" />
-            <DockPanel Width="500">
+            <TextBox Style="{StaticResource 14}" Text="{Binding UserAnswer, UpdateSourceTrigger=PropertyChanged}" />
+            <DockPanel Style="{StaticResource 23}">
                 <Border Style="{StaticResource 15}">
                     <TextBlock Style="{StaticResource 17}" Text="Gợi ý (2)" />
                 </Border>
@@ -46,15 +46,18 @@
                     </Border.InputBindings>
                 </Border>
             </DockPanel>
-            <!--<Border Style="{StaticResource 19}">
+            <Border Style="{StaticResource 19}">
                 <TextBlock Style="{StaticResource 17}" Text="Tiếp tục - Nhấn Space" />
+                <Border.InputBindings>
+                    <MouseBinding Command="{Binding ContinueCommand}" MouseAction="LeftClick" />
+                </Border.InputBindings>
             </Border>
 
             <Border Style="{StaticResource 20}">
                 <TextBlock Style="{StaticResource 22}" Text="Correct!" />
             </Border>
 
-            <TextBlock Style="{StaticResource 21}" Text="The instructions were ambiguous and confusing." />-->
+            <TextBlock Style="{StaticResource 21}" Text="The instructions were ambiguous and confusing." />
 
         </StackPanel>
 

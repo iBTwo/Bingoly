@@ -282,6 +282,12 @@
            TargetType="Border">
         <Setter Property="Width" Value="500" />
         <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding ShowContinueButton}" Value="true">
+                <Setter Property="Visibility" Value="Visible" />
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
     <!--  20  -->
@@ -308,6 +314,17 @@
            BasedOn="{StaticResource 17}"
            TargetType="TextBlock">
         <Setter Property="Foreground" Value="#1ED72A" />
+    </Style>
+
+    <!--  23  -->
+    <Style x:Key="23" TargetType="DockPanel">
+        <Setter Property="Width" Value="500" />
+        <Setter Property="Visibility" Value="Visible" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding ShowContinueButton}" Value="true">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
 
