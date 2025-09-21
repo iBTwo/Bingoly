@@ -46,11 +46,44 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private void StartPractice()
+        private async Task StartPractice()
         {
             if (string.IsNullOrEmpty(SelectedPracticeMode) || string.IsNullOrEmpty(SelectedPracticeType))
             {
                 return;
+            }
+            _practiceWindowViewModel.WordsinSession!.Clear();
+
+            if (SelectedPracticeMode == "Toàn bộ")
+            {
+                int quantity20 = SelectedSlider / 5; // 20% của total
+                int quantity10 = SelectedSlider / 10; // 10% của total
+
+                // Case1: từ mới thêm hôm qua (20%)
+                var case1 = await _practiceService.Case1(quantity20);
+                _practiceWindowViewModel.WordsinSession!.AddRange(case1);
+
+                // Case2: từ đã luyện hôm qua (20%)
+                var case2 = await _practiceService.Case2(quantity20);
+                _practiceWindowViewModel.WordsinSession!.AddRange(case2);
+
+                // Case3: từ yếu nhất (20%)
+                var case3 = await _practiceService.Case3(quantity20);
+                _practiceWindowViewModel.WordsinSession!.AddRange(case3);
+
+                // Case4: từ thành thạo (10%)
+                var case4 = await _practiceService.Case4(quantity10);
+                _practiceWindowViewModel.WordsinSession!.AddRange(case4);
+
+                // Case6: backbone - bù đủ để có tổng SelectedSlider từ
+                var remainingQuantity = SelectedSlider - _practiceWindowViewModel.WordsinSession!.Count;
+                var case6 = await _practiceService.Case6(remainingQuantity);
+                _practiceWindowViewModel.WordsinSession!.AddRange(case6);
+            }
+            else
+            {
+                // Logic cho các chế độ khác (Yêu thích, Thể loại, Thành thạo, Từ mới, Từ sai)
+                // TODO: Implement logic for other modes
             }
 
             var mainWindow = Application.Current.MainWindow;
@@ -100,7 +133,7 @@ namespace Bingoly.ViewModels
                     break;
             }
 
-            _practiceWindowViewModel.TotalQuestions = SelectedSlider;
+            _practiceWindowViewModel.TotalQuestions = _practiceWindowViewModel.WordsinSession.Count;
             _practiceWindowViewModel.CurrentQuestionIndex = 0;
             _practiceWindowViewModel.CorrectAnswers = 0;
             _practiceWindowViewModel.IncorrectAnswers = 0;
