@@ -84,12 +84,18 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private bool showContinueButton;
 
+        [ObservableProperty]
+        private bool shakeTextBox;
+
 
         [RelayCommand]
-        private void Check()
+        private async Task Check()
         {
             if (string.IsNullOrWhiteSpace(UserAnswer))
             {
+                ShakeTextBox = true;
+                await Task.Delay(600);
+                ShakeTextBox = false;
                 return;
             }
             ShowContinueButton = true;
@@ -99,6 +105,9 @@ namespace Bingoly.ViewModels
         private void Continue()
         {
             ShowContinueButton = false;
+            CurrentQuestionIndex++;
+            CurrentVietnameseWord = WordsinSession![CurrentQuestionIndex].VietnameseWord;
+            CurrentEnglishWord = WordsinSession![CurrentQuestionIndex].EnglishWord;
         }
 
 
