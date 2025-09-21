@@ -35,23 +35,25 @@
             <!--  Voice  -->
             <Image Style="{StaticResource 13}" />
             <TextBox Style="{StaticResource 14}" Text="{Binding UserAnswer, UpdateSourceTrigger=PropertyChanged}" />
-            <DockPanel Style="{StaticResource 23}">
-                <Border Style="{StaticResource 15}">
-                    <TextBlock Style="{StaticResource 17}" Text="Gợi ý (2)" />
-                </Border>
-                <Border Style="{StaticResource 16}">
-                    <TextBlock Style="{StaticResource 17}" Text="Kiểm tra" />
+            <Grid>
+                <DockPanel Style="{StaticResource 23}">
+                    <Border Style="{StaticResource 15}">
+                        <TextBlock Style="{StaticResource 17}" Text="Gợi ý (2)" />
+                    </Border>
+                    <Border Style="{StaticResource 16}">
+                        <TextBlock Style="{StaticResource 17}" Text="Kiểm tra" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding CheckCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
+                    </Border>
+                </DockPanel>
+                <Border Style="{StaticResource 19}">
+                    <TextBlock Style="{StaticResource 17}" Text="Tiếp tục - Nhấn Space" />
                     <Border.InputBindings>
-                        <MouseBinding Command="{Binding CheckCommand}" MouseAction="LeftClick" />
+                        <MouseBinding Command="{Binding ContinueCommand}" MouseAction="LeftClick" />
                     </Border.InputBindings>
                 </Border>
-            </DockPanel>
-            <Border Style="{StaticResource 19}">
-                <TextBlock Style="{StaticResource 17}" Text="Tiếp tục - Nhấn Space" />
-                <Border.InputBindings>
-                    <MouseBinding Command="{Binding ContinueCommand}" MouseAction="LeftClick" />
-                </Border.InputBindings>
-            </Border>
+            </Grid>
 
             <Border Style="{StaticResource 20}">
                 <TextBlock Style="{StaticResource 22}" Text="Correct!" />
