@@ -138,6 +138,7 @@ namespace Bingoly.ViewModels
             _practiceWindowViewModel.StartTimer();
             _practiceWindowViewModel.CurrentVietnameseWord = _practiceWindowViewModel.WordsinSession[0].VietnameseWord;
             _practiceWindowViewModel.CurrentEnglishWord = _practiceWindowViewModel.WordsinSession[0].EnglishWord;
+            _practiceWindowViewModel.CurrentNote = _practiceWindowViewModel.WordsinSession[0].Note;
 
             practiceWindow.Closed += (s, e) => mainWindow.Show();
             practiceWindow.Show();
