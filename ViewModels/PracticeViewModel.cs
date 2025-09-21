@@ -132,6 +132,8 @@ namespace Bingoly.ViewModels
             _practiceWindowViewModel.IncorrectAnswers = 0;
             _practiceWindowViewModel.Accuracy = 100;
             _practiceWindowViewModel.StartTimer();
+            _practiceWindowViewModel.CurrentVietnameseWord = _practiceWindowViewModel.WordsinSession[0].VietnameseWord;
+            _practiceWindowViewModel.CurrentEnglishWord = _practiceWindowViewModel.WordsinSession[0].EnglishWord;
 
             practiceWindow.Closed += (s, e) => mainWindow.Show();
             practiceWindow.Show();
