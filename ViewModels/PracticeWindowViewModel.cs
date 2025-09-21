@@ -87,6 +87,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private bool shakeTextBox;
 
+        [ObservableProperty]
+        private bool isCorrect;
+
         public void ShuffleWords()
         {
             var shuffledList = WordsinSession!.OrderBy(x => Guid.NewGuid()).ToList();
@@ -104,14 +107,30 @@ namespace Bingoly.ViewModels
                 ShakeTextBox = false;
                 return;
             }
-            ShowContinueButton = true;
+
+            IsCorrect = string.Equals(UserAnswer.Trim(), CurrentEnglishWord, StringComparison.OrdinalIgnoreCase);
+
+            if (IsCorrect)
+            {
+                CorrectAnswers++;
+            }
+            else
+            {
+                IncorrectAnswers++;
+            }
+
+            var totalAnswered = CorrectAnswers + IncorrectAnswers;
+            Accuracy = totalAnswered > 0 ? (int)Math.Round((double)CorrectAnswers / totalAnswered * 100) : 100;
+
             CurrentQuestionIndex++;
+            ShowContinueButton = true;
         }
 
         [RelayCommand]
         private void Continue()
         {
             ShowContinueButton = false;
+            UserAnswer = string.Empty;
             CurrentVietnameseWord = WordsinSession![CurrentQuestionIndex].VietnameseWord;
             CurrentEnglishWord = WordsinSession![CurrentQuestionIndex].EnglishWord;
         }
