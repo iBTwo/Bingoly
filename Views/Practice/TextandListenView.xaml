@@ -27,7 +27,7 @@
         <ProgressBar Grid.Row="0"
                      Maximum="{Binding TotalQuestions}"
                      Style="{StaticResource 11}"
-                     Value="60" />
+                     Value="{Binding CurrentQuestionIndex}" />
 
         <StackPanel Grid.Row="1">
             <!--  Text  -->
