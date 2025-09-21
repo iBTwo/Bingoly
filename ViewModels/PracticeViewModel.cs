@@ -132,6 +132,9 @@ namespace Bingoly.ViewModels
             _practiceWindowViewModel.CorrectAnswers = 0;
             _practiceWindowViewModel.IncorrectAnswers = 0;
             _practiceWindowViewModel.Accuracy = 100;
+            _practiceWindowViewModel.UserAnswer = string.Empty;
+            _practiceWindowViewModel.IsTextBoxEnabled = true;
+            _practiceWindowViewModel.ShowContinueButton = false;
             _practiceWindowViewModel.StartTimer();
             _practiceWindowViewModel.CurrentVietnameseWord = _practiceWindowViewModel.WordsinSession[0].VietnameseWord;
             _practiceWindowViewModel.CurrentEnglishWord = _practiceWindowViewModel.WordsinSession[0].EnglishWord;
