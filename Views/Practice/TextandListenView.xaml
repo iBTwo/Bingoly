@@ -41,6 +41,9 @@
                 </Border>
                 <Border Style="{StaticResource 16}">
                     <TextBlock Style="{StaticResource 17}" Text="Kiểm tra" />
+                    <Border.InputBindings>
+                        <MouseBinding Command="{Binding CheckCommand}" MouseAction="LeftClick" />
+                    </Border.InputBindings>
                 </Border>
             </DockPanel>
             <!--<Border Style="{StaticResource 19}">
