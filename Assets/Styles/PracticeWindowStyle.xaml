@@ -299,21 +299,24 @@
                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}" />
                             </ObjectAnimationUsingKeyFrames>
                             <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                           To="1" Duration="0:0:0.15">
+                                             To="1"
+                                             Duration="0:0:0.15">
                                 <DoubleAnimation.EasingFunction>
-                                    <BackEase EasingMode="EaseOut" Amplitude="0.3" />
+                                    <BackEase Amplitude="0.3" EasingMode="EaseOut" />
                                 </DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
                             <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
-                                           To="1" Duration="0:0:0.15">
+                                             To="1"
+                                             Duration="0:0:0.15">
                                 <DoubleAnimation.EasingFunction>
-                                    <BackEase EasingMode="EaseOut" Amplitude="0.3" />
+                                    <BackEase Amplitude="0.3" EasingMode="EaseOut" />
                                 </DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
                             <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
-                                           To="1" Duration="0:0:0.15">
+                                             To="1"
+                                             Duration="0:0:0.15">
                                 <DoubleAnimation.EasingFunction>
-                                    <BackEase EasingMode="EaseOut" Amplitude="0.3" />
+                                    <BackEase Amplitude="0.3" EasingMode="EaseOut" />
                                 </DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
                         </Storyboard>
@@ -323,11 +326,14 @@
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                           To="0" Duration="0:0:0.1" />
+                                             To="0"
+                                             Duration="0:0:0.1" />
                             <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
-                                           To="0.8" Duration="0:0:0.1" />
+                                             To="0.8"
+                                             Duration="0:0:0.1" />
                             <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
-                                           To="0.8" Duration="0:0:0.1" />
+                                             To="0.8"
+                                             Duration="0:0:0.1" />
                             <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
                                 <DiscreteObjectKeyFrame KeyTime="0:0:0.1" Value="{x:Static Visibility.Collapsed}" />
                             </ObjectAnimationUsingKeyFrames>
@@ -375,7 +381,8 @@
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                           To="0" Duration="0:0:0.1" />
+                                             To="0"
+                                             Duration="0:0:0.1" />
                             <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
                                 <DiscreteObjectKeyFrame KeyTime="0:0:0.1" Value="{x:Static Visibility.Collapsed}" />
                             </ObjectAnimationUsingKeyFrames>
@@ -389,7 +396,8 @@
                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}" />
                             </ObjectAnimationUsingKeyFrames>
                             <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                           To="1" Duration="0:0:0.15" />
+                                             To="1"
+                                             Duration="0:0:0.15" />
                         </Storyboard>
                     </BeginStoryboard>
                 </DataTrigger.ExitActions>
