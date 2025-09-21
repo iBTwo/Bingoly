@@ -73,11 +73,32 @@ namespace Bingoly.ViewModels
         //=========================================================
         public List<WordDTO>? WordsinSession { get; set; } = new();
 
+        [ObservableProperty]
+        private string? currentVietnameseWord;
+
+        public string? CurrentEnglishWord;
+
+        [ObservableProperty]
+        private string? userAnswer;
+
+        [ObservableProperty]
+        private bool showContinueButton;
+
+
         [RelayCommand]
         private void Check()
         {
-            int count = WordsinSession.Count;
-            System.Diagnostics.Debug.WriteLine($"Số lượng words: {count}");
+            if (string.IsNullOrWhiteSpace(UserAnswer))
+            {
+                return;
+            }
+            ShowContinueButton = true;
+        }
+
+        [RelayCommand]
+        private void Continue()
+        {
+            ShowContinueButton = false;
         }
 
 
