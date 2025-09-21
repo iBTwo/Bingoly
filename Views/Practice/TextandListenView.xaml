@@ -61,7 +61,29 @@
                 <TextBlock Style="{StaticResource 22}" />
             </Border>
 
+            <!--  Hiện khi đúng: Note  -->
             <TextBlock Style="{StaticResource 21}" />
+
+            <!--  Hiện khi sai: Đáp án đúng  -->
+            <TextBlock TextAlignment="Center" TextWrapping="Wrap">
+                <TextBlock.Style>
+                    <Style BasedOn="{StaticResource 17}" TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Setter Property="FontWeight" Value="Bold" />
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding ShowContinueButton}" Value="True" />
+                                    <Condition Binding="{Binding IsCorrect}" Value="False" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Visible" />
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+                <Run Foreground="White" Text="Đáp án đúng: " />
+                <Run Foreground="#06BD1C" Text="{Binding CurrentEnglishWord}" />
+            </TextBlock>
 
         </StackPanel>
 

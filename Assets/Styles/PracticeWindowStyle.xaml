@@ -442,14 +442,13 @@
         <Setter Property="Visibility" Value="Collapsed" />
         <Setter Property="Text" Value="{Binding CurrentNote}" />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding ShowContinueButton}" Value="true">
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowContinueButton}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="True" />
+                </MultiDataTrigger.Conditions>
                 <Setter Property="Visibility" Value="Visible" />
-            </DataTrigger>
-            <DataTrigger Binding="{Binding IsCorrect}" Value="false">
-                <Setter Property="Text" Value="{Binding CurrentEnglishWord, StringFormat='Đáp án đúng: {0}'}" />
-                <Setter Property="TextAlignment" Value="Center" />
-                <Setter Property="Foreground" Value="#06BD1C" />
-            </DataTrigger>
+            </MultiDataTrigger>
         </Style.Triggers>
     </Style>
 
