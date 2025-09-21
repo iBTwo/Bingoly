@@ -34,9 +34,9 @@
             <TextBlock Style="{StaticResource 12}" Text="{Binding CurrentVietnameseWord}" />
             <!--  Voice  -->
             <Image Style="{StaticResource 13}" />
-            <TextBox Style="{StaticResource 14}"
-                     Text="{Binding UserAnswer, UpdateSourceTrigger=PropertyChanged}"
-                     IsEnabled="{Binding IsTextBoxEnabled}" />
+            <TextBox IsEnabled="{Binding IsTextBoxEnabled}"
+                     Style="{StaticResource 14}"
+                     Text="{Binding UserAnswer, UpdateSourceTrigger=PropertyChanged}" />
             <Grid>
                 <DockPanel Style="{StaticResource 23}">
                     <Border Style="{StaticResource 15}">
@@ -58,10 +58,10 @@
             </Grid>
 
             <Border Style="{StaticResource 20}">
-                <TextBlock Style="{StaticResource 22}" Text="Correct!" />
+                <TextBlock Style="{StaticResource 22}" />
             </Border>
 
-            <TextBlock Style="{StaticResource 21}" Text="The instructions were ambiguous and confusing." />
+            <TextBlock Style="{StaticResource 21}" />
 
         </StackPanel>
 

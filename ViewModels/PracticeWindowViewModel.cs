@@ -76,7 +76,8 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? currentVietnameseWord;
 
-        public string? CurrentEnglishWord;
+        [ObservableProperty]
+        private string? currentEnglishWord;
 
         [ObservableProperty]
         private string? userAnswer;
@@ -92,6 +93,9 @@ namespace Bingoly.ViewModels
 
         [ObservableProperty]
         private bool isTextBoxEnabled = true;
+
+        [ObservableProperty]
+        private string? currentNote;
 
         public void ShuffleWords()
         {
@@ -138,6 +142,7 @@ namespace Bingoly.ViewModels
             UserAnswer = string.Empty;
             CurrentVietnameseWord = WordsinSession![CurrentQuestionIndex].VietnameseWord;
             CurrentEnglishWord = WordsinSession![CurrentQuestionIndex].EnglishWord;
+            CurrentNote = WordsinSession![CurrentQuestionIndex].Note;
         }
 
 

@@ -229,6 +229,17 @@
                             CornerRadius="10">
                         <ScrollViewer x:Name="PART_ContentHost" />
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=DataContext.IsCorrect}" Value="True">
+                            <Setter TargetName="Border" Property="BorderBrush" Value="#05DD05" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=DataContext.IsCorrect}" Value="False">
+                            <Setter TargetName="Border" Property="BorderBrush" Value="#DD0505" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=DataContext.ShowContinueButton}" Value="False">
+                            <Setter TargetName="Border" Property="BorderBrush" Value="#138DE4" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -345,6 +356,9 @@
         </Setter>
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
         <Style.Triggers>
+            <DataTrigger Binding="{Binding IsCorrect}" Value="False">
+                <Setter Property="Background" Value="#A22222" />
+            </DataTrigger>
             <DataTrigger Binding="{Binding ShowContinueButton}" Value="true">
                 <DataTrigger.EnterActions>
                     <BeginStoryboard>
@@ -412,6 +426,10 @@
             <DataTrigger Binding="{Binding ShowContinueButton}" Value="true">
                 <Setter Property="Visibility" Value="Visible" />
             </DataTrigger>
+            <DataTrigger Binding="{Binding IsCorrect}" Value="false">
+                <Setter Property="BorderBrush" Value="#DD0505" />
+                <Setter Property="Background" Value="#1ADD0505" />
+            </DataTrigger>
         </Style.Triggers>
     </Style>
 
@@ -422,9 +440,15 @@
         <Setter Property="Width" Value="500" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="Visibility" Value="Collapsed" />
+        <Setter Property="Text" Value="{Binding CurrentNote}" />
         <Style.Triggers>
             <DataTrigger Binding="{Binding ShowContinueButton}" Value="true">
                 <Setter Property="Visibility" Value="Visible" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsCorrect}" Value="false">
+                <Setter Property="Text" Value="{Binding CurrentEnglishWord, StringFormat='Đáp án đúng: {0}'}" />
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="#06BD1C" />
             </DataTrigger>
         </Style.Triggers>
     </Style>
@@ -434,6 +458,13 @@
            BasedOn="{StaticResource 17}"
            TargetType="TextBlock">
         <Setter Property="Foreground" Value="#1ED72A" />
+        <Setter Property="Text" Value="Correct!" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsCorrect}" Value="False">
+                <Setter Property="Text" Value="Incorrect!" />
+                <Setter Property="Foreground" Value="#D71E1E" />
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
     <!--  23  -->
