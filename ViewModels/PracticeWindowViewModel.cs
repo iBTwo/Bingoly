@@ -90,6 +90,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private bool isCorrect;
 
+        [ObservableProperty]
+        private bool isTextBoxEnabled = true;
+
         public void ShuffleWords()
         {
             var shuffledList = WordsinSession!.OrderBy(x => Guid.NewGuid()).ToList();
@@ -124,12 +127,14 @@ namespace Bingoly.ViewModels
 
             CurrentQuestionIndex++;
             ShowContinueButton = true;
+            IsTextBoxEnabled = false;
         }
 
         [RelayCommand]
         private void Continue()
         {
             ShowContinueButton = false;
+            IsTextBoxEnabled = true;
             UserAnswer = string.Empty;
             CurrentVietnameseWord = WordsinSession![CurrentQuestionIndex].VietnameseWord;
             CurrentEnglishWord = WordsinSession![CurrentQuestionIndex].EnglishWord;

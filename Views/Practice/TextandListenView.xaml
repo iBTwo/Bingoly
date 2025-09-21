@@ -34,7 +34,9 @@
             <TextBlock Style="{StaticResource 12}" Text="{Binding CurrentVietnameseWord}" />
             <!--  Voice  -->
             <Image Style="{StaticResource 13}" />
-            <TextBox Style="{StaticResource 14}" Text="{Binding UserAnswer, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox Style="{StaticResource 14}"
+                     Text="{Binding UserAnswer, UpdateSourceTrigger=PropertyChanged}"
+                     IsEnabled="{Binding IsTextBoxEnabled}" />
             <Grid>
                 <DockPanel Style="{StaticResource 23}">
                     <Border Style="{StaticResource 15}">
