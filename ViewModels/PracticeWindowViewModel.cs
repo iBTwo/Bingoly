@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Bingoly.Assets;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Timers;
 using System.Windows;
@@ -68,5 +69,17 @@ namespace Bingoly.ViewModels
             StopTimer();
             Application.Current.Windows.OfType<Views.Practice.PracticeWindow>().FirstOrDefault()!.Close();
         }
+
+        //=========================================================
+        public List<WordDTO>? WordsinSession { get; set; } = new();
+
+        [RelayCommand]
+        private void Check()
+        {
+            int count = WordsinSession.Count;
+            System.Diagnostics.Debug.WriteLine($"Số lượng words: {count}");
+        }
+
+
     }
 }
