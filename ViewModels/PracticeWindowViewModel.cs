@@ -89,8 +89,7 @@ namespace Bingoly.ViewModels
 
         public void ShuffleWords()
         {
-            var random = new Random();
-            var shuffledList = WordsinSession!.OrderBy(x => random.Next()).ToList();
+            var shuffledList = WordsinSession!.OrderBy(x => Guid.NewGuid()).ToList();
             WordsinSession!.Clear();
             WordsinSession.AddRange(shuffledList);
         }
