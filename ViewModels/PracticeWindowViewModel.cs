@@ -77,6 +77,11 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void ClosePracticeWindow()
         {
+            if (DialogConfirmViewModel != null)
+            {
+                return;
+            }
+
             DialogConfirmViewModel = _showDialogService.ShowDialogConfirm2(confirmed =>
             {
                 DialogConfirmViewModel = null;
