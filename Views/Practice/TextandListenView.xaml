@@ -6,6 +6,7 @@
              xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:local="clr-namespace:Bingoly.Views.Practice"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Bingoly.ViewModels"
              d:DesignHeight="740"
              d:DesignWidth="1350"
              Focusable="True"
@@ -108,5 +109,14 @@
         <ProgressBar Grid.Row="2"
                      Style="{StaticResource 18}"
                      Value="{Binding Accuracy}" />
+
+        <!-- Dialog Overlay -->
+        <ContentControl Grid.RowSpan="3" Content="{Binding DialogConfirmViewModel}">
+            <ContentControl.Resources>
+                <DataTemplate DataType="{x:Type vm:DialogConfirm2ViewModel}">
+                    <local:DialogConfirmView2 />
+                </DataTemplate>
+            </ContentControl.Resources>
+        </ContentControl>
     </Grid>
 </UserControl>
