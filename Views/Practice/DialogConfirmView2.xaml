@@ -1,0 +1,42 @@
+﻿<UserControl x:Class="Bingoly.Views.Practice.DialogConfirmView2"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:Bingoly.Views.Practice"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             d:DesignHeight="666"
+             d:DesignWidth="666"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Assets/Styles/DialogConfirmStyle2.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Background="#B2000000">
+        <Border Style="{StaticResource 1}">
+            <StackPanel>
+                <Image Style="{StaticResource 2}" />
+                <TextBlock Style="{StaticResource 3}" Text="Xác nhận thoát" />
+                <TextBlock Style="{StaticResource 4}" Text="Bạn có muốn thoát khỏi phiên luyện tập? Kết quả đã làm sẽ được lưu tự động." />
+                <DockPanel Style="{StaticResource 5}">
+                    <Border Style="{StaticResource 6}">
+                        <TextBlock Style="{StaticResource 7}" Text="Hủy bỏ" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding CloseCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
+                    </Border>
+                    <Border Style="{StaticResource 8}">
+                        <TextBlock Style="{StaticResource 7}" Text="Thoát" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding ConfirmCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
+                    </Border>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
