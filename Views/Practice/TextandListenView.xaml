@@ -87,6 +87,7 @@
                     <Style BasedOn="{StaticResource 17}" TargetType="TextBlock">
                         <Setter Property="Visibility" Value="Collapsed" />
                         <Setter Property="FontWeight" Value="Bold" />
+                        <Setter Property="Width" Value="500" />
                         <Style.Triggers>
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
