@@ -302,6 +302,12 @@
         <Setter Property="CornerRadius" Value="10" />
         <Setter Property="Background" Value="#36223043" />
         <Setter Property="Cursor" Value="Hand" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding HintsRemaining}" Value="0">
+                <Setter Property="Opacity" Value="0.5" />
+                <Setter Property="Cursor" Value="No" />
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
     <!--  16  -->
@@ -316,6 +322,7 @@
 
     <!--  17  -->
     <Style x:Key="17" TargetType="TextBlock">
+        <Setter Property="Width" Value="77" />
         <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="FontSize" Value="20" />
         <Setter Property="Foreground" Value="White" />

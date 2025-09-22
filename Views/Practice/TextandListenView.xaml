@@ -54,7 +54,10 @@
             <Grid>
                 <DockPanel Style="{StaticResource 23}">
                     <Border Style="{StaticResource 15}">
-                        <TextBlock Style="{StaticResource 17}" Text="Gợi ý (2)" />
+                        <TextBlock Style="{StaticResource 17}" Text="{Binding HintsRemaining, StringFormat='Gợi ý ({0})'}" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding ShowHintCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
                     <Border Style="{StaticResource 16}">
                         <TextBlock Style="{StaticResource 17}" Text="Kiểm tra" />
