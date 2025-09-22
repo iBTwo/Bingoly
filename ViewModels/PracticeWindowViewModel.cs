@@ -1,4 +1,5 @@
 ﻿using Bingoly.Assets;
+using Bingoly.Services.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Timers;
@@ -9,6 +10,13 @@ namespace Bingoly.ViewModels
 {
     public partial class PracticeWindowViewModel : ObservableObject
     {
+        private readonly IShowDialogService _showDialogService;
+
+        public PracticeWindowViewModel(IShowDialogService showDialogService)
+        {
+            _showDialogService = showDialogService;
+        }
+
         public string? ModeImage { get; set; }
         public string? Mode { get; set; }
         public string? TypeImage { get; set; }
@@ -63,11 +71,21 @@ namespace Bingoly.ViewModels
             timer = null;
         }
 
+        [ObservableProperty]
+        private DialogConfirm2ViewModel? dialogConfirmViewModel;
+
         [RelayCommand]
         private void ClosePracticeWindow()
         {
-            StopTimer();
-            Application.Current.Windows.OfType<Views.Practice.PracticeWindow>().FirstOrDefault()!.Close();
+            DialogConfirmViewModel = _showDialogService.ShowDialogConfirm2(confirmed =>
+            {
+                DialogConfirmViewModel = null;
+                if (confirmed)
+                {
+                    StopTimer();
+                    Application.Current.Windows.OfType<Views.Practice.PracticeWindow>().FirstOrDefault()!.Close();
+                }
+            });
         }
 
         //=========================================================
