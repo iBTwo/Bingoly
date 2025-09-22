@@ -464,6 +464,7 @@
            BasedOn="{StaticResource 17}"
            TargetType="TextBlock">
         <Setter Property="Foreground" Value="#1ED72A" />
+        <Setter Property="Width" Value="auto" />
         <Setter Property="Text" Value="Correct!" />
         <Style.Triggers>
             <DataTrigger Binding="{Binding IsCorrect}" Value="False">
