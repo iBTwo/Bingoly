@@ -54,6 +54,49 @@
         <Setter Property="Source" Value="/Assets/Images/request-removebg-preview (1).png" />
         <Setter Property="Width" Value="60" />
         <Setter Property="Margin" Value="0,20,0,0" />
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <ScaleTransform ScaleX="1" ScaleY="1" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <EventTrigger RoutedEvent="Loaded">
+                <BeginStoryboard>
+                    <Storyboard RepeatBehavior="Forever">
+                        <!--  Ripple wave effect - scale animation  -->
+                        <DoubleAnimation AutoReverse="True"
+                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                         From="1"
+                                         To="1.2"
+                                         Duration="0:0:1.5">
+                            <DoubleAnimation.EasingFunction>
+                                <SineEase EasingMode="EaseInOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                        <DoubleAnimation AutoReverse="True"
+                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                         From="1"
+                                         To="1.2"
+                                         Duration="0:0:1.5">
+                            <DoubleAnimation.EasingFunction>
+                                <SineEase EasingMode="EaseInOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                        <!--  Opacity wave effect  -->
+                        <DoubleAnimation AutoReverse="True"
+                                         Storyboard.TargetProperty="Opacity"
+                                         From="1"
+                                         To="0.7"
+                                         Duration="0:0:1.5">
+                            <DoubleAnimation.EasingFunction>
+                                <SineEase EasingMode="EaseInOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Style.Triggers>
     </Style>
 
     <!--  3  -->
@@ -215,7 +258,7 @@
                                          To="1"
                                          Duration="0:0:0.2" />
                         <ColorAnimation Storyboard.TargetProperty="(Border.Background).(GradientBrush.GradientStops)[0].(GradientStop.Color)"
-                                        To="#DD3F4C"
+                                        To="#C88231"
                                         Duration="0:0:0.2" />
                     </Storyboard>
                 </BeginStoryboard>
