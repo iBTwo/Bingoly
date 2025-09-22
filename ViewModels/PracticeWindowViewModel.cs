@@ -97,11 +97,44 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? currentNote;
 
+        [ObservableProperty]
+        private int hintsRemaining;
+
         public void ShuffleWords()
         {
             var shuffledList = WordsinSession!.OrderBy(x => Guid.NewGuid()).ToList();
             WordsinSession!.Clear();
             WordsinSession.AddRange(shuffledList);
+        }
+
+        [RelayCommand]
+        private void ShowHint()
+        {
+            if (HintsRemaining <= 0)
+            {
+                return;
+            }
+
+            int correctLength = 0;
+
+            for (int i = 0; i < Math.Min(UserAnswer!.Length, CurrentEnglishWord!.Length); i++)
+            {
+                if (char.ToLowerInvariant(UserAnswer[i]) == char.ToLowerInvariant(CurrentEnglishWord[i]))
+                {
+                    correctLength = i + 1;
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+            if (correctLength < CurrentEnglishWord.Length)
+            {
+                UserAnswer = CurrentEnglishWord.Substring(0, correctLength + 1);
+            }
+
+            HintsRemaining--;
         }
 
         [RelayCommand]
@@ -143,6 +176,7 @@ namespace Bingoly.ViewModels
             CurrentVietnameseWord = WordsinSession![CurrentQuestionIndex].VietnameseWord;
             CurrentEnglishWord = WordsinSession![CurrentQuestionIndex].EnglishWord;
             CurrentNote = WordsinSession![CurrentQuestionIndex].Note;
+            HintsRemaining = CurrentEnglishWord.Length / 2;
         }
 
 
