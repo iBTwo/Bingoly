@@ -1653,7 +1653,7 @@
 
     <!--  60  -->
     <Style x:Key="60" TargetType="ComboBox">
-        <Setter Property="Width" Value="138" />
+        <Setter Property="Width" Value="140" />
         <Setter Property="Height" Value="30" />
         <Setter Property="Margin" Value="11,0" />
         <Setter Property="IsEditable" Value="False" />
@@ -1815,7 +1815,7 @@
 
     <!--  61  -->
     <Style x:Key="61" TargetType="ComboBox">
-        <Setter Property="Width" Value="180" />
+        <Setter Property="Width" Value="170" />
         <Setter Property="Height" Value="30" />
         <Setter Property="IsEditable" Value="True" />
         <Setter Property="ItemsSource" Value="{Binding CategoryList}" />
