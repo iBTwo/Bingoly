@@ -68,7 +68,9 @@
                     </Border>
                 </DockPanel>
                 <Border Style="{StaticResource 19}">
-                    <TextBlock Style="{StaticResource 17}" Text="Tiếp tục - Nhấn Space" />
+                    <TextBlock Width="auto"
+                               Style="{StaticResource 17}"
+                               Text="Tiếp tục - Nhấn Space" />
                     <Border.InputBindings>
                         <MouseBinding Command="{Binding ContinueCommand}" MouseAction="LeftClick" />
                     </Border.InputBindings>
@@ -110,7 +112,7 @@
                      Style="{StaticResource 18}"
                      Value="{Binding Accuracy}" />
 
-        <!-- Dialog Overlay -->
+        <!--  Dialog Overlay  -->
         <ContentControl Grid.RowSpan="3" Content="{Binding DialogConfirmViewModel}">
             <ContentControl.Resources>
                 <DataTemplate DataType="{x:Type vm:DialogConfirm2ViewModel}">
