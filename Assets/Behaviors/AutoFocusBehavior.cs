@@ -11,12 +11,14 @@ namespace Bingoly.Assets.Behaviors
             base.OnAttached();
             AssociatedObject.Loaded += OnLoaded;
             AssociatedObject.IsEnabledChanged += OnIsEnabledChanged;
+            AssociatedObject.TextChanged += OnTextChanged;
         }
 
         protected override void OnDetaching()
         {
             AssociatedObject.Loaded -= OnLoaded;
             AssociatedObject.IsEnabledChanged -= OnIsEnabledChanged;
+            AssociatedObject.TextChanged -= OnTextChanged;
             base.OnDetaching();
         }
 
@@ -30,6 +32,18 @@ namespace Bingoly.Assets.Behaviors
             if ((bool)e.NewValue)
             {
                 AssociatedObject.Dispatcher.BeginInvoke(() => AssociatedObject.Focus());
+            }
+        }
+
+        private void OnTextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            // Only move cursor to end if it's not already there (avoid unnecessary operations)
+            if (AssociatedObject.SelectionStart != AssociatedObject.Text.Length)
+            {
+                AssociatedObject.Dispatcher.BeginInvoke(() =>
+                {
+                    AssociatedObject.SelectionStart = AssociatedObject.Text.Length;
+                });
             }
         }
     }
