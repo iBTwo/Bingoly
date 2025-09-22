@@ -50,54 +50,68 @@
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="2" TargetType="Image">
-        <Setter Property="Source" Value="/Assets/Images/request-removebg-preview (1).png" />
-        <Setter Property="Width" Value="60" />
-        <Setter Property="Margin" Value="0,20,0,0" />
-        <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
-        <Setter Property="RenderTransform">
-            <Setter.Value>
-                <ScaleTransform ScaleX="1" ScaleY="1" />
-            </Setter.Value>
-        </Setter>
-        <Style.Triggers>
-            <EventTrigger RoutedEvent="Loaded">
-                <BeginStoryboard>
-                    <Storyboard RepeatBehavior="Forever">
-                        <!--  Ripple wave effect - scale animation  -->
-                        <DoubleAnimation AutoReverse="True"
-                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                         From="1"
-                                         To="1.2"
-                                         Duration="0:0:1.5">
-                            <DoubleAnimation.EasingFunction>
-                                <SineEase EasingMode="EaseInOut" />
-                            </DoubleAnimation.EasingFunction>
-                        </DoubleAnimation>
-                        <DoubleAnimation AutoReverse="True"
-                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
-                                         From="1"
-                                         To="1.2"
-                                         Duration="0:0:1.5">
-                            <DoubleAnimation.EasingFunction>
-                                <SineEase EasingMode="EaseInOut" />
-                            </DoubleAnimation.EasingFunction>
-                        </DoubleAnimation>
-                        <!--  Opacity wave effect  -->
-                        <DoubleAnimation AutoReverse="True"
-                                         Storyboard.TargetProperty="Opacity"
-                                         From="1"
-                                         To="0.7"
-                                         Duration="0:0:1.5">
-                            <DoubleAnimation.EasingFunction>
-                                <SineEase EasingMode="EaseInOut" />
-                            </DoubleAnimation.EasingFunction>
-                        </DoubleAnimation>
-                    </Storyboard>
-                </BeginStoryboard>
-            </EventTrigger>
-        </Style.Triggers>
-    </Style>
+    <DataTemplate x:Key="2">
+        <Grid Width="60"
+              Height="60"
+              Margin="0,20,0,0"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Top">
+
+            <!--  White background circle  -->
+            <Ellipse Width="43"
+                     Height="43"
+                     Fill="White" />
+
+            <!--  Original image with animation  -->
+            <Image Width="60"
+                   RenderOptions.BitmapScalingMode="Fant"
+                   RenderTransformOrigin="0.5,0.5"
+                   Source="/Assets/Images/request-removebg-preview (1).png">
+                <Image.RenderTransform>
+                    <RotateTransform Angle="0" />
+                </Image.RenderTransform>
+                <Image.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard RepeatBehavior="Forever">
+                                <!--  Head-shaking animation  -->
+                                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)">
+                                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                                    <EasingDoubleKeyFrame KeyTime="0:0:0.3" Value="15">
+                                        <EasingDoubleKeyFrame.EasingFunction>
+                                            <CubicEase EasingMode="EaseInOut" />
+                                        </EasingDoubleKeyFrame.EasingFunction>
+                                    </EasingDoubleKeyFrame>
+                                    <EasingDoubleKeyFrame KeyTime="0:0:0.6" Value="-15">
+                                        <EasingDoubleKeyFrame.EasingFunction>
+                                            <CubicEase EasingMode="EaseInOut" />
+                                        </EasingDoubleKeyFrame.EasingFunction>
+                                    </EasingDoubleKeyFrame>
+                                    <EasingDoubleKeyFrame KeyTime="0:0:0.9" Value="10">
+                                        <EasingDoubleKeyFrame.EasingFunction>
+                                            <CubicEase EasingMode="EaseInOut" />
+                                        </EasingDoubleKeyFrame.EasingFunction>
+                                    </EasingDoubleKeyFrame>
+                                    <EasingDoubleKeyFrame KeyTime="0:0:1.2" Value="-10">
+                                        <EasingDoubleKeyFrame.EasingFunction>
+                                            <CubicEase EasingMode="EaseInOut" />
+                                        </EasingDoubleKeyFrame.EasingFunction>
+                                    </EasingDoubleKeyFrame>
+                                    <EasingDoubleKeyFrame KeyTime="0:0:1.5" Value="0">
+                                        <EasingDoubleKeyFrame.EasingFunction>
+                                            <CubicEase EasingMode="EaseInOut" />
+                                        </EasingDoubleKeyFrame.EasingFunction>
+                                    </EasingDoubleKeyFrame>
+                                    <!--  Pause before next shake  -->
+                                    <EasingDoubleKeyFrame KeyTime="0:0:3" Value="0" />
+                                </DoubleAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Image.Triggers>
+            </Image>
+        </Grid>
+    </DataTemplate>
 
     <!--  3  -->
     <Style x:Key="3" TargetType="TextBlock">
