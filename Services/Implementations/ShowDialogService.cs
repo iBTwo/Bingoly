@@ -39,5 +39,10 @@ namespace Bingoly.Services.Implementations
             return new DialogConfirmViewModel(callback, _VocabularyService);
         }
 
+        public DialogConfirm2ViewModel ShowDialogConfirm2(Action<bool> callback)
+        {
+            return new DialogConfirm2ViewModel(callback);
+        }
+
     }
 }
