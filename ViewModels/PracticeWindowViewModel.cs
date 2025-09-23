@@ -224,5 +224,51 @@ namespace Bingoly.ViewModels
             Application.Current.Windows.OfType<PracticeWindow>().FirstOrDefault()?.Close();
         }
 
+        public void NewPracticeSession()
+        {
+            ShuffleWords();
+            TotalQuestions = WordsinSession!.Count;
+            CurrentQuestionIndex = 0;
+            CorrectAnswers = 0;
+            IncorrectAnswers = 0;
+            Accuracy = 100;
+            UserAnswer = string.Empty;
+            IsTextBoxEnabled = true;
+            ShowContinueButton = false;
+            StartTimer();
+            CurrentVietnameseWord = WordsinSession[0].VietnameseWord;
+            CurrentEnglishWord = WordsinSession[0].EnglishWord;
+            CurrentNote = WordsinSession[0].Note;
+            HintsRemaining = CurrentEnglishWord.Length / 2;
+        }
+
+        public async Task LoadWordsForAllMode(int selectedSlider, IPracticeService practiceService)
+        {
+            WordsinSession!.Clear();
+
+            int quantity20 = selectedSlider / 5; // 20% của total
+            int quantity10 = selectedSlider / 10; // 10% của total
+
+            // Case1: từ mới thêm hôm qua (20%)
+            var case1 = await practiceService.Case1(quantity20);
+            WordsinSession!.AddRange(case1);
+
+            // Case2: từ đã luyện hôm qua (20%)
+            var case2 = await practiceService.Case2(quantity20);
+            WordsinSession!.AddRange(case2);
+
+            // Case3: từ yếu nhất (20%)
+            var case3 = await practiceService.Case3(quantity20);
+            WordsinSession!.AddRange(case3);
+
+            // Case4: từ thành thạo (10%)
+            var case4 = await practiceService.Case4(quantity10);
+            WordsinSession!.AddRange(case4);
+
+            // Case6: backbone - bù đủ để có tổng SelectedSlider từ
+            var remainingQuantity = selectedSlider - WordsinSession!.Count;
+            var case6 = await practiceService.Case6(remainingQuantity);
+            WordsinSession!.AddRange(case6);
+        }
     }
 }
