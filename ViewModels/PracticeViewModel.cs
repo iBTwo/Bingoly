@@ -63,11 +63,12 @@ namespace Bingoly.ViewModels
                 DataContext = _practiceWindowViewModel
             };
             _practiceWindowViewModel.Mode = SelectedPracticeMode;
+            _practiceWindowViewModel.SelectedSlider = SelectedSlider;
             switch (_practiceWindowViewModel.Mode)
             {
                 case "Toàn bộ":
                     _practiceWindowViewModel.ModeImage = "/Assets/Images/eng.png";
-                    await _practiceWindowViewModel.LoadWordsForAllMode(SelectedSlider, _practiceService);
+                    await _practiceWindowViewModel.LoadWordsForAllMode();
                     break;
                 case "Yêu thích":
                     _practiceWindowViewModel.ModeImage = "/Assets/Images/bookmark2.png";

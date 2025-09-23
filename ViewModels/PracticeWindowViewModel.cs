@@ -12,10 +12,12 @@ namespace Bingoly.ViewModels
     public partial class PracticeWindowViewModel : ObservableObject
     {
         private readonly IShowDialogService _showDialogService;
+        private readonly IPracticeService _practiceService;
 
-        public PracticeWindowViewModel(IShowDialogService showDialogService)
+        public PracticeWindowViewModel(IShowDialogService showDialogService, IPracticeService practiceService)
         {
             _showDialogService = showDialogService;
+            _practiceService = practiceService;
         }
 
         public string? ModeImage { get; set; }
@@ -23,6 +25,7 @@ namespace Bingoly.ViewModels
         public string? TypeImage { get; set; }
         public string? Type { get; set; }
         public int TotalQuestions { get; set; }
+        public int SelectedSlider { get; set; }
 
         [ObservableProperty]
         private int currentQuestionIndex;
@@ -224,6 +227,65 @@ namespace Bingoly.ViewModels
             Application.Current.Windows.OfType<PracticeWindow>().FirstOrDefault()?.Close();
         }
 
+        [RelayCommand]
+        private async Task Confirm()
+        {
+            DialogConfirm3 = null;
+
+            switch (Mode)
+            {
+                case "Toàn bộ":
+                    await LoadWordsForAllMode();
+                    break;
+                case "Yêu thích":
+                    // TODO: Load words for Yêu thích mode
+                    break;
+                case "Thể loại":
+                    // TODO: Load words for Thể loại mode
+                    break;
+                case "Thành thạo":
+                    // TODO: Load words for Thành thạo mode
+                    break;
+                case "Từ mới":
+                    // TODO: Load words for Từ mới mode
+                    break;
+                case "Từ sai":
+                    // TODO: Load words for Từ sai mode
+                    break;
+            }
+
+            NewPracticeSession();
+        }
+
+        public async Task LoadWordsForAllMode()
+        {
+            WordsinSession!.Clear();
+
+            int quantity20 = SelectedSlider / 5; // 20% của total
+            int quantity10 = SelectedSlider / 10; // 10% của total
+
+            // Case1: từ mới thêm hôm qua (20%)
+            var case1 = await _practiceService.Case1(quantity20);
+            WordsinSession!.AddRange(case1);
+
+            // Case2: từ đã luyện hôm qua (20%)
+            var case2 = await _practiceService.Case2(quantity20);
+            WordsinSession!.AddRange(case2);
+
+            // Case3: từ yếu nhất (20%)
+            var case3 = await _practiceService.Case3(quantity20);
+            WordsinSession!.AddRange(case3);
+
+            // Case4: từ thành thạo (10%)
+            var case4 = await _practiceService.Case4(quantity10);
+            WordsinSession!.AddRange(case4);
+
+            // Case6: backbone - bù đủ để có tổng SelectedSlider từ
+            var remainingQuantity = SelectedSlider - WordsinSession!.Count;
+            var case6 = await _practiceService.Case6(remainingQuantity);
+            WordsinSession!.AddRange(case6);
+        }
+
         public void NewPracticeSession()
         {
             ShuffleWords();
@@ -240,35 +302,6 @@ namespace Bingoly.ViewModels
             CurrentEnglishWord = WordsinSession[0].EnglishWord;
             CurrentNote = WordsinSession[0].Note;
             HintsRemaining = CurrentEnglishWord.Length / 2;
-        }
-
-        public async Task LoadWordsForAllMode(int selectedSlider, IPracticeService practiceService)
-        {
-            WordsinSession!.Clear();
-
-            int quantity20 = selectedSlider / 5; // 20% của total
-            int quantity10 = selectedSlider / 10; // 10% của total
-
-            // Case1: từ mới thêm hôm qua (20%)
-            var case1 = await practiceService.Case1(quantity20);
-            WordsinSession!.AddRange(case1);
-
-            // Case2: từ đã luyện hôm qua (20%)
-            var case2 = await practiceService.Case2(quantity20);
-            WordsinSession!.AddRange(case2);
-
-            // Case3: từ yếu nhất (20%)
-            var case3 = await practiceService.Case3(quantity20);
-            WordsinSession!.AddRange(case3);
-
-            // Case4: từ thành thạo (10%)
-            var case4 = await practiceService.Case4(quantity10);
-            WordsinSession!.AddRange(case4);
-
-            // Case6: backbone - bù đủ để có tổng SelectedSlider từ
-            var remainingQuantity = selectedSlider - WordsinSession!.Count;
-            var case6 = await practiceService.Case6(remainingQuantity);
-            WordsinSession!.AddRange(case6);
         }
     }
 }
