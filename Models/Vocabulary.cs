@@ -5,6 +5,17 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Bingoly.Models
 {
     [Index(nameof(EnglishWord), IsUnique = true)]
+    [Index(nameof(CreatedDate))]
+    [Index(nameof(LastStudiedDate))]
+    [Index(nameof(Proficient))]
+    [Index(nameof(CorrectTracking))]
+    [Index(nameof(IsFavorite))]
+    [Index(nameof(CorrectCount))]
+    [Index(nameof(WrongCount))]
+    [Index(nameof(CreatedDate), nameof(CorrectTracking))]
+    [Index(nameof(Proficient), nameof(CorrectTracking))]
+    [Index(nameof(LastStudiedDate), nameof(CorrectTracking), nameof(Proficient))]
+    [Index(nameof(Proficient), nameof(CreatedDate))]
     public class Vocabulary
     {
         [Key]
