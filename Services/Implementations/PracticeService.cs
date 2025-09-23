@@ -70,13 +70,7 @@ namespace Bingoly.Services.Implementations
                             VocabularyId = v.VocabularyId,
                             EnglishWord = v.EnglishWord,
                             VietnameseWord = v.VietnameseWord,
-                            Note = v.Note,
-                            CreatedDate = v.CreatedDate,
-                            CorrectCount = v.CorrectCount,
-                            WrongCount = v.WrongCount,
-                            Proficient = v.Proficient,
-                            CorrectTracking = v.CorrectTracking,
-                            LastStudiedDate = v.LastStudiedDate
+                            Note = v.Note
                         }).ToListAsync();
 
                     result.AddRange(wordsForDay);
@@ -117,13 +111,7 @@ namespace Bingoly.Services.Implementations
                             VocabularyId = v.VocabularyId,
                             EnglishWord = v.EnglishWord,
                             VietnameseWord = v.VietnameseWord,
-                            Note = v.Note,
-                            CreatedDate = v.CreatedDate,
-                            CorrectCount = v.CorrectCount,
-                            WrongCount = v.WrongCount,
-                            Proficient = v.Proficient,
-                            CorrectTracking = v.CorrectTracking,
-                            LastStudiedDate = v.LastStudiedDate
+                            Note = v.Note
                         }).ToListAsync();
 
                     result.AddRange(wordsForDay);
@@ -159,13 +147,7 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
-                        Note = v.Note,
-                        CreatedDate = v.CreatedDate,
-                        CorrectCount = v.CorrectCount,
-                        WrongCount = v.WrongCount,
-                        Proficient = v.Proficient,
-                        CorrectTracking = v.CorrectTracking,
-                        LastStudiedDate = v.LastStudiedDate
+                        Note = v.Note
                     }).ToListAsync();
 
                 return words;
@@ -191,13 +173,7 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
-                        Note = v.Note,
-                        CreatedDate = v.CreatedDate,
-                        CorrectCount = v.CorrectCount,
-                        WrongCount = v.WrongCount,
-                        Proficient = v.Proficient,
-                        CorrectTracking = v.CorrectTracking,
-                        LastStudiedDate = v.LastStudiedDate
+                        Note = v.Note
                     }).ToListAsync();
 
                 return words;
@@ -220,13 +196,7 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
-                        Note = v.Note,
-                        CreatedDate = v.CreatedDate,
-                        CorrectCount = v.CorrectCount,
-                        WrongCount = v.WrongCount,
-                        Proficient = v.Proficient,
-                        CorrectTracking = v.CorrectTracking,
-                        LastStudiedDate = v.LastStudiedDate
+                        Note = v.Note
                     }).ToListAsync();
 
                 // Fallback: nếu không có từ nào có Proficient < 80% thì gọi Case4
