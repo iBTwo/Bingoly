@@ -1,5 +1,6 @@
 ﻿using Bingoly.Assets;
 using Bingoly.Services.Interfaces;
+using Bingoly.Views.Practice;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Timers;
@@ -74,10 +75,13 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private DialogConfirm2ViewModel? dialogConfirmViewModel;
 
+        [ObservableProperty]
+        private object? dialogConfirm3;
+
         [RelayCommand]
         private void ClosePracticeWindow()
         {
-            if (DialogConfirmViewModel != null)
+            if (DialogConfirmViewModel != null || DialogConfirm3 != null)
             {
                 return;
             }
@@ -88,7 +92,7 @@ namespace Bingoly.ViewModels
                 if (confirmed)
                 {
                     StopTimer();
-                    Application.Current.Windows.OfType<Views.Practice.PracticeWindow>().FirstOrDefault()!.Close();
+                    Application.Current.Windows.OfType<PracticeWindow>().FirstOrDefault()!.Close();
                 }
             });
         }
@@ -193,6 +197,17 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void Continue()
         {
+            if (DialogConfirm3 != null)
+            {
+                return;
+            }
+
+            if (CurrentQuestionIndex == WordsinSession!.Count)
+            {
+                StopTimer();
+                DialogConfirm3 = new DialogConfirmView3();
+                return;
+            }
             ShowContinueButton = false;
             IsTextBoxEnabled = true;
             UserAnswer = string.Empty;
@@ -202,6 +217,12 @@ namespace Bingoly.ViewModels
             HintsRemaining = CurrentEnglishWord.Length / 2;
         }
 
+        [RelayCommand]
+        private void CloseConfirm3()
+        {
+            DialogConfirm3 = null;
+            Application.Current.Windows.OfType<PracticeWindow>().FirstOrDefault()?.Close();
+        }
 
     }
 }

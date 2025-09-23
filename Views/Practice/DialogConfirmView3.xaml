@@ -26,7 +26,7 @@
                     <Border Style="{StaticResource 6}">
                         <TextBlock Style="{StaticResource 7}" Text="Quay lại" />
                         <Border.InputBindings>
-                            <MouseBinding Command="{Binding CloseCommand}" MouseAction="LeftClick" />
+                            <MouseBinding Command="{Binding CloseConfirm3Command}" MouseAction="LeftClick" />
                         </Border.InputBindings>
                     </Border>
                     <Border Style="{StaticResource 8}">

@@ -121,6 +121,7 @@
             <!--  Main  -->
             <Grid Grid.Row="1">
                 <ContentControl Content="{Binding CurrentViewPractice}" />
+                <ContentControl Content="{Binding DialogConfirm3}" />
             </Grid>
 
 

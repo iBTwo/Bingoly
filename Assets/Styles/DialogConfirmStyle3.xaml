@@ -255,7 +255,7 @@
                                          Duration="0:0:0.2" />
                         <!--  Đổi sang đỏ nhạt hơn khi hover  -->
                         <ColorAnimation Storyboard.TargetProperty="(Border.Background).(GradientBrush.GradientStops)[0].(GradientStop.Color)"
-                                        To="#FF3143"
+                                        To="#00E477"
                                         Duration="0:0:0.2" />
                     </Storyboard>
                 </BeginStoryboard>
@@ -272,7 +272,7 @@
                                          To="1"
                                          Duration="0:0:0.2" />
                         <ColorAnimation Storyboard.TargetProperty="(Border.Background).(GradientBrush.GradientStops)[0].(GradientStop.Color)"
-                                        To="#C88231"
+                                        To="#32EB93"
                                         Duration="0:0:0.2" />
                     </Storyboard>
                 </BeginStoryboard>
