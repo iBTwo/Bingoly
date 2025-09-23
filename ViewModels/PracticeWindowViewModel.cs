@@ -132,9 +132,12 @@ namespace Bingoly.ViewModels
 
         public void ShuffleWords()
         {
-            var shuffledList = WordsinSession!.OrderBy(x => Guid.NewGuid()).ToList();
-            WordsinSession!.Clear();
-            WordsinSession.AddRange(shuffledList);
+            var random = new Random();
+            for (int i = WordsinSession!.Count - 1; i > 0; i--)
+            {
+                int j = random.Next(i + 1);
+                (WordsinSession[i], WordsinSession[j]) = (WordsinSession[j], WordsinSession[i]);
+            }
         }
 
         [RelayCommand]
