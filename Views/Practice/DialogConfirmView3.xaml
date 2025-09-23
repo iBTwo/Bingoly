@@ -20,7 +20,13 @@
             <StackPanel>
                 <ContentPresenter ContentTemplate="{StaticResource 2}" />
                 <TextBlock Style="{StaticResource 3}" Text="Hoàn thành" />
-                <TextBlock Style="{StaticResource 4}" Text="Bạn vừa luyện tập 10 từ." />
+                <TextBlock Style="{StaticResource 4}">
+                    <Run Text="Bạn vừa luyện tập" />
+                    <Run FontWeight="Bold"
+                         Foreground="#19A964"
+                         Text="{Binding UniqueWordsCount}" />
+                    <Run Text="từ." />
+                </TextBlock>
                 <TextBlock Style="{StaticResource 4}" Text="Bạn có muốn tiếp tục luyện tập không?" />
                 <DockPanel Style="{StaticResource 5}">
                     <Border Style="{StaticResource 6}">

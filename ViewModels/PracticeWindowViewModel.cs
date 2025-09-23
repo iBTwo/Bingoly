@@ -26,6 +26,7 @@ namespace Bingoly.ViewModels
         public string? Type { get; set; }
         public int TotalQuestions { get; set; }
         public int SelectedSlider { get; set; }
+        public int UniqueWordsCount { get; set; }
 
         [ObservableProperty]
         private int currentQuestionIndex;
@@ -211,6 +212,7 @@ namespace Bingoly.ViewModels
             if (CurrentQuestionIndex == WordsinSession!.Count)
             {
                 StopTimer();
+                UniqueWordsCount = WordsinSession!.Select(w => w.EnglishWord).Distinct().Count();
                 DialogConfirm3 = new DialogConfirmView3();
                 return;
             }
