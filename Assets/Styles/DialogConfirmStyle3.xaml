@@ -57,59 +57,112 @@
               HorizontalAlignment="Center"
               VerticalAlignment="Top">
 
-            <!--  White background circle  -->
-            <Ellipse Width="43"
-                     Height="43"
-                     Fill="White" />
+            <!--  Ripple waves  -->
+            <Ellipse x:Name="PulseEllipse1"
+                     Width="50"
+                     Height="50"
+                     Opacity="0.5"
+                     RenderTransformOrigin="0.5,0.5">
+                <Ellipse.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#32EB93" />
+                        <GradientStop Offset="1" Color="#19A964" />
+                    </LinearGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.RenderTransform>
+                    <ScaleTransform />
+                </Ellipse.RenderTransform>
+            </Ellipse>
+            <Ellipse x:Name="PulseEllipse2"
+                     Width="50"
+                     Height="50"
+                     Opacity="0.5"
+                     RenderTransformOrigin="0.5,0.5">
+                <Ellipse.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#32EB93" />
+                        <GradientStop Offset="1" Color="#19A964" />
+                    </LinearGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.RenderTransform>
+                    <ScaleTransform />
+                </Ellipse.RenderTransform>
+            </Ellipse>
 
-            <!--  Original image with animation  -->
-            <Image Width="60"
+            <!--  Image with heartbeat animation  -->
+            <Image x:Name="HeartImage"
+                   Width="60"
                    RenderOptions.BitmapScalingMode="Fant"
                    RenderTransformOrigin="0.5,0.5"
                    Source="/Assets/Images/verify.png">
                 <Image.RenderTransform>
-                    <RotateTransform Angle="0" />
+                    <ScaleTransform ScaleX="1" ScaleY="1" />
                 </Image.RenderTransform>
-                <Image.Triggers>
-                    <EventTrigger RoutedEvent="Loaded">
-                        <BeginStoryboard>
-                            <Storyboard RepeatBehavior="Forever">
-                                <!--  Head-shaking animation  -->
-                                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)">
-                                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0" />
-                                    <EasingDoubleKeyFrame KeyTime="0:0:0.3" Value="15">
-                                        <EasingDoubleKeyFrame.EasingFunction>
-                                            <CubicEase EasingMode="EaseInOut" />
-                                        </EasingDoubleKeyFrame.EasingFunction>
-                                    </EasingDoubleKeyFrame>
-                                    <EasingDoubleKeyFrame KeyTime="0:0:0.6" Value="-15">
-                                        <EasingDoubleKeyFrame.EasingFunction>
-                                            <CubicEase EasingMode="EaseInOut" />
-                                        </EasingDoubleKeyFrame.EasingFunction>
-                                    </EasingDoubleKeyFrame>
-                                    <EasingDoubleKeyFrame KeyTime="0:0:0.9" Value="10">
-                                        <EasingDoubleKeyFrame.EasingFunction>
-                                            <CubicEase EasingMode="EaseInOut" />
-                                        </EasingDoubleKeyFrame.EasingFunction>
-                                    </EasingDoubleKeyFrame>
-                                    <EasingDoubleKeyFrame KeyTime="0:0:1.2" Value="-10">
-                                        <EasingDoubleKeyFrame.EasingFunction>
-                                            <CubicEase EasingMode="EaseInOut" />
-                                        </EasingDoubleKeyFrame.EasingFunction>
-                                    </EasingDoubleKeyFrame>
-                                    <EasingDoubleKeyFrame KeyTime="0:0:1.5" Value="0">
-                                        <EasingDoubleKeyFrame.EasingFunction>
-                                            <CubicEase EasingMode="EaseInOut" />
-                                        </EasingDoubleKeyFrame.EasingFunction>
-                                    </EasingDoubleKeyFrame>
-                                    <!--  Pause before next shake  -->
-                                    <EasingDoubleKeyFrame KeyTime="0:0:3" Value="0" />
-                                </DoubleAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </Image.Triggers>
             </Image>
+
+            <Grid.Resources>
+                <Storyboard x:Key="HeartbeatAndRippleAnimation" RepeatBehavior="Forever">
+                    <!--  Heartbeat animation for image  -->
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="HeartImage" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)">
+                        <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="1.1" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:0.3" Value="1.1" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:0.4" Value="1" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:2" Value="1" />
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="HeartImage" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)">
+                        <EasingDoubleKeyFrame KeyTime="0:0:0" Value="1" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="1.1" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:0.3" Value="1.1" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:0.4" Value="1" />
+                        <EasingDoubleKeyFrame KeyTime="0:0:2" Value="1" />
+                    </DoubleAnimationUsingKeyFrames>
+
+                    <!--  Ripple animation synchronized with heartbeat  -->
+                    <DoubleAnimation Storyboard.TargetName="PulseEllipse1"
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                     From="1"
+                                     To="2"
+                                     Duration="0:0:2" />
+                    <DoubleAnimation Storyboard.TargetName="PulseEllipse1"
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                     From="1"
+                                     To="2"
+                                     Duration="0:0:2" />
+                    <DoubleAnimation Storyboard.TargetName="PulseEllipse1"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0.4"
+                                     To="0"
+                                     Duration="0:0:2" />
+
+                    <DoubleAnimation BeginTime="0:0:1"
+                                     Storyboard.TargetName="PulseEllipse2"
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                     From="1"
+                                     To="2"
+                                     Duration="0:0:2" />
+                    <DoubleAnimation BeginTime="0:0:1"
+                                     Storyboard.TargetName="PulseEllipse2"
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                     From="1"
+                                     To="2"
+                                     Duration="0:0:2" />
+                    <DoubleAnimation BeginTime="0:0:1"
+                                     Storyboard.TargetName="PulseEllipse2"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0.4"
+                                     To="0"
+                                     Duration="0:0:2" />
+                </Storyboard>
+            </Grid.Resources>
+
+            <Grid.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard Storyboard="{StaticResource HeartbeatAndRippleAnimation}" />
+                </EventTrigger>
+            </Grid.Triggers>
         </Grid>
     </DataTemplate>
 

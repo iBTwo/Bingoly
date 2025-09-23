@@ -23,7 +23,7 @@
                 <TextBlock Style="{StaticResource 4}">
                     <Run Text="Bạn vừa luyện tập" />
                     <Run FontWeight="Bold"
-                         Foreground="#19A964"
+                         Foreground="#38E894"
                          Text="{Binding UniqueWordsCount}" />
                     <Run Text="từ." />
                 </TextBlock>
