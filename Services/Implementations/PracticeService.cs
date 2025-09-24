@@ -212,5 +212,36 @@ namespace Bingoly.Services.Implementations
                 return [];
             }
         }
+
+        public async Task UpdateVocabularyStatsAsync(int vocabularyId, bool isCorrect, string mode)
+        {
+            try
+            {
+                using var context = _contextFactory.CreateDbContext();
+                var vocabulary = await context.Vocabularies.FindAsync(vocabularyId);
+
+                if (isCorrect)
+                {
+                    vocabulary!.CorrectCount++;
+                    vocabulary.CorrectTracking++;
+                }
+                else
+                {
+                    vocabulary!.WrongCount++;
+                    vocabulary.CorrectTracking = 0;
+                }
+
+                if (mode == "Toàn bộ")
+                {
+                    vocabulary.LastStudiedDate = DateTime.Now;
+                }
+
+                await context.SaveChangesAsync();
+            }
+            catch
+            {
+                System.Diagnostics.Debug.WriteLine("Error");
+            }
+        }
     }
 }
