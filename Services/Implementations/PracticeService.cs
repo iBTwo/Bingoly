@@ -138,7 +138,7 @@ namespace Bingoly.Services.Implementations
                 using var context = _contextFactory.CreateDbContext();
 
                 var words = await context.Vocabularies.AsNoTracking()
-                    .Where(v => v.Proficient <= 50 && v.CorrectTracking < 3)
+                    .Where(v => v.Proficient <= 50 && v.CorrectTracking < 3 && v.CreatedDate.Date != DateTime.Today)
                     .OrderByDescending(v => v.CorrectCount + v.WrongCount) // TotalStudyCount nhiều nhất
                     .ThenByDescending(v => v.WrongCount) // Sai nhiều nhất
                     .Take(quantity)
