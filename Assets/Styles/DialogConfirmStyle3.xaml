@@ -160,7 +160,11 @@
 
             <Grid.Triggers>
                 <EventTrigger RoutedEvent="Loaded">
-                    <BeginStoryboard Storyboard="{StaticResource HeartbeatAndRippleAnimation}" />
+                    <BeginStoryboard Name="HeartbeatStoryboard" Storyboard="{StaticResource HeartbeatAndRippleAnimation}" />
+                </EventTrigger>
+                <!-- CRITICAL: Stop animation when dialog closes to prevent memory leak -->
+                <EventTrigger RoutedEvent="Unloaded">
+                    <StopStoryboard BeginStoryboardName="HeartbeatStoryboard" />
                 </EventTrigger>
             </Grid.Triggers>
         </Grid>

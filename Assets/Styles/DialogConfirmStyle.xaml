@@ -268,7 +268,11 @@
 
             <Grid.Triggers>
                 <EventTrigger RoutedEvent="Loaded">
-                    <BeginStoryboard Storyboard="{StaticResource PulseAnimation}" />
+                    <BeginStoryboard Name="PulseStoryboard" Storyboard="{StaticResource PulseAnimation}" />
+                </EventTrigger>
+                <!-- CRITICAL: Stop animation when dialog closes to prevent memory leak -->
+                <EventTrigger RoutedEvent="Unloaded">
+                    <StopStoryboard BeginStoryboardName="PulseStoryboard" />
                 </EventTrigger>
             </Grid.Triggers>
 
