@@ -132,6 +132,11 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private int hintsRemaining;
 
+        [ObservableProperty]
+        private string? questionCompletionTime;
+
+        private DateTime? questionStartTime;
+
         public void ShuffleWords()
         {
             var random = new Random();
@@ -183,6 +188,10 @@ namespace Bingoly.ViewModels
                 return;
             }
 
+            // Calculate question completion time
+            var completionTime = DateTime.Now - questionStartTime!.Value;
+            QuestionCompletionTime = $"{completionTime.TotalSeconds:F1}s";
+
             IsCorrect = string.Equals(UserAnswer.Trim(), CurrentEnglishWord, StringComparison.OrdinalIgnoreCase);
 
             if (IsCorrect)
@@ -222,11 +231,15 @@ namespace Bingoly.ViewModels
             ShowContinueButton = false;
             IsTextBoxEnabled = true;
             UserAnswer = string.Empty;
+            QuestionCompletionTime = null; // Reset completion time for new question
             CurrentVietnameseWord = WordsinSession[CurrentQuestionIndex].VietnameseWord;
             CurrentEnglishWord = WordsinSession[CurrentQuestionIndex].EnglishWord;
             CurrentVocabularyId = WordsinSession[CurrentQuestionIndex].VocabularyId;
             CurrentNote = WordsinSession[CurrentQuestionIndex].Note;
             HintsRemaining = CurrentEnglishWord.Length / 2;
+
+            // Start timing the new question
+            questionStartTime = DateTime.Now;
         }
 
         [RelayCommand]
@@ -306,12 +319,16 @@ namespace Bingoly.ViewModels
             UserAnswer = string.Empty;
             IsTextBoxEnabled = true;
             ShowContinueButton = false;
+            QuestionCompletionTime = null;
             StartTimer();
             CurrentVietnameseWord = WordsinSession[0].VietnameseWord;
             CurrentEnglishWord = WordsinSession[0].EnglishWord;
             CurrentVocabularyId = WordsinSession[0].VocabularyId;
             CurrentNote = WordsinSession[0].Note;
             HintsRemaining = CurrentEnglishWord.Length / 2;
+
+            // Start timing the first question
+            questionStartTime = DateTime.Now;
         }
     }
 }
