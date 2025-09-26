@@ -362,7 +362,7 @@ namespace Bingoly.ViewModels
                             SKColor.Parse("#04FF0C")
                        });
                        series.DataLabelsSize = 28;
-                       series.DataLabelsFormatter = point => $"{Math.Round(point.Coordinate.PrimaryValue)}%";
+                       series.DataLabelsFormatter = point => $"{Math.Floor(point.Coordinate.PrimaryValue)}%";
                        series.DataLabelsPaint = new SolidColorPaint(SKColors.White)
                        {
                            SKTypeface = SKTypeface.FromFamilyName(null, SKFontStyle.Bold),
