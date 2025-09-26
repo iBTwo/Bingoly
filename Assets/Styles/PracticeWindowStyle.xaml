@@ -509,6 +509,94 @@
         </Style.Triggers>
     </Style>
 
+    <!--  24  -->
+    <Style x:Key="24" TargetType="Border">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Opacity" Value="0" />
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <TransformGroup>
+                    <TranslateTransform X="220" Y="0" />
+                    <ScaleTransform ScaleX="0.8" ScaleY="0.8" />
+                </TransformGroup>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0.0" Color="#24A2E2" />
+                    <GradientStop Offset="1.0" Color="#1575C4" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding ShowContinueButton}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard Name="TimerStoryboard">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity">
+                                <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.3" Value="1" />
+                                <LinearDoubleKeyFrame KeyTime="0:0:1.2" Value="0.7" />
+                                <LinearDoubleKeyFrame KeyTime="0:0:1.8" Value="0" />
+                            </DoubleAnimationUsingKeyFrames>
+                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.Children[0].Y"
+                                             From="0"
+                                             To="-135"
+                                             Duration="0:0:1.8">
+                                <DoubleAnimation.EasingFunction>
+                                    <CubicEase EasingMode="EaseOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.Children[1].ScaleX"
+                                             From="0.8"
+                                             To="1"
+                                             Duration="0:0:0.4">
+                                <DoubleAnimation.EasingFunction>
+                                    <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.Children[1].ScaleY"
+                                             From="0.8"
+                                             To="1"
+                                             Duration="0:0:0.4">
+                                <DoubleAnimation.EasingFunction>
+                                    <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
+                                <DiscreteObjectKeyFrame KeyTime="0:0:1.8" Value="{x:Static Visibility.Collapsed}" />
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions>
+                    <StopStoryboard BeginStoryboardName="TimerStoryboard" />
+                </DataTrigger.ExitActions>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  25  -->
+    <Style x:Key="25" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Padding" Value="16,8" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
+    <!--  26  -->
+    <Style x:Key="26" TargetType="Border">
+
+    </Style>
+
 
 
 
