@@ -70,7 +70,9 @@ namespace Bingoly.Services.Implementations
                             VocabularyId = v.VocabularyId,
                             EnglishWord = v.EnglishWord,
                             VietnameseWord = v.VietnameseWord,
-                            Note = v.Note
+                            Note = v.Note,
+                            Proficient = v.Proficient,
+                            CorrectTracking = v.CorrectTracking
                         }).ToListAsync();
 
                     result.AddRange(wordsForDay);
@@ -111,7 +113,9 @@ namespace Bingoly.Services.Implementations
                             VocabularyId = v.VocabularyId,
                             EnglishWord = v.EnglishWord,
                             VietnameseWord = v.VietnameseWord,
-                            Note = v.Note
+                            Note = v.Note,
+                            Proficient = v.Proficient,
+                            CorrectTracking = v.CorrectTracking
                         }).ToListAsync();
 
                     result.AddRange(wordsForDay);
@@ -147,7 +151,9 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
-                        Note = v.Note
+                        Note = v.Note,
+                        Proficient = v.Proficient,
+                        CorrectTracking = v.CorrectTracking
                     }).ToListAsync();
 
                 return words;
@@ -173,7 +179,9 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
-                        Note = v.Note
+                        Note = v.Note,
+                        Proficient = v.Proficient,
+                        CorrectTracking = v.CorrectTracking
                     }).ToListAsync();
 
                 return words;
@@ -196,7 +204,9 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
-                        Note = v.Note
+                        Note = v.Note,
+                        Proficient = v.Proficient,
+                        CorrectTracking = v.CorrectTracking
                     }).ToListAsync();
 
                 // Fallback: nếu không có từ nào có Proficient < 80% thì gọi Case4
