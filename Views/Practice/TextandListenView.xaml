@@ -42,16 +42,25 @@
             <TextBlock Style="{StaticResource 12}" Text="{Binding CurrentVietnameseWord}" />
             <!--  Voice  -->
             <Image Style="{StaticResource 13}" />
-            <TextBox IsEnabled="{Binding IsTextBoxEnabled}"
-                     Style="{StaticResource 14}"
-                     Text="{Binding UserAnswer, UpdateSourceTrigger=PropertyChanged}">
-                <TextBox.InputBindings>
-                    <KeyBinding Key="Enter" Command="{Binding CheckCommand}" />
-                </TextBox.InputBindings>
-                <i:Interaction.Behaviors>
-                    <behaviors:AutoFocusBehavior />
-                </i:Interaction.Behaviors>
-            </TextBox>
+            <Grid>
+                <TextBox IsEnabled="{Binding IsTextBoxEnabled}"
+                         Style="{StaticResource 14}"
+                         Text="{Binding UserAnswer, UpdateSourceTrigger=PropertyChanged}">
+                    <TextBox.InputBindings>
+                        <KeyBinding Key="Enter" Command="{Binding CheckCommand}" />
+                    </TextBox.InputBindings>
+                    <i:Interaction.Behaviors>
+                        <behaviors:AutoFocusBehavior />
+                    </i:Interaction.Behaviors>
+                </TextBox>
+                <Border Style="{StaticResource 24}">
+                    <TextBlock Style="{StaticResource 25}" Text="{Binding QuestionCompletionTime}" />
+                </Border>
+
+                <Border Style="{StaticResource 26}">
+                    <TextBlock Style="{StaticResource 25}" Text="{Binding CalculatedScoreChange, StringFormat='{}{0:+#.#;-#.#}%'}" />
+                </Border>
+            </Grid>
             <Grid>
                 <DockPanel Style="{StaticResource 23}">
                     <Border Style="{StaticResource 15}">
