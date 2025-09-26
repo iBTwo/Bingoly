@@ -259,7 +259,7 @@ namespace Bingoly.ViewModels
             var currentWord = WordsinSession![CurrentQuestionIndex];
             CalculatedScoreChange = CalculateScoreChange(currentWord.Proficient, currentWord.CorrectTracking, IsCorrect, completionTime.TotalSeconds);
 
-            await _practiceService.UpdateVocabularyStatsAsync(CurrentVocabularyId, IsCorrect, Mode!);
+            await _practiceService.UpdateVocabularyStatsAsync(CurrentVocabularyId, IsCorrect, Mode!, CalculatedScoreChange);
 
             CurrentQuestionIndex++;
             ShowContinueButton = true;
