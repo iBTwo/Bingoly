@@ -172,7 +172,7 @@ namespace Bingoly.Services.Implementations
 
                 var words = await context.Vocabularies.AsNoTracking()
                     .Where(v => v.Proficient >= 80 && v.Proficient < 100)
-                    .OrderBy(x => Guid.NewGuid())
+                    .OrderBy(v => EF.Functions.Random())
                     .Take(quantity)
                     .Select(v => new WordDTO
                     {
@@ -209,10 +209,12 @@ namespace Bingoly.Services.Implementations
                         CorrectTracking = v.CorrectTracking
                     }).ToListAsync();
 
-                // Fallback: nếu không có từ nào có Proficient < 80% thì gọi Case4
-                if (!words.Any())
+                // Fallback: nếu không đủ từ thì bổ sung từ Case4
+                if (words.Count < quantity)
                 {
-                    return await Case4(quantity);
+                    var remainingQuantity = quantity - words.Count;
+                    var case4Words = await Case4(remainingQuantity);
+                    words.AddRange(case4Words);
                 }
 
                 return words;
