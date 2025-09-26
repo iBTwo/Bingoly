@@ -18,6 +18,6 @@ namespace Bingoly.Services.Interfaces
         Task<IEnumerable<WordDTO>> Case3(int quantity);
         Task<IEnumerable<WordDTO>> Case4(int quantity);
         Task<IEnumerable<WordDTO>> Case6(int quantity);
-        Task UpdateVocabularyStatsAsync(int vocabularyId, bool isCorrect, string mode);
+        Task UpdateVocabularyStatsAsync(int vocabularyId, bool isCorrect, string mode, double scoreChange);
     }
 }

@@ -223,7 +223,7 @@ namespace Bingoly.Services.Implementations
             }
         }
 
-        public async Task UpdateVocabularyStatsAsync(int vocabularyId, bool isCorrect, string mode)
+        public async Task UpdateVocabularyStatsAsync(int vocabularyId, bool isCorrect, string mode, double scoreChange)
         {
             try
             {
@@ -245,6 +245,8 @@ namespace Bingoly.Services.Implementations
                 {
                     vocabulary.LastStudiedDate = DateTime.Now;
                 }
+
+                vocabulary.Proficient = Math.Max(0, Math.Min(100, vocabulary.Proficient + scoreChange));
 
                 await context.SaveChangesAsync();
             }
