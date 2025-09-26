@@ -105,7 +105,7 @@ namespace Bingoly.Services.Implementations
                     var targetDate = today.AddDays(-daysBack);
 
                     var wordsForDay = await context.Vocabularies.AsNoTracking()
-                        .Where(v => v.LastStudiedDate.Date == targetDate && v.CorrectTracking < 5 && !(v.Proficient >= 80 && v.Proficient <= 99 && v.CorrectTracking >= 2))
+                        .Where(v => v.LastStudiedDate.Date == targetDate && v.CorrectTracking < 5 && !(v.Proficient >= 80 && v.Proficient < 100 && v.CorrectTracking >= 2))
                         .OrderBy(v => v.CreatedDate)
                         .Take(quantity - result.Count)
                         .Select(v => new WordDTO
@@ -171,7 +171,7 @@ namespace Bingoly.Services.Implementations
                 using var context = _contextFactory.CreateDbContext();
 
                 var words = await context.Vocabularies.AsNoTracking()
-                    .Where(v => v.Proficient >= 80 && v.Proficient <= 99)
+                    .Where(v => v.Proficient >= 80 && v.Proficient < 100)
                     .OrderBy(x => Guid.NewGuid())
                     .Take(quantity)
                     .Select(v => new WordDTO
