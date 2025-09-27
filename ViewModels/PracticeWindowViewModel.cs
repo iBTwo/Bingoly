@@ -103,7 +103,6 @@ namespace Bingoly.ViewModels
 
         //=========================================================
         public List<WordDTO>? WordsinSession { get; set; } = new();
-        private int CurrentVocabularyId;
 
         [ObservableProperty]
         private string? currentVietnameseWord;
@@ -259,7 +258,7 @@ namespace Bingoly.ViewModels
             var currentWord = WordsinSession![CurrentQuestionIndex];
             CalculatedScoreChange = CalculateScoreChange(currentWord.Proficient, currentWord.CorrectTracking, IsCorrect, completionTime.TotalSeconds);
 
-            await _practiceService.UpdateVocabularyStatsAsync(CurrentVocabularyId, IsCorrect, Mode!, CalculatedScoreChange);
+            await _practiceService.UpdateVocabularyStatsAsync(currentWord.VocabularyId, IsCorrect, Mode!, CalculatedScoreChange);
 
             CurrentQuestionIndex++;
             ShowContinueButton = true;
@@ -287,7 +286,6 @@ namespace Bingoly.ViewModels
             QuestionCompletionTime = null; // Reset completion time for new question
             CurrentVietnameseWord = WordsinSession[CurrentQuestionIndex].VietnameseWord;
             CurrentEnglishWord = WordsinSession[CurrentQuestionIndex].EnglishWord;
-            CurrentVocabularyId = WordsinSession[CurrentQuestionIndex].VocabularyId;
             CurrentNote = WordsinSession[CurrentQuestionIndex].Note;
             HintsRemaining = CurrentEnglishWord.Length / 2;
 
@@ -376,7 +374,6 @@ namespace Bingoly.ViewModels
             StartTimer();
             CurrentVietnameseWord = WordsinSession[0].VietnameseWord;
             CurrentEnglishWord = WordsinSession[0].EnglishWord;
-            CurrentVocabularyId = WordsinSession[0].VocabularyId;
             CurrentNote = WordsinSession[0].Note;
             HintsRemaining = CurrentEnglishWord.Length / 2;
 
