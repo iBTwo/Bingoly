@@ -423,7 +423,7 @@
     <Style x:Key="20" TargetType="Border">
         <Setter Property="Width" Value="325" />
         <Setter Property="Height" Value="44" />
-        <Setter Property="Margin" Value="0,35,0,50" />
+        <Setter Property="Margin" Value="0,35" />
         <Setter Property="BorderBrush" Value="#05DD05" />
         <Setter Property="Background" Value="#1A05DD05" />
         <Setter Property="BorderThickness" Value="2" />
@@ -448,6 +448,7 @@
         <Setter Property="Width" Value="480" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="Visibility" Value="Collapsed" />
+        <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="Text" Value="{Binding CurrentNote}" />
         <Style.Triggers>
             <MultiDataTrigger>

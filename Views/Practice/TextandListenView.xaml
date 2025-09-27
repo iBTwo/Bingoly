@@ -45,7 +45,6 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <!--  Text  -->
             <TextBlock Grid.Row="0"
@@ -107,7 +106,7 @@
             </ScrollViewer>
 
             <!--  Hiện khi sai: Đáp án đúng  -->
-            <TextBlock Grid.Row="6"
+            <TextBlock Grid.Row="5"
                        TextAlignment="Center"
                        TextWrapping="Wrap">
                 <TextBlock.Style>
@@ -115,6 +114,7 @@
                         <Setter Property="Visibility" Value="Collapsed" />
                         <Setter Property="FontWeight" Value="Bold" />
                         <Setter Property="Width" Value="500" />
+                        <Setter Property="VerticalAlignment" Value="Top" />
                         <Style.Triggers>
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
