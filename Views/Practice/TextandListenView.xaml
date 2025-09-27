@@ -36,6 +36,10 @@
                      Maximum="{Binding ProgressMaximum}"
                      Style="{StaticResource 11}"
                      Value="{Binding CurrentQuestionIndex}" />
+        <StackPanel Grid.Row="0" Style="{StaticResource 30}">
+            <Image Style="{StaticResource 28}" />
+            <TextBlock Style="{StaticResource 29}" />
+        </StackPanel>
 
         <Grid Grid.Row="1">
             <Grid.RowDefinitions>

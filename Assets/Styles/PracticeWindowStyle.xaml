@@ -712,6 +712,36 @@
         </Style.Resources>
     </Style>
 
+    <!--  28  -->
+    <Style x:Key="28" TargetType="Image">
+        <Setter Property="Width" Value="25" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
+        <Setter Property="Source" Value="/Assets/Images/repeat.png" />
+    </Style>
+
+    <!--  29  -->
+    <Style x:Key="29" TargetType="TextBlock">
+        <Setter Property="Margin" Value="10,0,0,0" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#E61818" />
+        <Setter Property="Text" Value="Các từ vừa sai" />
+    </Style>
+
+    <!--  30  -->
+    <Style x:Key="30" TargetType="StackPanel">
+        <Setter Property="Margin" Value="75,0,75,0" />
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsReviewingWrongWords}" Value="True">
+                <Setter Property="Visibility" Value="Visible" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
 
 
 </ResourceDictionary>
