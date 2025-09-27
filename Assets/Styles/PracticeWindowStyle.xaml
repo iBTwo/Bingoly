@@ -334,7 +334,7 @@
     <Style x:Key="18" TargetType="ProgressBar">
         <Setter Property="Height" Value="15" />
         <Setter Property="Width" Value="500" />
-        <Setter Property="Margin" Value="0,0,0,30" />
+        <Setter Property="Margin" Value="0,20,0,30" />
         <Setter Property="Maximum" Value="100" />
         <Setter Property="Background" Value="#B91111" />
         <Setter Property="Foreground" Value="#11B911" />
@@ -444,6 +444,7 @@
     <Style x:Key="21"
            BasedOn="{StaticResource 17}"
            TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#C4CDDD" />
         <Setter Property="Width" Value="500" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="Visibility" Value="Collapsed" />
@@ -607,7 +608,7 @@
         </Setter>
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
         <Style.Triggers>
-            <!-- Trigger for positive score change (correct answer) - Green -->
+            <!--  Trigger for positive score change (correct answer) - Green  -->
             <DataTrigger Binding="{Binding IsCorrect}" Value="True">
                 <Setter Property="Background">
                     <Setter.Value>
@@ -618,7 +619,7 @@
                     </Setter.Value>
                 </Setter>
             </DataTrigger>
-            <!-- Trigger for negative score change (wrong answer) - Red -->
+            <!--  Trigger for negative score change (wrong answer) - Red  -->
             <DataTrigger Binding="{Binding IsCorrect}" Value="False">
                 <Setter Property="Background">
                     <Setter.Value>
