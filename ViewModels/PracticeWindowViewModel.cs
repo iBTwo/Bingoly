@@ -267,12 +267,14 @@ namespace Bingoly.ViewModels
             if (IsCorrect)
             {
                 CorrectAnswers++;
+                _voiceService.PlayCorrectSound();
             }
             else
             {
                 IncorrectAnswers++;
                 ProgressMaximum++;
                 WrongWords.Add(currentWord);
+                _voiceService.PlayWrongSound();
             }
 
             var totalAnswered = CorrectAnswers + IncorrectAnswers;
