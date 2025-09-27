@@ -144,6 +144,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private int progressMaximum;
 
+        [ObservableProperty]
+        private bool isReviewingWrongWords;
+
         private double CalculateScoreChange(double proficient, int correctTracking, bool isCorrect, double completionTimeSeconds)
         {
             var baseScore = proficient < 80 ? 2.0 : 1.0;
@@ -294,6 +297,7 @@ namespace Bingoly.ViewModels
             {
                 if (WrongWords.Count > 0)
                 {
+                    IsReviewingWrongWords = true;
                     ShuffleWrongWords();
                     WordsinSession!.AddRange(WrongWords);
                     WrongWords.Clear();
@@ -388,6 +392,7 @@ namespace Bingoly.ViewModels
             ShuffleWords();
             TotalQuestions = WordsinSession!.Count;
             ProgressMaximum = TotalQuestions;
+            IsReviewingWrongWords = false;
             WrongWords.Clear();
             CurrentQuestionIndex = 0;
             CorrectAnswers = 0;
