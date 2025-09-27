@@ -104,6 +104,8 @@ namespace Bingoly.ViewModels
         //=========================================================
         public List<WordDTO>? WordsinSession { get; set; } = new();
 
+        public List<WordDTO> WrongWords { get; set; } = new();
+
         [ObservableProperty]
         private string? currentVietnameseWord;
 
@@ -138,6 +140,9 @@ namespace Bingoly.ViewModels
 
         [ObservableProperty]
         private double calculatedScoreChange;
+
+        [ObservableProperty]
+        private int progressMaximum;
 
         private double CalculateScoreChange(double proficient, int correctTracking, bool isCorrect, double completionTimeSeconds)
         {
@@ -196,6 +201,16 @@ namespace Bingoly.ViewModels
             }
         }
 
+        public void ShuffleWrongWords()
+        {
+            var random = new Random();
+            for (int i = WrongWords.Count - 1; i > 0; i--)
+            {
+                int j = random.Next(i + 1);
+                (WrongWords[i], WrongWords[j]) = (WrongWords[j], WrongWords[i]);
+            }
+        }
+
         [RelayCommand]
         private void ShowHint()
         {
@@ -241,6 +256,7 @@ namespace Bingoly.ViewModels
             var completionTime = DateTime.Now - questionStartTime!.Value;
             QuestionCompletionTime = $"{completionTime.TotalSeconds:F1}s";
 
+            var currentWord = WordsinSession![CurrentQuestionIndex];
             IsCorrect = string.Equals(UserAnswer.Trim(), CurrentEnglishWord, StringComparison.OrdinalIgnoreCase);
 
             if (IsCorrect)
@@ -250,12 +266,13 @@ namespace Bingoly.ViewModels
             else
             {
                 IncorrectAnswers++;
+                ProgressMaximum++;
+                WrongWords.Add(currentWord);
             }
 
             var totalAnswered = CorrectAnswers + IncorrectAnswers;
             Accuracy = totalAnswered > 0 ? (int)Math.Round((double)CorrectAnswers / totalAnswered * 100) : 100;
 
-            var currentWord = WordsinSession![CurrentQuestionIndex];
             CalculatedScoreChange = CalculateScoreChange(currentWord.Proficient, currentWord.CorrectTracking, IsCorrect, completionTime.TotalSeconds);
 
             await _practiceService.UpdateVocabularyStatsAsync(currentWord.VocabularyId, IsCorrect, Mode!, CalculatedScoreChange);
@@ -275,21 +292,28 @@ namespace Bingoly.ViewModels
 
             if (CurrentQuestionIndex == WordsinSession!.Count)
             {
-                StopTimer();
-                UniqueWordsCount = WordsinSession!.Select(w => w.EnglishWord).Distinct().Count();
-                DialogConfirm3 = new DialogConfirmView3();
-                return;
+                if (WrongWords.Count > 0)
+                {
+                    ShuffleWrongWords();
+                    WordsinSession!.AddRange(WrongWords);
+                    WrongWords.Clear();
+                }
+                else
+                {
+                    StopTimer();
+                    UniqueWordsCount = WordsinSession!.Select(w => w.EnglishWord).Distinct().Count();
+                    DialogConfirm3 = new DialogConfirmView3();
+                    return;
+                }
             }
             ShowContinueButton = false;
             IsTextBoxEnabled = true;
             UserAnswer = string.Empty;
-            QuestionCompletionTime = null; // Reset completion time for new question
+            QuestionCompletionTime = null;
             CurrentVietnameseWord = WordsinSession[CurrentQuestionIndex].VietnameseWord;
             CurrentEnglishWord = WordsinSession[CurrentQuestionIndex].EnglishWord;
             CurrentNote = WordsinSession[CurrentQuestionIndex].Note;
             HintsRemaining = CurrentEnglishWord.Length / 2;
-
-            // Start timing the new question
             questionStartTime = DateTime.Now;
         }
 
@@ -363,6 +387,8 @@ namespace Bingoly.ViewModels
         {
             ShuffleWords();
             TotalQuestions = WordsinSession!.Count;
+            ProgressMaximum = TotalQuestions;
+            WrongWords.Clear();
             CurrentQuestionIndex = 0;
             CorrectAnswers = 0;
             IncorrectAnswers = 0;
@@ -376,8 +402,6 @@ namespace Bingoly.ViewModels
             CurrentEnglishWord = WordsinSession[0].EnglishWord;
             CurrentNote = WordsinSession[0].Note;
             HintsRemaining = CurrentEnglishWord.Length / 2;
-
-            // Start timing the first question
             questionStartTime = DateTime.Now;
         }
     }
