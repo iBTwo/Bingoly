@@ -13,11 +13,13 @@ namespace Bingoly.ViewModels
     {
         private readonly IShowDialogService _showDialogService;
         private readonly IPracticeService _practiceService;
+        private readonly IVoiceService _voiceService;
 
-        public PracticeWindowViewModel(IShowDialogService showDialogService, IPracticeService practiceService)
+        public PracticeWindowViewModel(IShowDialogService showDialogService, IPracticeService practiceService, IVoiceService voiceService)
         {
             _showDialogService = showDialogService;
             _practiceService = practiceService;
+            _voiceService = voiceService;
         }
 
         public string? ModeImage { get; set; }
@@ -408,6 +410,15 @@ namespace Bingoly.ViewModels
             CurrentNote = WordsinSession[0].Note;
             HintsRemaining = CurrentEnglishWord.Length / 2;
             questionStartTime = DateTime.Now;
+        }
+
+        [RelayCommand]
+        private void Sound()
+        {
+            if (Type == "Listen")
+            {
+                _voiceService.SpeakText(CurrentEnglishWord!);
+            }
         }
     }
 }
