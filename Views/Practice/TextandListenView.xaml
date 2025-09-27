@@ -37,12 +37,21 @@
                      Style="{StaticResource 11}"
                      Value="{Binding CurrentQuestionIndex}" />
 
-        <StackPanel Grid.Row="1">
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
             <!--  Text  -->
-            <TextBlock Style="{StaticResource 12}" Text="{Binding CurrentVietnameseWord}" />
+            <TextBlock Grid.Row="0" Style="{StaticResource 12}" Text="{Binding CurrentVietnameseWord}" />
             <!--  Voice  -->
-            <Image Style="{StaticResource 13}" />
-            <Grid>
+            <Image Grid.Row="1" Style="{StaticResource 13}" />
+            <Grid Grid.Row="2">
                 <TextBox IsEnabled="{Binding IsTextBoxEnabled}"
                          Style="{StaticResource 14}"
                          Text="{Binding UserAnswer, UpdateSourceTrigger=PropertyChanged}">
@@ -61,7 +70,7 @@
                     <TextBlock Style="{StaticResource 25}" Text="{Binding CalculatedScoreChange, StringFormat='{}{0:+#.#;-#.#}%'}" />
                 </Border>
             </Grid>
-            <Grid>
+            <Grid Grid.Row="3">
                 <DockPanel Style="{StaticResource 23}">
                     <Border Style="{StaticResource 15}">
                         <TextBlock Style="{StaticResource 17}" Text="{Binding HintsRemaining, StringFormat='Gợi ý ({0})'}" />
@@ -86,15 +95,20 @@
                 </Border>
             </Grid>
 
-            <Border Style="{StaticResource 20}">
+            <Border Grid.Row="4" Style="{StaticResource 20}">
                 <TextBlock Style="{StaticResource 22}" />
             </Border>
 
             <!--  Hiện khi đúng: Note  -->
-            <TextBlock Style="{StaticResource 21}" />
+            <ScrollViewer Grid.Row="5"
+                          Width="500"
+                          HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto">
+                <TextBlock Style="{StaticResource 21}" />
+            </ScrollViewer>
 
             <!--  Hiện khi sai: Đáp án đúng  -->
-            <TextBlock TextAlignment="Center" TextWrapping="Wrap">
+            <TextBlock Grid.Row="6" TextAlignment="Center" TextWrapping="Wrap">
                 <TextBlock.Style>
                     <Style BasedOn="{StaticResource 17}" TargetType="TextBlock">
                         <Setter Property="Visibility" Value="Collapsed" />
@@ -115,7 +129,7 @@
                 <Run Foreground="#06BD1C" Text="{Binding CurrentEnglishWord}" />
             </TextBlock>
 
-        </StackPanel>
+        </Grid>
 
         <ProgressBar Grid.Row="2"
                      Style="{StaticResource 18}"
