@@ -154,7 +154,7 @@
             <DataTrigger Binding="{Binding Type}" Value="Listen">
                 <Setter Property="Visibility" Value="Visible" />
             </DataTrigger>
-            <EventTrigger RoutedEvent="MouseDown">
+            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
                 <BeginStoryboard>
                     <Storyboard>
                         <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
@@ -169,7 +169,7 @@
                     </Storyboard>
                 </BeginStoryboard>
             </EventTrigger>
-            <EventTrigger RoutedEvent="MouseUp">
+            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
                 <BeginStoryboard>
                     <Storyboard>
                         <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
