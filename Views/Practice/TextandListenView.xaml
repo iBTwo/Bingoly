@@ -12,6 +12,10 @@
              Focusable="True"
              mc:Ignorable="d">
 
+    <UserControl.InputBindings>
+        <KeyBinding Key="Tab" Command="{Binding SoundCommand}" />
+    </UserControl.InputBindings>
+
     <i:Interaction.Behaviors>
         <behaviors:SpaceKeyContinueBehavior />
     </i:Interaction.Behaviors>
@@ -55,7 +59,11 @@
                        Style="{StaticResource 12}"
                        Text="{Binding CurrentVietnameseWord}" />
             <!--  Voice  -->
-            <Image Grid.Row="1" Style="{StaticResource 13}" />
+            <Image Grid.Row="1" Style="{StaticResource 13}">
+                <Image.InputBindings>
+                    <MouseBinding Command="{Binding SoundCommand}" MouseAction="LeftClick" />
+                </Image.InputBindings>
+            </Image>
             <Grid Grid.Row="2">
                 <TextBox IsEnabled="{Binding IsTextBoxEnabled}"
                          Style="{StaticResource 14}"
