@@ -33,7 +33,7 @@
         </Grid.RowDefinitions>
 
         <ProgressBar Grid.Row="0"
-                     Maximum="{Binding TotalQuestions}"
+                     Maximum="{Binding ProgressMaximum}"
                      Style="{StaticResource 11}"
                      Value="{Binding CurrentQuestionIndex}" />
 
