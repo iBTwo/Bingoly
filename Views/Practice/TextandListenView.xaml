@@ -48,7 +48,9 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <!--  Text  -->
-            <TextBlock Grid.Row="0" Style="{StaticResource 12}" Text="{Binding CurrentVietnameseWord}" />
+            <TextBlock Grid.Row="0"
+                       Style="{StaticResource 12}"
+                       Text="{Binding CurrentVietnameseWord}" />
             <!--  Voice  -->
             <Image Grid.Row="1" Style="{StaticResource 13}" />
             <Grid Grid.Row="2">
@@ -100,15 +102,14 @@
             </Border>
 
             <!--  Hiện khi đúng: Note  -->
-            <ScrollViewer Grid.Row="5"
-                          Width="500"
-                          HorizontalScrollBarVisibility="Disabled"
-                          VerticalScrollBarVisibility="Auto">
+            <ScrollViewer Grid.Row="5" Style="{StaticResource 27}">
                 <TextBlock Style="{StaticResource 21}" />
             </ScrollViewer>
 
             <!--  Hiện khi sai: Đáp án đúng  -->
-            <TextBlock Grid.Row="6" TextAlignment="Center" TextWrapping="Wrap">
+            <TextBlock Grid.Row="6"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap">
                 <TextBlock.Style>
                     <Style BasedOn="{StaticResource 17}" TargetType="TextBlock">
                         <Setter Property="Visibility" Value="Collapsed" />
