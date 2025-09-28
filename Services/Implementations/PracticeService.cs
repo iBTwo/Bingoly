@@ -253,6 +253,32 @@ namespace Bingoly.Services.Implementations
             }
         }
 
+        public async Task<IEnumerable<WordDTO>> GetFavoriteWordsAsync()
+        {
+            try
+            {
+                using var context = _contextFactory.CreateDbContext();
+
+                var words = await context.Vocabularies.AsNoTracking()
+                    .Where(v => v.IsFavorite)
+                    .Select(v => new WordDTO
+                    {
+                        VocabularyId = v.VocabularyId,
+                        EnglishWord = v.EnglishWord,
+                        VietnameseWord = v.VietnameseWord,
+                        Note = v.Note,
+                        Proficient = v.Proficient,
+                        CorrectTracking = v.CorrectTracking
+                    }).ToListAsync();
+
+                return words;
+            }
+            catch
+            {
+                return [];
+            }
+        }
+
         public async Task UpdateVocabularyStatsAsync(int vocabularyId, bool isCorrect, string mode, double scoreChange)
         {
             try
