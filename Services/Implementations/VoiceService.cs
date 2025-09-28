@@ -1,4 +1,5 @@
 ﻿using Bingoly.Services.Interfaces;
+using System.Media;
 using System.Speech.Synthesis;
 
 namespace Bingoly.Services.Implementations
@@ -6,14 +7,17 @@ namespace Bingoly.Services.Implementations
     public class VoiceService : IVoiceService, IDisposable
     {
         private readonly SpeechSynthesizer _synthesizer;
+        private readonly SoundPlayer _correctSoundPlayer;
+        private readonly SoundPlayer _wrongSoundPlayer;
         private bool _disposed = false;
 
         public VoiceService()
         {
             _synthesizer = new SpeechSynthesizer();
-
             _synthesizer.Rate = 0;
             _synthesizer.Volume = 100;
+            _correctSoundPlayer = new SoundPlayer("Assets/Correct.WAV");
+            _wrongSoundPlayer = new SoundPlayer("Assets/Incorrect.WAV");
         }
 
         public void SetVoice(string voiceName)
@@ -57,12 +61,24 @@ namespace Bingoly.Services.Implementations
             }
         }
 
+        public void PlayCorrectSound()
+        {
+            _correctSoundPlayer.Play();
+        }
+
+        public void PlayWrongSound()
+        {
+            _wrongSoundPlayer.Play();
+        }
+
         public void Dispose()
         {
             if (!_disposed)
             {
                 _synthesizer?.SpeakAsyncCancelAll();
                 _synthesizer?.Dispose();
+                _correctSoundPlayer.Dispose();
+                _wrongSoundPlayer.Dispose();
                 _disposed = true;
             }
         }
