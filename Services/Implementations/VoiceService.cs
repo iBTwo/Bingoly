@@ -61,9 +61,11 @@ namespace Bingoly.Services.Implementations
             }
         }
 
-        public void PlayCorrectSound()
+        public async void PlayCorrectSound(string wordtospeak)
         {
             _correctSoundPlayer.Play();
+            await Task.Delay(350);
+            SpeakText(wordtospeak);
         }
 
         public void PlayWrongSound()

@@ -5,7 +5,7 @@
         void SpeakText(string text);
         IReadOnlyList<string> GetAvailableVoices();
         void SetVoice(string voiceName);
-        void PlayCorrectSound();
+        void PlayCorrectSound(string wordtospeak);
         void PlayWrongSound();
     }
 }

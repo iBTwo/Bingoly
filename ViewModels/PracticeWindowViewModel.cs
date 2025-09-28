@@ -267,7 +267,7 @@ namespace Bingoly.ViewModels
             if (IsCorrect)
             {
                 CorrectAnswers++;
-                _voiceService.PlayCorrectSound();
+                _voiceService.PlayCorrectSound(CurrentEnglishWord!);
             }
             else
             {
