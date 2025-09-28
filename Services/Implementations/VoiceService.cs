@@ -84,6 +84,11 @@ namespace Bingoly.Services.Implementations
             }
         }
 
+        public void PlayCorrectSoundOnly()
+        {
+            _correctSoundPlayer.Play();
+        }
+
         public void PlayWrongSound()
         {
             _wrongSoundPlayer.Play();

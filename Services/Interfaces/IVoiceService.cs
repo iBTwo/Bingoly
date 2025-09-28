@@ -6,6 +6,7 @@
         IReadOnlyList<string> GetAvailableVoices();
         void SetVoice(string voiceName);
         void PlayCorrectSound(string wordtospeak);
+        void PlayCorrectSoundOnly();
         void PlayWrongSound();
         void CancelAllSounds();
     }
