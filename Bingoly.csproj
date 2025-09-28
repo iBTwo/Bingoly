@@ -25,7 +25,17 @@
     <Resource Include="Assets\Images\**\*.*" />
   </ItemGroup>
 <ItemGroup>
+  <None Remove="Assets\Correct.WAV" />
   <None Remove="Assets\Data.json" />
+  <None Remove="Assets\Incorrect.wav" />
+</ItemGroup>
+<ItemGroup>
+  <Content Include="Assets\Correct.WAV">
+    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+  </Content>
+  <Content Include="Assets\Incorrect.wav">
+    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+  </Content>
 </ItemGroup>
 <ItemGroup>
   <EmbeddedResource Include="Assets\Data.json" />
