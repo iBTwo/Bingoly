@@ -426,7 +426,7 @@ namespace Bingoly.ViewModels
                     await LoadWordsForProficientMode();
                     break;
                 case "Từ mới":
-                    // TODO: Load words for Từ mới mode
+                    await LoadWordsForNewMode();
                     break;
                 case "Từ sai":
                     // TODO: Load words for Từ sai mode
@@ -477,6 +477,13 @@ namespace Bingoly.ViewModels
             WordsinSession!.Clear();
             var favoriteWords = await _practiceService.GetFavoriteWordsAsync();
             WordsinSession!.AddRange(favoriteWords);
+        }
+
+        public async Task LoadWordsForNewMode()
+        {
+            WordsinSession!.Clear();
+            var newWords = await _practiceService.GetNewWordsAsync();
+            WordsinSession!.AddRange(newWords);
         }
 
         public void NewPracticeSession()
