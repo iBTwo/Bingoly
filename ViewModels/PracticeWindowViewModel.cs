@@ -267,7 +267,14 @@ namespace Bingoly.ViewModels
             if (IsCorrect)
             {
                 CorrectAnswers++;
-                _voiceService.PlayCorrectSound(CurrentEnglishWord!);
+                if (Type == "Listen")
+                {
+                    _voiceService.PlayCorrectSoundOnly();
+                }
+                else
+                {
+                    _voiceService.PlayCorrectSound(CurrentEnglishWord!);
+                }
             }
             else
             {
@@ -325,6 +332,11 @@ namespace Bingoly.ViewModels
             CurrentNote = WordsinSession[CurrentQuestionIndex].Note;
             HintsRemaining = CurrentEnglishWord.Length / 2;
             questionStartTime = DateTime.Now;
+
+            if (Type == "Listen")
+            {
+                _voiceService.SpeakText(CurrentEnglishWord);
+            }
         }
 
         [RelayCommand]
@@ -414,6 +426,11 @@ namespace Bingoly.ViewModels
             CurrentNote = WordsinSession[0].Note;
             HintsRemaining = CurrentEnglishWord.Length / 2;
             questionStartTime = DateTime.Now;
+
+            if (Type == "Listen")
+            {
+                _voiceService.SpeakText(CurrentEnglishWord);
+            }
         }
 
         [RelayCommand]

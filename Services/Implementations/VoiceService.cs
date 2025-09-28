@@ -96,6 +96,7 @@ namespace Bingoly.Services.Implementations
 
         public void CancelAllSounds()
         {
+            _synthesizer.SpeakAsyncCancelAll();
             _currentSoundCancellation?.Cancel();
         }
 
