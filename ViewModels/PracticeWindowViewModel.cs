@@ -346,7 +346,7 @@ namespace Bingoly.ViewModels
             }
             else
             {
-                ScoreChangeDisplay = $"{CalculatedScoreChange:+#.#;-#.#}%";
+                ScoreChangeDisplay = $"{CalculatedScoreChange:+0.#;-0.#}%";
             }
 
             await _practiceService.UpdateVocabularyStatsAsync(currentWord.VocabularyId, IsCorrect, Mode!, CalculatedScoreChange);
