@@ -292,6 +292,8 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void Continue()
         {
+            _voiceService.CancelAllSounds();
+
             if (DialogConfirm3 != null)
             {
                 return;

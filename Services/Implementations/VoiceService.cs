@@ -10,6 +10,7 @@ namespace Bingoly.Services.Implementations
         private readonly SoundPlayer _correctSoundPlayer;
         private readonly SoundPlayer _wrongSoundPlayer;
         private bool _disposed = false;
+        private CancellationTokenSource? _currentSoundCancellation;
 
         public VoiceService()
         {
@@ -63,14 +64,34 @@ namespace Bingoly.Services.Implementations
 
         public async void PlayCorrectSound(string wordtospeak)
         {
-            _correctSoundPlayer.Play();
-            await Task.Delay(350);
-            SpeakText(wordtospeak);
+            _currentSoundCancellation?.Cancel();
+            _currentSoundCancellation?.Dispose();
+            _currentSoundCancellation = new CancellationTokenSource();
+
+            try
+            {
+                _correctSoundPlayer.Play();
+                await Task.Delay(350, _currentSoundCancellation.Token);
+
+                if (!_currentSoundCancellation.Token.IsCancellationRequested)
+                {
+                    SpeakText(wordtospeak);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // Sound was cancelled, do nothing
+            }
         }
 
         public void PlayWrongSound()
         {
             _wrongSoundPlayer.Play();
+        }
+
+        public void CancelAllSounds()
+        {
+            _currentSoundCancellation?.Cancel();
         }
 
         public void Dispose()
@@ -81,6 +102,8 @@ namespace Bingoly.Services.Implementations
                 _synthesizer?.Dispose();
                 _correctSoundPlayer.Dispose();
                 _wrongSoundPlayer.Dispose();
+                _currentSoundCancellation?.Cancel();
+                _currentSoundCancellation?.Dispose();
                 _disposed = true;
             }
         }

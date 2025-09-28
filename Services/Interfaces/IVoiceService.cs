@@ -7,5 +7,6 @@
         void SetVoice(string voiceName);
         void PlayCorrectSound(string wordtospeak);
         void PlayWrongSound();
+        void CancelAllSounds();
     }
 }
