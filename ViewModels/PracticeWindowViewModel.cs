@@ -158,49 +158,93 @@ namespace Bingoly.ViewModels
                 return isCorrect ? 0 : -20;
             }
 
-            var baseScore = proficient < 80 ? 2.0 : 1.0;
+            var baseScore = (mode == "Yêu thích" || mode == "Thể loại" || mode == "Từ mới")
+                ? (proficient < 80 ? 1.0 : 0.5)
+                : (proficient < 80 ? 2.0 : 1.0);
 
-            var multiplier = proficient < 80
-                ? correctTracking switch
-                {
-                    >= 1 and <= 2 => 1.0,
-                    >= 3 and <= 4 => 1.2,
-                    >= 5 and <= 7 => 1.5,
-                    >= 8 and <= 10 => 1.8,
-                    > 10 => 2.0,
-                    _ => 1.0
-                }
-                : correctTracking switch
-                {
-                    >= 1 and <= 2 => 1.0,
-                    >= 3 and <= 4 => 1.1,
-                    >= 5 and <= 7 => 1.2,
-                    >= 8 and <= 10 => 1.3,
-                    > 10 => 1.4,
-                    _ => 1.0
-                };
+            var multiplier = (mode == "Yêu thích" || mode == "Thể loại" || mode == "Từ mới")
+                ? (proficient < 80
+                    ? correctTracking switch
+                    {
+                        >= 1 and <= 2 => 1.0,
+                        >= 3 and <= 4 => 1.1,
+                        >= 5 and <= 7 => 1.25,
+                        >= 8 and <= 10 => 1.4,
+                        > 10 => 1.5,
+                        _ => 1.0
+                    }
+                    : correctTracking switch
+                    {
+                        >= 1 and <= 2 => 1.0,
+                        >= 3 and <= 4 => 1.05,
+                        >= 5 and <= 7 => 1.1,
+                        >= 8 and <= 10 => 1.15,
+                        > 10 => 1.2,
+                        _ => 1.0
+                    })
+                : (proficient < 80
+                    ? correctTracking switch
+                    {
+                        >= 1 and <= 2 => 1.0,
+                        >= 3 and <= 4 => 1.2,
+                        >= 5 and <= 7 => 1.5,
+                        >= 8 and <= 10 => 1.8,
+                        > 10 => 2.0,
+                        _ => 1.0
+                    }
+                    : correctTracking switch
+                    {
+                        >= 1 and <= 2 => 1.0,
+                        >= 3 and <= 4 => 1.1,
+                        >= 5 and <= 7 => 1.2,
+                        >= 8 and <= 10 => 1.3,
+                        > 10 => 1.4,
+                        _ => 1.0
+                    });
 
-            var timeBonus = proficient < 80
-                ? completionTimeSeconds switch
-                {
-                    < 2 => 2.0,
-                    >= 2 and < 5 => 1.0,
-                    >= 5 and <= 10 => 0.0,
-                    > 10 => -1.0,
-                    _ => 0.0
-                }
-                : completionTimeSeconds switch
-                {
-                    < 2 => 1.0,
-                    >= 2 and < 5 => 0.5,
-                    >= 5 and <= 10 => 0.0,
-                    > 10 => -0.5,
-                    _ => 0.0
-                };
+            var timeBonus = (mode == "Yêu thích" || mode == "Thể loại" || mode == "Từ mới")
+                ? (proficient < 80
+                    ? completionTimeSeconds switch
+                    {
+                        < 2 => 1.0,
+                        >= 2 and < 5 => 0.5,
+                        >= 5 and <= 10 => 0.0,
+                        > 10 => -0.5,
+                        _ => 0.0
+                    }
+                    : completionTimeSeconds switch
+                    {
+                        < 2 => 0.5,
+                        >= 2 and < 5 => 0.25,
+                        >= 5 and <= 10 => 0.0,
+                        > 10 => -0.25,
+                        _ => 0.0
+                    })
+                : (proficient < 80
+                    ? completionTimeSeconds switch
+                    {
+                        < 2 => 2.0,
+                        >= 2 and < 5 => 1.0,
+                        >= 5 and <= 10 => 0.0,
+                        > 10 => -1.0,
+                        _ => 0.0
+                    }
+                    : completionTimeSeconds switch
+                    {
+                        < 2 => 1.0,
+                        >= 2 and < 5 => 0.5,
+                        >= 5 and <= 10 => 0.0,
+                        > 10 => -0.5,
+                        _ => 0.0
+                    });
 
             var totalScore = (baseScore + timeBonus) * multiplier;
 
-            return isCorrect ? totalScore : -totalScore * (proficient < 80 ? 2.0 : 2.5);
+            var penaltyMultiplier = (mode == "Yêu thích" || mode == "Thể loại" || mode == "Từ mới")
+                ? (proficient < 80 ? 1.0 : 1.25)
+                : (proficient < 80 ? 2.0 : 2.5);
+
+            return isCorrect ? totalScore : -totalScore * penaltyMultiplier;
         }
 
         public void ShuffleWords()
@@ -373,7 +417,7 @@ namespace Bingoly.ViewModels
                     await LoadWordsForAllMode();
                     break;
                 case "Yêu thích":
-                    // TODO: Load words for Yêu thích mode
+                    await LoadWordsForFavoriteMode();
                     break;
                 case "Thể loại":
                     // TODO: Load words for Thể loại mode
@@ -426,6 +470,13 @@ namespace Bingoly.ViewModels
             WordsinSession!.Clear();
             var proficientWords = await _practiceService.GetProficientWordsAsync(SelectedSlider);
             WordsinSession!.AddRange(proficientWords);
+        }
+
+        public async Task LoadWordsForFavoriteMode()
+        {
+            WordsinSession!.Clear();
+            var favoriteWords = await _practiceService.GetFavoriteWordsAsync();
+            WordsinSession!.AddRange(favoriteWords);
         }
 
         public void NewPracticeSession()

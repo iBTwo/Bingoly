@@ -72,6 +72,7 @@ namespace Bingoly.ViewModels
                     break;
                 case "Yêu thích":
                     _practiceWindowViewModel.ModeImage = "/Assets/Images/bookmark2.png";
+                    await _practiceWindowViewModel.LoadWordsForFavoriteMode();
                     break;
                 case "Thể loại":
                     _practiceWindowViewModel.ModeImage = "/Assets/Images/tag.png";
