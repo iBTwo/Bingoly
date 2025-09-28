@@ -20,6 +20,7 @@ namespace Bingoly.Services.Interfaces
         Task<IEnumerable<WordDTO>> Case6(int quantity);
         Task<IEnumerable<WordDTO>> GetProficientWordsAsync(int quantity);
         Task<IEnumerable<WordDTO>> GetFavoriteWordsAsync();
+        Task<IEnumerable<WordDTO>> GetNewWordsAsync();
         Task UpdateVocabularyStatsAsync(int vocabularyId, bool isCorrect, string mode, double scoreChange);
     }
 }
