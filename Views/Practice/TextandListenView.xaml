@@ -80,7 +80,7 @@
                 </Border>
 
                 <Border Style="{StaticResource 26}">
-                    <TextBlock Style="{StaticResource 25}" Text="{Binding CalculatedScoreChange, StringFormat='{}{0:+#.#;-#.#}%'}" />
+                    <TextBlock Style="{StaticResource 25}" Text="{Binding ScoreChangeDisplay}" />
                 </Border>
             </Grid>
             <Grid Grid.Row="3">

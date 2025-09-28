@@ -140,8 +140,10 @@ namespace Bingoly.ViewModels
 
         private DateTime? questionStartTime;
 
+        private double CalculatedScoreChange;
+
         [ObservableProperty]
-        private double calculatedScoreChange;
+        private string scoreChangeDisplay;
 
         [ObservableProperty]
         private int progressMaximum;
@@ -149,8 +151,13 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private bool isReviewingWrongWords;
 
-        private double CalculateScoreChange(double proficient, int correctTracking, bool isCorrect, double completionTimeSeconds)
+        private double CalculateScoreChange(double proficient, int correctTracking, bool isCorrect, double completionTimeSeconds, string mode)
         {
+            if (mode == "Thành thạo" && !IsReviewingWrongWords)
+            {
+                return isCorrect ? 0 : -20;
+            }
+
             var baseScore = proficient < 80 ? 2.0 : 1.0;
 
             var multiplier = proficient < 80
@@ -287,7 +294,16 @@ namespace Bingoly.ViewModels
             var totalAnswered = CorrectAnswers + IncorrectAnswers;
             Accuracy = totalAnswered > 0 ? (int)Math.Round((double)CorrectAnswers / totalAnswered * 100) : 100;
 
-            CalculatedScoreChange = CalculateScoreChange(currentWord.Proficient, currentWord.CorrectTracking, IsCorrect, completionTime.TotalSeconds);
+            CalculatedScoreChange = CalculateScoreChange(currentWord.Proficient, currentWord.CorrectTracking, IsCorrect, completionTime.TotalSeconds, Mode!);
+
+            if (Mode == "Thành thạo" && !IsReviewingWrongWords)
+            {
+                ScoreChangeDisplay = IsCorrect ? "Perfect" : $"{CalculatedScoreChange}%";
+            }
+            else
+            {
+                ScoreChangeDisplay = $"{CalculatedScoreChange:+#.#;-#.#}%";
+            }
 
             await _practiceService.UpdateVocabularyStatsAsync(currentWord.VocabularyId, IsCorrect, Mode!, CalculatedScoreChange);
 
@@ -363,7 +379,7 @@ namespace Bingoly.ViewModels
                     // TODO: Load words for Thể loại mode
                     break;
                 case "Thành thạo":
-                    // TODO: Load words for Thành thạo mode
+                    await LoadWordsForProficientMode();
                     break;
                 case "Từ mới":
                     // TODO: Load words for Từ mới mode
@@ -403,6 +419,13 @@ namespace Bingoly.ViewModels
             var remainingQuantity = SelectedSlider - WordsinSession!.Count;
             var case6 = await _practiceService.Case6(remainingQuantity);
             WordsinSession!.AddRange(case6);
+        }
+
+        public async Task LoadWordsForProficientMode()
+        {
+            WordsinSession!.Clear();
+            var proficientWords = await _practiceService.GetProficientWordsAsync(SelectedSlider);
+            WordsinSession!.AddRange(proficientWords);
         }
 
         public void NewPracticeSession()

@@ -78,6 +78,7 @@ namespace Bingoly.ViewModels
                     break;
                 case "Thành thạo":
                     _practiceWindowViewModel.ModeImage = "/Assets/Images/medal.png";
+                    await _practiceWindowViewModel.LoadWordsForProficientMode();
                     break;
                 case "Từ mới":
                     _practiceWindowViewModel.ModeImage = "/Assets/Images/plant-seedling.png";
