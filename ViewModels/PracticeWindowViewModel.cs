@@ -143,7 +143,7 @@ namespace Bingoly.ViewModels
         private double CalculatedScoreChange;
 
         [ObservableProperty]
-        private string scoreChangeDisplay;
+        private string? scoreChangeDisplay;
 
         [ObservableProperty]
         private int progressMaximum;
