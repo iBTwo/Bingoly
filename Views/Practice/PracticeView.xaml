@@ -4,6 +4,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Bingoly.Views"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:Bingoly.Views.Practice"
+             xmlns:vm="clr-namespace:Bingoly.ViewModels"
              d:DesignHeight="770"
              d:DesignWidth="1100"
              mc:Ignorable="d">
@@ -237,7 +239,14 @@
             </StackPanel>
         </Border>
 
-
+        <!--  Dialog Overlay  -->
+        <ContentControl Grid.RowSpan="3" Content="{Binding DialogListCategoryViewModel}">
+            <ContentControl.Resources>
+                <DataTemplate DataType="{x:Type vm:DialogListCategoryViewModel}">
+                    <views:DialogListCategoryView />
+                </DataTemplate>
+            </ContentControl.Resources>
+        </ContentControl>
 
     </Grid>
 </UserControl>

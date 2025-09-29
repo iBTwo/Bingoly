@@ -12,6 +12,7 @@ namespace Bingoly.ViewModels
         private readonly IVoiceService _voiceService;
         private readonly IPracticeService _practiceService;
         private readonly PracticeWindowViewModel _practiceWindowViewModel;
+        private readonly IShowDialogService _showDialogService;
 
         public ObservableCollection<string> AvailableVoices { get; }
 
@@ -32,6 +33,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? selectedPracticeType;
 
+        [ObservableProperty]
+        private DialogListCategoryViewModel? dialogListCategoryViewModel;
+
         public bool CanStartPractice
         {
             get
@@ -50,10 +54,11 @@ namespace Bingoly.ViewModels
             }
         }
 
-        public PracticeViewModel(IVoiceService voiceService, IPracticeService practiceService, PracticeWindowViewModel practiceWindowViewModel)
+        public PracticeViewModel(IVoiceService voiceService, IPracticeService practiceService, PracticeWindowViewModel practiceWindowViewModel, IShowDialogService showDialogService)
         {
             _voiceService = voiceService;
             _practiceService = practiceService;
+            _showDialogService = showDialogService;
 
             AvailableVoices = new ObservableCollection<string>(_voiceService.GetAvailableVoices());
 
@@ -151,6 +156,12 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void SelectPracticeMode(string mode)
         {
+            if (mode == "Thể loại")
+            {
+                DialogListCategoryViewModel = _showDialogService.ShowDialogListCategory();
+                return;
+            }
+
             SelectedPracticeMode = mode;
             OnPropertyChanged(nameof(CanStartPractice));
         }
