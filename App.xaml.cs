@@ -60,6 +60,7 @@ namespace Bingoly
             services.AddSingleton<IVoiceService, VoiceService>();
 
             services.AddSingleton<PracticeWindowViewModel>();
+            services.AddTransient<DialogListCategoryViewModel>();
         }
     }
 

@@ -10,5 +10,6 @@ namespace Bingoly.Services.Interfaces
         DialogOfCategoryViewModel ShowDialogCategory(Action<Category?> onClose);
         DialogConfirmViewModel ShowDialogConfirm(Action<int?> onClose);
         DialogConfirm2ViewModel ShowDialogConfirm2(Action<bool> onClose);
+        DialogListCategoryViewModel ShowDialogListCategory();
     }
 }
