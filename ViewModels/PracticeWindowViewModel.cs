@@ -240,11 +240,7 @@ namespace Bingoly.ViewModels
 
             var totalScore = (baseScore + timeBonus) * multiplier;
 
-            var penaltyMultiplier = (mode == "Yêu thích" || mode == "Thể loại" || mode == "Từ mới")
-                ? (proficient < 80 ? 1.0 : 1.25)
-                : (proficient < 80 ? 2.0 : 2.5);
-
-            return isCorrect ? totalScore : -totalScore * penaltyMultiplier;
+            return isCorrect ? totalScore : -totalScore * (proficient < 80 ? 2.0 : 2.5);
         }
 
         public void ShuffleWords()
