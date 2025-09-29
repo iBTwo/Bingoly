@@ -73,6 +73,7 @@
                     </TextBox.InputBindings>
                     <i:Interaction.Behaviors>
                         <behaviors:AutoFocusBehavior />
+                        <behaviors:ShowHintOnAltBehavior Command="{Binding ShowHintCommand}" />
                     </i:Interaction.Behaviors>
                 </TextBox>
                 <Border Style="{StaticResource 24}">
