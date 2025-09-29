@@ -1,7 +1,9 @@
 ﻿<Window x:Class="Bingoly.MainView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:behaviors="clr-namespace:Bingoly.Assets.Behaviors"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:views="clr-namespace:Bingoly.Views"
         xmlns:vm="clr-namespace:Bingoly.ViewModels"
@@ -20,6 +22,12 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Window.Resources>
+
+    <i:Interaction.Behaviors>
+        <behaviors:MinimizeOnF1Behavior />
+        <behaviors:ToggleFullscreenOnF2Behavior />
+        <behaviors:CenterOnF3Behavior />
+    </i:Interaction.Behaviors>
 
     <Border Style="{StaticResource 1}">
         <Grid Style="{StaticResource 2}">
