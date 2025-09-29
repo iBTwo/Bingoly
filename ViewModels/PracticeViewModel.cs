@@ -32,6 +32,24 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? selectedPracticeType;
 
+        public bool CanStartPractice
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(SelectedPracticeMode) || string.IsNullOrEmpty(SelectedPracticeType))
+                    return false;
+
+                return SelectedPracticeMode switch
+                {
+                    "Toàn bộ" => TotalVocabulary > 0,
+                    "Yêu thích" => TotalVocabularyFavorite > 0,
+                    "Thành thạo" => TotalVocabularyProficient > 0,
+                    "Từ mới" => TotalVocabularyNew > 0,
+                    _ => false
+                };
+            }
+        }
+
         public PracticeViewModel(IVoiceService voiceService, IPracticeService practiceService, PracticeWindowViewModel practiceWindowViewModel)
         {
             _voiceService = voiceService;
@@ -48,7 +66,7 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private async Task StartPractice()
         {
-            if (string.IsNullOrEmpty(SelectedPracticeMode) || string.IsNullOrEmpty(SelectedPracticeType))
+            if (!CanStartPractice)
             {
                 return;
             }
@@ -121,18 +139,21 @@ namespace Bingoly.ViewModels
             TotalCagegory = count.Categories;
             TotalVocabularyProficient = count.Proficient;
             TotalVocabularyNew = count.NewToday;
+            OnPropertyChanged(nameof(CanStartPractice));
         }
 
         [RelayCommand]
         private void SelectPracticeType(string type)
         {
             SelectedPracticeType = type;
+            OnPropertyChanged(nameof(CanStartPractice));
         }
 
         [RelayCommand]
         private void SelectPracticeMode(string mode)
         {
             SelectedPracticeMode = mode;
+            OnPropertyChanged(nameof(CanStartPractice));
         }
 
         [RelayCommand]
