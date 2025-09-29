@@ -22,8 +22,8 @@ namespace Bingoly.ViewModels
         public int TotalVocabularyProficient { get; set; }
         public int TotalVocabularyNew { get; set; }
 
-        public string SelectedVoice { get; set; }
-        private string? cacheVoice;
+        [ObservableProperty]
+        private string? selectedVoice;
         public int SelectedSlider { get; set; } = 20;
 
         [ObservableProperty]
@@ -58,7 +58,6 @@ namespace Bingoly.ViewModels
             AvailableVoices = new ObservableCollection<string>(_voiceService.GetAvailableVoices());
 
             SelectedVoice = AvailableVoices.FirstOrDefault()!;
-            cacheVoice = SelectedVoice;
 
             _practiceWindowViewModel = practiceWindowViewModel;
         }
@@ -156,14 +155,14 @@ namespace Bingoly.ViewModels
             OnPropertyChanged(nameof(CanStartPractice));
         }
 
+        partial void OnSelectedVoiceChanged(string? value)
+        {
+            _voiceService.SetVoice(value!);
+        }
+
         [RelayCommand]
         private void PreviewVoice()
         {
-            if (!string.Equals(cacheVoice, SelectedVoice, StringComparison.Ordinal))
-            {
-                _voiceService.SetVoice(SelectedVoice);
-                cacheVoice = SelectedVoice;
-            }
             _voiceService.SpeakText("Hello, this is a voice preview test. Nice too meet you");
         }
     }
