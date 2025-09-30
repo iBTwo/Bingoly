@@ -164,7 +164,14 @@
     <Style x:Key="10" TargetType="Border">
         <Setter Property="Width" Value="80" />
         <Setter Property="Height" Value="35" />
-        <Setter Property="Background" Value="#1DC3C3" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0.0" Color="#24E2E2" />
+                    <GradientStop Offset="1.0" Color="#0CA9A9" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
         <Setter Property="CornerRadius" Value="15" />
         <Setter Property="HorizontalAlignment" Value="Right" />
         <Setter Property="Cursor" Value="Hand" />
