@@ -158,7 +158,10 @@ namespace Bingoly.ViewModels
         {
             if (mode == "Thể loại")
             {
-                DialogListCategoryViewModel = _showDialogService.ShowDialogListCategory();
+                DialogListCategoryViewModel = _showDialogService.ShowDialogListCategory(() =>
+                {
+                    DialogListCategoryViewModel = null;
+                });
                 return;
             }
 
