@@ -17,10 +17,12 @@ namespace Bingoly.ViewModels
         public ObservableCollection<string> AvailableVoices { get; }
 
 
-        public int TotalVocabulary { get; set; }
+        [ObservableProperty]
+        private int totalVocabulary;
         public int TotalVocabularyFavorite { get; set; }
         public int TotalCagegory { get; set; }
-        public int TotalVocabularyProficient { get; set; }
+        [ObservableProperty]
+        private int totalVocabularyProficient;
         public int TotalVocabularyNew { get; set; }
 
         [ObservableProperty]
@@ -131,7 +133,16 @@ namespace Bingoly.ViewModels
 
             _practiceWindowViewModel.NewPracticeSession();
 
-            practiceWindow.Closed += (s, e) => mainWindow.Show();
+            practiceWindow.Closed += async (s, e) =>
+            {
+                mainWindow.Show();
+
+                // Refresh counts that can change during practice
+                var count = await _practiceService.GetPracticeStatisticsAsync();
+                TotalVocabulary = count.BelowProficient;
+                TotalVocabularyProficient = count.Proficient;
+                OnPropertyChanged(nameof(CanStartPractice));
+            };
             practiceWindow.Show();
         }
 

@@ -26,7 +26,8 @@ namespace Bingoly.ViewModels
         public string? Mode { get; set; }
         public string? TypeImage { get; set; }
         public string? Type { get; set; }
-        public int TotalQuestions { get; set; }
+        [ObservableProperty]
+        private int totalQuestions;
         public int SelectedSlider { get; set; }
         public int UniqueWordsCount { get; set; }
 
@@ -427,6 +428,13 @@ namespace Bingoly.ViewModels
                 case "Từ sai":
                     // TODO: Load words for Từ sai mode
                     break;
+            }
+
+            if (WordsinSession!.Count == 0)
+            {
+                StopTimer();
+                Application.Current.Windows.OfType<PracticeWindow>().FirstOrDefault()?.Close();
+                return;
             }
 
             NewPracticeSession();
