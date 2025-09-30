@@ -16,9 +16,45 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <!--  Overlay Background  -->
     <Grid Background="#B2000000">
+        <Border Style="{StaticResource 1}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
 
+                <!--  header  -->
+                <Border Grid.Row="0" Style="{StaticResource 2}">
+                    <DockPanel>
+                        <Image Style="{StaticResource 3}" />
+                        <TextBlock Style="{StaticResource 4}" />
+                        <Image Style="{StaticResource 5}">
+                            <Image.InputBindings>
+                                <MouseBinding Command="{Binding CloseDialogCommand}" MouseAction="LeftClick" />
+                            </Image.InputBindings>
+                        </Image>
+                    </DockPanel>
+                </Border>
 
+                <!--  main content  -->
+
+                <!--  footer  -->
+                <Border Grid.Row="2" Style="{StaticResource 6}">
+                    <TextBlock Style="{StaticResource 7}">
+                        <Run Text="Tổng:" />
+                        <Run FontWeight="SemiBold"
+                             Foreground="#5de4e4"
+                             Text="6" />
+                        <Run Text="thể loại •" />
+                        <Run FontWeight="SemiBold"
+                             Foreground="#5de4e4"
+                             Text="309" />
+                        <Run Text="từ vựng" />
+                    </TextBlock>
+                </Border>
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>
