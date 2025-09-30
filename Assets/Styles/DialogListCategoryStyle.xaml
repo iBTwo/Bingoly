@@ -180,6 +180,87 @@
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
+    <!--  12  -->
+    <Style x:Key="12" TargetType="ListView">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListViewItem">
+                                <Border Height="40"
+                                        Margin="0,5"
+                                        Background="#0F1E35"
+                                        BorderBrush="#1E3A5F"
+                                        BorderThickness="1.5"
+                                        CornerRadius="15">
+                                    <DockPanel>
+                                        <TextBlock Margin="20,0,0,0"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="16"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#FFFFFF"
+                                                   Text="Animal" />
+                                        <StackPanel Margin="0,0,14,0"
+                                                    HorizontalAlignment="Right"
+                                                    Orientation="Horizontal">
+                                            <!--  số lượng  -->
+                                            <Border Width="50"
+                                                    Height="27"
+                                                    Background="#265DE4E4"
+                                                    BorderBrush="#5DE4E4"
+                                                    BorderThickness="1.5"
+                                                    CornerRadius="14">
+                                                <TextBlock HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           FontSize="13"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="#5DE4E4"
+                                                           Text="16" />
+                                            </Border>
+
+                                            <!--  Luyện  -->
+                                            <Border Width="72"
+                                                    Height="27"
+                                                    Margin="10,0"
+                                                    Background="#2611D91E"
+                                                    BorderBrush="#11D91E"
+                                                    BorderThickness="1.5"
+                                                    CornerRadius="14"
+                                                    Cursor="Hand">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Image Width="15"
+                                                           Margin="7,0,2,0"
+                                                           RenderOptions.BitmapScalingMode="Fant"
+                                                           Source="/Assets/Images/check.png" />
+                                                    <TextBlock VerticalAlignment="Center"
+                                                               FontSize="14"
+                                                               FontWeight="Medium"
+                                                               Foreground="#1CD932"
+                                                               Text="Luyện" />
+                                                </StackPanel>
+                                            </Border>
+
+                                            <!--  detail  -->
+                                            <Image Width="27"
+                                                   Cursor="Hand"
+                                                   RenderOptions.BitmapScalingMode="Fant"
+                                                   Source="/Assets/Images/info.png" />
+
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 
 
 
