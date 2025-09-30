@@ -44,9 +44,9 @@ namespace Bingoly.Services.Implementations
             return new DialogConfirm2ViewModel(callback);
         }
 
-        public DialogListCategoryViewModel ShowDialogListCategory()
+        public DialogListCategoryViewModel ShowDialogListCategory(Action callBack)
         {
-            return new DialogListCategoryViewModel();
+            return new DialogListCategoryViewModel(callBack);
         }
     }
 }
