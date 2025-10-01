@@ -42,6 +42,8 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? selectedCategoryName;
 
+        private int _selectedCategoryVocabularyCount;
+
         public bool CanStartPractice
         {
             get
@@ -55,6 +57,7 @@ namespace Bingoly.ViewModels
                     "Yêu thích" => TotalVocabularyFavorite > 0,
                     "Thành thạo" => TotalVocabularyProficient > 0,
                     "Từ mới" => TotalVocabularyNew > 0,
+                    "Thể loại" => _selectedCategoryVocabularyCount > 0,
                     _ => false
                 };
             }
@@ -186,6 +189,9 @@ namespace Bingoly.ViewModels
                     if (category != null)
                     {
                         SelectedCategoryName = category.CategoryName;
+                        _selectedCategoryVocabularyCount = category.TotalVocabulary;
+                        SelectedPracticeMode = mode;
+                        OnPropertyChanged(nameof(CanStartPractice));
                     }
                     DialogListCategoryViewModel = null;
                 });
