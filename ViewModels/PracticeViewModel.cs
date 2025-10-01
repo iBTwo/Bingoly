@@ -39,6 +39,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private DialogListCategoryViewModel? dialogListCategoryViewModel;
 
+        [ObservableProperty]
+        private string? selectedCategoryName;
+
         public bool CanStartPractice
         {
             get
@@ -178,8 +181,12 @@ namespace Bingoly.ViewModels
         {
             if (mode == "Thể loại")
             {
-                DialogListCategoryViewModel = _showDialogService.ShowDialogListCategory(() =>
+                DialogListCategoryViewModel = _showDialogService.ShowDialogListCategory((category) =>
                 {
+                    if (category != null)
+                    {
+                        SelectedCategoryName = category.CategoryName;
+                    }
                     DialogListCategoryViewModel = null;
                 });
                 DialogListCategoryViewModel.TotalCagegory = TotalCagegory;

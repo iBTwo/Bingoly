@@ -9,7 +9,7 @@ namespace Bingoly.ViewModels
     public partial class DialogListCategoryViewModel : ObservableObject
     {
         private readonly ICategoryService _categoryService;
-        private Action _callback;
+        private Action<Category?> _callback;
 
         [ObservableProperty]
         private int totalCagegory;
@@ -19,7 +19,7 @@ namespace Bingoly.ViewModels
 
         public ObservableCollection<Category> Categories { get; } = new();
 
-        public DialogListCategoryViewModel(Action callback, ICategoryService categoryService)
+        public DialogListCategoryViewModel(Action<Category?> callback, ICategoryService categoryService)
         {
             _categoryService = categoryService;
             _callback = callback;
@@ -27,9 +27,9 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private void Selected()
+        private void Selected(Category category)
         {
-
+            _callback?.Invoke(category);
         }
 
         private async Task LoadCategoriesAsync()
@@ -44,7 +44,7 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void CloseDialog()
         {
-            _callback.Invoke();
+            _callback.Invoke(null);
             _callback = null!;
         }
     }
