@@ -1011,6 +1011,14 @@
         <Setter Property="Height" Value="25" />
     </Style>
 
+    <!--  39  -->
+    <Style x:Key="39"
+           BasedOn="{StaticResource 8}"
+           TargetType="TextBlock">
+        <Setter Property="Margin" Value="0,2,20,2" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
 
 
 
