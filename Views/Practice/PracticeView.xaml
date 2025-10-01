@@ -82,7 +82,11 @@
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Luyện tập theo chủ đề đã chọn" />
                         <Rectangle Style="{StaticResource 31}" />
-                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalCagegory}" />
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource 8}" Text="{Binding TotalCagegory}" />
+                            <TextBlock Style="{StaticResource 39}" Text="{Binding SelectedCategoryName}" />
+                        </DockPanel>
+
                     </StackPanel>
                 </Border>
             </StackPanel>
