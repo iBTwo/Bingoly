@@ -155,7 +155,7 @@ namespace Bingoly.ViewModels
 
         private double CalculateScoreChange(double proficient, int correctTracking, bool isCorrect, double completionTimeSeconds, string mode)
         {
-            if (mode == "Thành thạo" && !IsReviewingWrongWords)
+            if (proficient == 100 && !IsReviewingWrongWords)
             {
                 return isCorrect ? 0 : -20;
             }
@@ -338,7 +338,7 @@ namespace Bingoly.ViewModels
 
             CalculatedScoreChange = CalculateScoreChange(currentWord.Proficient, currentWord.CorrectTracking, IsCorrect, completionTime.TotalSeconds, Mode!);
 
-            if (Mode == "Thành thạo" && !IsReviewingWrongWords)
+            if (currentWord.Proficient == 100 && !IsReviewingWrongWords)
             {
                 ScoreChangeDisplay = IsCorrect ? "Perfect" : $"{CalculatedScoreChange}%";
             }
