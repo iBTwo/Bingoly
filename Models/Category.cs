@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Bingoly.Models
 {
@@ -12,6 +13,8 @@ namespace Bingoly.Models
         [Required]
         [MaxLength(50)]
         public required string CategoryName { get; set; }
+        [NotMapped]
+        public int TotalVocabulary { get; set; }
 
         public ICollection<Vocabulary>? Vocabularies { get; set; }
     }

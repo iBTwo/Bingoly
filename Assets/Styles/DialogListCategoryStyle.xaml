@@ -189,6 +189,7 @@
 
     <!--  12  -->
     <Style x:Key="12" TargetType="ListView">
+        <Setter Property="ItemsSource" Value="{Binding Categories}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
@@ -247,7 +248,7 @@
                                                    FontSize="16"
                                                    FontWeight="SemiBold"
                                                    Foreground="#FFFFFF"
-                                                   Text="Animal" />
+                                                   Text="{Binding CategoryName}" />
                                         <StackPanel Margin="0,0,14,0"
                                                     HorizontalAlignment="Right"
                                                     Orientation="Horizontal">
@@ -263,7 +264,7 @@
                                                            FontSize="13"
                                                            FontWeight="SemiBold"
                                                            Foreground="#5DE4E4"
-                                                           Text="16" />
+                                                           Text="{Binding TotalVocabulary}" />
                                             </Border>
 
                                             <!--  Luyện  -->
