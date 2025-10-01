@@ -76,11 +76,5 @@ namespace Bingoly.Services.Implementations
             return await context.Categories.AsNoTracking().Where(xuanly => xuanly.CategoryId == categoryId).Select(c => c.CategoryName).FirstOrDefaultAsync();
         }
 
-        public async Task<int> GetVocabulariesWithCategoryCountAsync()
-        {
-            using var context = _contextFactory.CreateDbContext();
-            return await context.Vocabularies.AsNoTracking().Where(v => v.CategoryId != null).CountAsync();
-        }
-
     }
 }
