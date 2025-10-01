@@ -52,13 +52,7 @@
                         </Border>
                     </DockPanel>
 
-                    <ListView Grid.Row="1" Style="{StaticResource 12}">
-                        <ListViewItem />
-                        <ListViewItem />
-                        <ListViewItem />
-                        <ListViewItem />
-                        <ListViewItem />
-                    </ListView>
+                    <ListView Grid.Row="1" Style="{StaticResource 12}" />
 
                 </Grid>
 
