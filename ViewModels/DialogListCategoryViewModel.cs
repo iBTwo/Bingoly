@@ -26,6 +26,12 @@ namespace Bingoly.ViewModels
             _ = LoadCategoriesAsync();
         }
 
+        [RelayCommand]
+        private void Selected()
+        {
+
+        }
+
         private async Task LoadCategoriesAsync()
         {
             var categories = await _categoryService.GetAllCategoriesWithVocabularyCountAsync();
