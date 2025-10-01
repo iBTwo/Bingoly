@@ -303,7 +303,9 @@
                                                                Text="Luyện" />
                                                 </StackPanel>
                                                 <Border.InputBindings>
-                                                    <MouseBinding Command="{Binding DataContext.SelectedCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" MouseAction="LeftClick" />
+                                                    <MouseBinding Command="{Binding DataContext.SelectedCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                  CommandParameter="{Binding}"
+                                                                  MouseAction="LeftClick" />
                                                 </Border.InputBindings>
                                             </Border>
 
