@@ -8,5 +8,6 @@ namespace Bingoly.Services.Interfaces
         Task<bool?> UpdateFavoriteAsync(int vocabularyId, bool isFavorite);
         Task<VocabularyItemDetailDTO?> GetVocabularyByIdAsync(int vocabularyId);
         Task<int> DeleteVocabularyById(int vocabularyId);
+        Task<int> GetVocabulariesWithCategoryCountAsync();
     }
 }

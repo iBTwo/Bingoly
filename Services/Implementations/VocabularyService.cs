@@ -170,5 +170,11 @@ namespace Bingoly.Services.Implementations
                 return -1;
             }
         }
+
+        public async Task<int> GetVocabulariesWithCategoryCountAsync()
+        {
+            using var context = _contextFactory.CreateDbContext();
+            return await context.Vocabularies.AsNoTracking().Where(v => v.CategoryId != null).CountAsync();
+        }
     }
 }
