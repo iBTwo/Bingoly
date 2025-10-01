@@ -1,10 +1,14 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Bingoly.Models;
+using Bingoly.Services.Interfaces;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.Collections.ObjectModel;
 
 namespace Bingoly.ViewModels
 {
     public partial class DialogListCategoryViewModel : ObservableObject
     {
+        private readonly ICategoryService _categoryService;
         private Action _callback;
 
         [ObservableProperty]
@@ -13,9 +17,22 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private int totalVocabulariesWithCategory;
 
-        public DialogListCategoryViewModel(Action callback)
+        public ObservableCollection<Category> Categories { get; } = new();
+
+        public DialogListCategoryViewModel(Action callback, ICategoryService categoryService)
         {
+            _categoryService = categoryService;
             _callback = callback;
+            _ = LoadCategoriesAsync();
+        }
+
+        private async Task LoadCategoriesAsync()
+        {
+            var categories = await _categoryService.GetAllCategoriesWithVocabularyCountAsync();
+            foreach (var category in categories)
+            {
+                Categories.Add(category);
+            }
         }
 
         [RelayCommand]
