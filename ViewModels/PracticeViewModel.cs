@@ -13,6 +13,7 @@ namespace Bingoly.ViewModels
         private readonly IPracticeService _practiceService;
         private readonly PracticeWindowViewModel _practiceWindowViewModel;
         private readonly IShowDialogService _showDialogService;
+        private readonly IVocabularyService _vocabularyService;
 
         public ObservableCollection<string> AvailableVoices { get; }
 
@@ -56,11 +57,19 @@ namespace Bingoly.ViewModels
             }
         }
 
-        public PracticeViewModel(IVoiceService voiceService, IPracticeService practiceService, PracticeWindowViewModel practiceWindowViewModel, IShowDialogService showDialogService)
+        public PracticeViewModel
+        (
+            IVoiceService voiceService,
+            IPracticeService practiceService,
+            PracticeWindowViewModel practiceWindowViewModel,
+            IShowDialogService showDialogService,
+            IVocabularyService vocabularyService
+        )
         {
             _voiceService = voiceService;
             _practiceService = practiceService;
             _showDialogService = showDialogService;
+            _vocabularyService = vocabularyService;
 
             AvailableVoices = new ObservableCollection<string>(_voiceService.GetAvailableVoices());
 
@@ -165,7 +174,7 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private void SelectPracticeMode(string mode)
+        private async Task SelectPracticeMode(string mode)
         {
             if (mode == "Thể loại")
             {
@@ -173,6 +182,8 @@ namespace Bingoly.ViewModels
                 {
                     DialogListCategoryViewModel = null;
                 });
+                DialogListCategoryViewModel.TotalCagegory = TotalCagegory;
+                DialogListCategoryViewModel.TotalVocabulariesWithCategory = await _vocabularyService.GetVocabulariesWithCategoryCountAsync();
                 return;
             }
 

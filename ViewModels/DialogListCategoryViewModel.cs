@@ -7,6 +7,12 @@ namespace Bingoly.ViewModels
     {
         private Action _callback;
 
+        [ObservableProperty]
+        private int totalCagegory;
+
+        [ObservableProperty]
+        private int totalVocabulariesWithCategory;
+
         public DialogListCategoryViewModel(Action callback)
         {
             _callback = callback;

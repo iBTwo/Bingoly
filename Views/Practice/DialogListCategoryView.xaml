@@ -45,13 +45,20 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <DockPanel>
+                    <DockPanel Grid.Row="0" Margin="0,0,0,15">
                         <TextBox Style="{StaticResource 9}" />
                         <Border Style="{StaticResource 10}">
                             <TextBlock Style="{StaticResource 11}" />
                         </Border>
                     </DockPanel>
 
+                    <ListView Grid.Row="1" Style="{StaticResource 12}">
+                        <ListViewItem />
+                        <ListViewItem />
+                        <ListViewItem />
+                        <ListViewItem />
+                        <ListViewItem />
+                    </ListView>
 
                 </Grid>
 
@@ -61,11 +68,11 @@
                         <Run Text="Tổng:" />
                         <Run FontWeight="SemiBold"
                              Foreground="#00FFEA"
-                             Text="6" />
+                             Text="{Binding TotalCagegory}" />
                         <Run Text="thể loại •" />
                         <Run FontWeight="SemiBold"
                              Foreground="#00FFEA"
-                             Text="309" />
+                             Text="{Binding TotalVocabulariesWithCategory}" />
                         <Run Text="từ vựng" />
                     </TextBlock>
                 </Border>
