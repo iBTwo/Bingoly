@@ -29,6 +29,7 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private int totalQuestions;
         public int SelectedSlider { get; set; }
+        public int SelectedCategoryId { get; set; }
         public int UniqueWordsCount { get; set; }
 
         [ObservableProperty]
@@ -417,7 +418,7 @@ namespace Bingoly.ViewModels
                     await LoadWordsForFavoriteMode();
                     break;
                 case "Thể loại":
-                    // TODO: Load words for Thể loại mode
+                    await LoadWordsForCategoryMode();
                     break;
                 case "Thành thạo":
                     await LoadWordsForProficientMode();
@@ -488,6 +489,13 @@ namespace Bingoly.ViewModels
             WordsinSession!.Clear();
             var newWords = await _practiceService.GetNewWordsAsync();
             WordsinSession!.AddRange(newWords);
+        }
+
+        public async Task LoadWordsForCategoryMode()
+        {
+            WordsinSession!.Clear();
+            var categoryWords = await _practiceService.GetCategoryWordsAsync(SelectedCategoryId);
+            WordsinSession!.AddRange(categoryWords);
         }
 
         public void NewPracticeSession()

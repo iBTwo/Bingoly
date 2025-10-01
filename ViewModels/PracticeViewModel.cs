@@ -115,6 +115,7 @@ namespace Bingoly.ViewModels
                     break;
                 case "Thể loại":
                     _practiceWindowViewModel.ModeImage = "/Assets/Images/tag.png";
+                    await _practiceWindowViewModel.LoadWordsForCategoryMode();
                     break;
                 case "Thành thạo":
                     _practiceWindowViewModel.ModeImage = "/Assets/Images/medal.png";
@@ -189,6 +190,7 @@ namespace Bingoly.ViewModels
                     if (category != null)
                     {
                         SelectedCategoryName = category.CategoryName;
+                        _practiceWindowViewModel.SelectedCategoryId = category.CategoryId;
                         _selectedCategoryVocabularyCount = category.TotalVocabulary;
                         SelectedPracticeMode = mode;
                         OnPropertyChanged(nameof(CanStartPractice));
