@@ -31,6 +31,9 @@ namespace Bingoly.ViewModels
 
         public Category? SelectedCategory { get; set; }
 
+        [ObservableProperty]
+        private string titleCategory = "Chỉnh sửa thể loại";
+
         public DialogListCategoryViewModel(Action<Category?> callback, ICategoryService categoryService)
         {
             _categoryService = categoryService;
@@ -41,6 +44,7 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void Delete()
         {
+            TitleCategory = "Xác nhận xóa";
             CurrentView = new CategoryDeleteView();
         }
 
@@ -54,6 +58,7 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void Default()
         {
+            TitleCategory = "Chỉnh sửa thể loại";
             CurrentView = new CategoryDefault();
         }
 

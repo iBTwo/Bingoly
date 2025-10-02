@@ -21,7 +21,7 @@
             <StackPanel>
                 <Border Style="{StaticResource 2}">
                     <DockPanel>
-                        <TextBlock Style="{StaticResource 3}" Text="Chỉnh sửa thể loại" />
+                        <TextBlock Style="{StaticResource 3}" Text="{Binding TitleCategory}" />
                         <Image Style="{StaticResource 4}">
                             <Image.InputBindings>
                                 <MouseBinding Command="{Binding CloseDiaLog2Command}" MouseAction="LeftClick" />

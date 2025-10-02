@@ -214,5 +214,59 @@
         </Setter>
     </Style>
 
+    <!--  13  -->
+    <Style x:Key="13" TargetType="TextBlock">
+        <Setter Property="Margin" Value="0,10,0,3" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+    <!--  14  -->
+    <Style x:Key="14" TargetType="TextBlock">
+        <Setter Property="Margin" Value="0,3,0,7" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="#22D1E6" />
+    </Style>
+
+    <!--  15  -->
+    <Style x:Key="15" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="#B8C5D6" />
+        <Setter Property="FontWeight" Value="Regular" />
+    </Style>
+
+    <!--  16  -->
+    <Style x:Key="16"
+           BasedOn="{StaticResource 12}"
+           TargetType="Border">
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0.0" Color="#A41A1D" />
+                    <GradientStop Offset="1.0" Color="#A21619" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  17  -->
+    <Style x:Key="17" TargetType="Image">
+        <Setter Property="Source" Value="/Assets/Images/delete (1).png" />
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+    </Style>
+
+    <!--  18  -->
+    <Style x:Key="18" TargetType="Image">
+        <Setter Property="Source" Value="/Assets/Images/edit (1).png" />
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+    </Style>
+
 
 </ResourceDictionary>

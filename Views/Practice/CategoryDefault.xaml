@@ -21,14 +21,21 @@
         <TextBox Style="{StaticResource 6}" Text="{Binding SelectedCategory.CategoryName}" />
         <DockPanel Margin="20">
             <Border Style="{StaticResource 7}">
-                <TextBlock Style="{StaticResource 8}" Text="Xóa thể loại" />
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <Image Style="{StaticResource 17}" />
+                    <TextBlock Style="{StaticResource 8}" Text="Xóa thể loại" />
+                </StackPanel>
+
                 <Border.InputBindings>
                     <MouseBinding Command="{Binding DeleteCommand}" MouseAction="LeftClick" />
                 </Border.InputBindings>
             </Border>
 
             <Border Style="{StaticResource 9}">
-                <TextBlock Style="{StaticResource 8}" Text="Chỉnh sửa" />
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <Image Style="{StaticResource 18}" />
+                    <TextBlock Style="{StaticResource 8}" Text="Chỉnh sửa" />
+                </StackPanel>
                 <Border.InputBindings>
                     <MouseBinding Command="{Binding EditCommand}" MouseAction="LeftClick" />
                 </Border.InputBindings>
