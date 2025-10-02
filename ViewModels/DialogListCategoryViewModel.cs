@@ -22,9 +22,14 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private object? dialogConfirmView4;
 
+        [ObservableProperty]
+        private object? currentView;
+
         public string? SearchText { get; set; }
 
         public ObservableCollection<Category> Categories { get; } = new();
+
+        public Category? SelectedCategory { get; set; }
 
         public DialogListCategoryViewModel(Action<Category?> callback, ICategoryService categoryService)
         {
@@ -40,9 +45,11 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private void Option()
+        private void Option(Category category)
         {
             DialogConfirmView4 = new DialogConfirmView4();
+            SelectedCategory = category;
+            CurrentView = new CategoryEditView();
         }
 
         [RelayCommand]

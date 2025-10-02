@@ -407,7 +407,9 @@
                                                    RenderOptions.BitmapScalingMode="Fant"
                                                    Source="/Assets/Images/info.png">
                                                 <Image.InputBindings>
-                                                    <MouseBinding Command="{Binding DataContext.OptionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" MouseAction="LeftClick" />
+                                                    <MouseBinding Command="{Binding DataContext.OptionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                  CommandParameter="{Binding}"
+                                                                  MouseAction="LeftClick" />
                                                 </Image.InputBindings>
                                             </Image>
 
