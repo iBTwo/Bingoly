@@ -22,9 +22,12 @@
                 <Border Style="{StaticResource 2}">
                     <DockPanel>
                         <TextBlock Style="{StaticResource 3}" Text="Chỉnh sửa thể loại" />
-                        <Image Style="{StaticResource 4}" />
+                        <Image Style="{StaticResource 4}">
+                            <Image.InputBindings>
+                                <MouseBinding Command="{Binding CloseDiaLog2Command}" MouseAction="LeftClick" />
+                            </Image.InputBindings>
+                        </Image>
                     </DockPanel>
-
                 </Border>
 
             </StackPanel>

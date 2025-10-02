@@ -34,6 +34,12 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
+        private void CloseDiaLog2()
+        {
+            DialogConfirmView4 = null;
+        }
+
+        [RelayCommand]
         private void Option()
         {
             DialogConfirmView4 = new DialogConfirmView4();
