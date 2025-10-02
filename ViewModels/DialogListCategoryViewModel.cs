@@ -10,12 +10,15 @@ namespace Bingoly.ViewModels
     {
         private readonly ICategoryService _categoryService;
         private Action<Category?> _callback;
+        private List<Category> _allCategories = new();
 
         [ObservableProperty]
         private int totalCagegory;
 
         [ObservableProperty]
         private int totalVocabulariesWithCategory;
+
+        public string? SearchText { get; set; }
 
         public ObservableCollection<Category> Categories { get; } = new();
 
@@ -35,7 +38,24 @@ namespace Bingoly.ViewModels
         private async Task LoadCategoriesAsync()
         {
             var categories = await _categoryService.GetAllCategoriesWithVocabularyCountAsync();
-            foreach (var category in categories)
+            _allCategories = categories.ToList();
+
+            foreach (var category in _allCategories)
+            {
+                Categories.Add(category);
+            }
+        }
+
+        [RelayCommand]
+        private void Search()
+        {
+            Categories.Clear();
+
+            var filtered = string.IsNullOrWhiteSpace(SearchText)
+                ? _allCategories
+                : _allCategories.Where(c => c.CategoryName.IndexOf(SearchText, StringComparison.OrdinalIgnoreCase) >= 0);
+
+            foreach (var category in filtered)
             {
                 Categories.Add(category);
             }
