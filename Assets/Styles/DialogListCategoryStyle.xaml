@@ -249,14 +249,18 @@
                                          To="1.08"
                                          Duration="0:0:0.2">
                             <DoubleAnimation.EasingFunction>
-                                <ElasticEase EasingMode="EaseOut" Oscillations="1" Springiness="3" />
+                                <ElasticEase EasingMode="EaseOut"
+                                             Oscillations="1"
+                                             Springiness="3" />
                             </DoubleAnimation.EasingFunction>
                         </DoubleAnimation>
                         <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
                                          To="1.08"
                                          Duration="0:0:0.2">
                             <DoubleAnimation.EasingFunction>
-                                <ElasticEase EasingMode="EaseOut" Oscillations="1" Springiness="3" />
+                                <ElasticEase EasingMode="EaseOut"
+                                             Oscillations="1"
+                                             Springiness="3" />
                             </DoubleAnimation.EasingFunction>
                         </DoubleAnimation>
                     </Storyboard>
@@ -401,7 +405,11 @@
                                             <Image Width="27"
                                                    Cursor="Hand"
                                                    RenderOptions.BitmapScalingMode="Fant"
-                                                   Source="/Assets/Images/info.png" />
+                                                   Source="/Assets/Images/info.png">
+                                                <Image.InputBindings>
+                                                    <MouseBinding Command="{Binding DataContext.OptionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" MouseAction="LeftClick" />
+                                                </Image.InputBindings>
+                                            </Image>
 
                                         </StackPanel>
                                     </DockPanel>
