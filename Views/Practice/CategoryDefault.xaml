@@ -22,10 +22,16 @@
         <DockPanel Margin="20">
             <Border Style="{StaticResource 7}">
                 <TextBlock Style="{StaticResource 8}" Text="Xóa thể loại" />
+                <Border.InputBindings>
+                    <MouseBinding Command="{Binding DeleteCommand}" MouseAction="LeftClick" />
+                </Border.InputBindings>
             </Border>
 
             <Border Style="{StaticResource 9}">
                 <TextBlock Style="{StaticResource 8}" Text="Chỉnh sửa" />
+                <Border.InputBindings>
+                    <MouseBinding Command="{Binding EditCommand}" MouseAction="LeftClick" />
+                </Border.InputBindings>
             </Border>
         </DockPanel>
     </StackPanel>
