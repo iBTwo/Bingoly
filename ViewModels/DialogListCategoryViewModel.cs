@@ -49,7 +49,7 @@ namespace Bingoly.ViewModels
         {
             DialogConfirmView4 = new DialogConfirmView4();
             SelectedCategory = category;
-            CurrentView = new CategoryEditView();
+            CurrentView = new CategoryDefault();
         }
 
         [RelayCommand]
