@@ -1,5 +1,6 @@
 ﻿using Bingoly.Models;
 using Bingoly.Services.Interfaces;
+using Bingoly.Views.Practice;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
@@ -18,6 +19,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private int totalVocabulariesWithCategory;
 
+        [ObservableProperty]
+        private object? dialogConfirmView4;
+
         public string? SearchText { get; set; }
 
         public ObservableCollection<Category> Categories { get; } = new();
@@ -27,6 +31,12 @@ namespace Bingoly.ViewModels
             _categoryService = categoryService;
             _callback = callback;
             _ = LoadCategoriesAsync();
+        }
+
+        [RelayCommand]
+        private void Option()
+        {
+            DialogConfirmView4 = new DialogConfirmView4();
         }
 
         [RelayCommand]

@@ -80,5 +80,7 @@
                 </Border>
             </Grid>
         </Border>
+
+        <ContentControl Content="{Binding DialogConfirmView4}" />
     </Grid>
 </UserControl>
