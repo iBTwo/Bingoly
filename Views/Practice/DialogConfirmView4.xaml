@@ -29,7 +29,7 @@
                         </Image>
                     </DockPanel>
                 </Border>
-
+                <ContentControl Content="{Binding CurrentView}" />
             </StackPanel>
         </Border>
 
