@@ -162,4 +162,57 @@
         <Setter Property="Cursor" Value="Hand" />
     </Style>
 
+    <!--  10  -->
+    <Style x:Key="10" TargetType="TextBox">
+        <Setter Property="Margin" Value="20,10" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="CaretBrush" Value="White" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Border"
+                            BorderBrush="#0080FF"
+                            BorderThickness="2"
+                            CornerRadius="10">
+                        <ScrollViewer x:Name="PART_ContentHost" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  11  -->
+    <Style x:Key="11"
+           BasedOn="{StaticResource 9}"
+           TargetType="Border">
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0.0" Color="#566277" />
+                    <GradientStop Offset="1.0" Color="#465368" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  12  -->
+    <Style x:Key="12"
+           BasedOn="{StaticResource 9}"
+           TargetType="Border">
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Offset="0.0" Color="#26BABA" />
+                    <GradientStop Offset="1.0" Color="#14A9A9" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
 </ResourceDictionary>

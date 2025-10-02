@@ -39,6 +39,25 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
+        private void Delete()
+        {
+            CurrentView = new CategoryDeleteView();
+        }
+
+
+        [RelayCommand]
+        private void Edit()
+        {
+            CurrentView = new CategoryEditView();
+        }
+
+        [RelayCommand]
+        private void Default()
+        {
+            CurrentView = new CategoryDefault();
+        }
+
+        [RelayCommand]
         private void CloseDiaLog2()
         {
             DialogConfirmView4 = null;
