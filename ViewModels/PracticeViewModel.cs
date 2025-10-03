@@ -216,5 +216,10 @@ namespace Bingoly.ViewModels
         {
             _voiceService.SpeakText("Hello, this is a voice preview test. Nice too meet you");
         }
+
+        public void OnNavigatedFrom()
+        {
+            DialogListCategoryViewModel = null;
+        }
     }
 }

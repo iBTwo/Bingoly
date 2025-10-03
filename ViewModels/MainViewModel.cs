@@ -34,6 +34,10 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void VocabularyView()
         {
+            if (CurrentViewModel is PracticeViewModel practiceClean)
+            {
+                practiceClean.OnNavigatedFrom();
+            }
             CurrentViewModel = _vocabularyViewModel;
             SelectedMenu = MenuType.VocabularyView.ToString();
         }
@@ -56,6 +60,10 @@ namespace Bingoly.ViewModels
             if (CurrentViewModel is VocabularyViewModel clean)
             {
                 clean.OnNavigatedFrom();
+            }
+            if (CurrentViewModel is PracticeViewModel practiceClean)
+            {
+                practiceClean.OnNavigatedFrom();
             }
             CurrentViewModel = _statisticsViewModel;
             SelectedMenu = MenuType.StatisticsView.ToString();
