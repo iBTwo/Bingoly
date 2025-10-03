@@ -130,6 +130,7 @@ namespace Bingoly.ViewModels
         private void CloseDiaLog2()
         {
             DialogConfirmView4 = null;
+            Error = null;
         }
 
         [RelayCommand]
@@ -175,6 +176,13 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void CloseDialog()
         {
+            if (DialogConfirmView4 != null)
+            {
+                DialogConfirmView4 = null;
+                Error = null;
+                return;
+            }
+
             _callback.Invoke(null);
             _callback = null!;
         }
