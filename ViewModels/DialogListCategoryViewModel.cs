@@ -42,6 +42,12 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
+        private void UpdateCategory(int categoryId)
+        {
+            System.Diagnostics.Debug.WriteLine($"category ID: {categoryId}");
+        }
+
+        [RelayCommand]
         private void Delete()
         {
             TitleCategory = "Xác nhận xóa";
