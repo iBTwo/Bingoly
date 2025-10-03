@@ -151,6 +151,9 @@
                         <ScrollViewer x:Name="PART_ContentHost" />
                     </Border>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Border" Property="BorderBrush" Value="#138DE4" />
+                        </Trigger>
                         <DataTrigger Binding="{Binding IsEditMode}" Value="false">
                             <Setter TargetName="Border" Property="Background" Value="#cc354862" />
                         </DataTrigger>
