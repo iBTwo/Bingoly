@@ -96,8 +96,30 @@ namespace Bingoly.Migrations
 
                     b.HasIndex("CategoryId");
 
+                    b.HasIndex("CorrectCount");
+
+                    b.HasIndex("CorrectTracking");
+
+                    b.HasIndex("CreatedDate");
+
                     b.HasIndex("EnglishWord")
                         .IsUnique();
+
+                    b.HasIndex("IsFavorite");
+
+                    b.HasIndex("LastStudiedDate");
+
+                    b.HasIndex("Proficient");
+
+                    b.HasIndex("WrongCount");
+
+                    b.HasIndex("CreatedDate", "CorrectTracking");
+
+                    b.HasIndex("Proficient", "CorrectTracking");
+
+                    b.HasIndex("Proficient", "CreatedDate");
+
+                    b.HasIndex("LastStudiedDate", "CorrectTracking", "Proficient");
 
                     b.ToTable("Vocabularies");
                 });
@@ -106,7 +128,8 @@ namespace Bingoly.Migrations
                 {
                     b.HasOne("Bingoly.Models.Category", "Category")
                         .WithMany("Vocabularies")
-                        .HasForeignKey("CategoryId");
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Category");
                 });

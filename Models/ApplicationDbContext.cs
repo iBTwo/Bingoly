@@ -25,6 +25,14 @@ namespace Bingoly.Models
         public DbSet<Category> Categories { get; set; }
         public DbSet<Vocabulary> Vocabularies { get; set; }
 
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Vocabulary>()
+                .HasOne(v => v.Category)
+                .WithMany(c => c.Vocabularies)
+                .HasForeignKey(v => v.CategoryId)
+                .OnDelete(DeleteBehavior.SetNull);
+        }
 
     }
 }
