@@ -92,5 +92,13 @@ namespace Bingoly.Services.Implementations
             return categories;
         }
 
+        public async Task UpdateCategoryNameAsync(int categoryId, string categoryName)
+        {
+            using var context = _contextFactory.CreateDbContext();
+            var category = await context.Categories.FirstOrDefaultAsync(c => c.CategoryId == categoryId);
+            category!.CategoryName = categoryName;
+            await context.SaveChangesAsync();
+        }
+
     }
 }
