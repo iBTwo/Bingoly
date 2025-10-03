@@ -143,8 +143,8 @@
         <Setter Property="Effect">
             <Setter.Value>
                 <DropShadowEffect BlurRadius="8"
-                                  ShadowDepth="3"
                                   Opacity="0.4"
+                                  ShadowDepth="3"
                                   Color="#A41A1D" />
             </Setter.Value>
         </Setter>
@@ -255,8 +255,8 @@
         <Setter Property="Effect">
             <Setter.Value>
                 <DropShadowEffect BlurRadius="8"
-                                  ShadowDepth="3"
                                   Opacity="0.4"
+                                  ShadowDepth="3"
                                   Color="#C88E24" />
             </Setter.Value>
         </Setter>
@@ -373,8 +373,8 @@
         <Setter Property="Effect">
             <Setter.Value>
                 <DropShadowEffect BlurRadius="8"
-                                  ShadowDepth="3"
                                   Opacity="0.4"
+                                  ShadowDepth="3"
                                   Color="#566277" />
             </Setter.Value>
         </Setter>
@@ -395,8 +395,8 @@
         <Setter Property="Effect">
             <Setter.Value>
                 <DropShadowEffect BlurRadius="8"
-                                  ShadowDepth="3"
                                   Opacity="0.4"
+                                  ShadowDepth="3"
                                   Color="#26BABA" />
             </Setter.Value>
         </Setter>
@@ -443,8 +443,8 @@
         <Setter Property="Effect">
             <Setter.Value>
                 <DropShadowEffect BlurRadius="8"
-                                  ShadowDepth="3"
                                   Opacity="0.4"
+                                  ShadowDepth="3"
                                   Color="#A41A1D" />
             </Setter.Value>
         </Setter>
@@ -462,6 +462,17 @@
         <Setter Property="Source" Value="/Assets/Images/edit (1).png" />
         <Setter Property="Width" Value="24" />
         <Setter Property="Margin" Value="0,0,10,0" />
+    </Style>
+
+    <!--  19  -->
+    <Style x:Key="19" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="Margin" Value="0,0,20,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="FontStyle" Value="Italic" />
+        <Setter Property="Foreground" Value="#E62727" />
     </Style>
 
 
