@@ -54,6 +54,8 @@ namespace Bingoly.ViewModels
             Categories.Remove(SelectedCategory);
             _allCategories.Remove(SelectedCategory);
 
+            TotalCagegory = Categories.Count;
+
             DialogConfirmView4 = null;
         }
 
