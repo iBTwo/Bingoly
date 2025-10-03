@@ -19,8 +19,11 @@
     </UserControl.Resources>
 
     <StackPanel>
-        <TextBlock Style="{StaticResource 5}" Text="Tên thể loại" />
-        <TextBox Style="{StaticResource 10}" Text="{Binding SelectedCategory.CategoryName}">
+        <DockPanel>
+            <TextBlock Style="{StaticResource 5}" Text="Tên thể loại" />
+            <TextBlock Style="{StaticResource 19}" Text="{Binding Error}" />
+        </DockPanel>
+        <TextBox Style="{StaticResource 10}" Text="{Binding EditingCategory, UpdateSourceTrigger=PropertyChanged}">
             <i:Interaction.Behaviors>
                 <behaviors:AutoFocusBehavior />
             </i:Interaction.Behaviors>

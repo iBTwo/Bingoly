@@ -31,8 +31,13 @@ namespace Bingoly.ViewModels
 
         public Category? SelectedCategory { get; set; }
 
+        public string? EditingCategory { get; set; }
+
         [ObservableProperty]
         private string titleCategory = "Chỉnh sửa thể loại";
+
+        [ObservableProperty]
+        private string? error;
 
         public DialogListCategoryViewModel(Action<Category?> callback, ICategoryService categoryService)
         {
@@ -42,9 +47,30 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private void UpdateCategory(int categoryId)
+        private async Task UpdateCategory(int categoryId)
         {
-            System.Diagnostics.Debug.WriteLine($"category ID: {categoryId}");
+            EditingCategory = EditingCategory!.Trim();
+
+            if (string.IsNullOrWhiteSpace(EditingCategory))
+            {
+                Error = "Vui lòng nhập tên thể loại";
+                return;
+            }
+
+            if (EditingCategory.Length > 20)
+            {
+                Error = "Vui lòng nhập dưới 20 ký tự";
+                return;
+            }
+
+            var existingId = await _categoryService.GetCategoryIdByNameAsync(EditingCategory);
+            if (existingId.HasValue && existingId.Value != categoryId)
+            {
+                Error = "Tên thể loại đã tồn tại";
+                return;
+            }
+
+            Error = null;
         }
 
         [RelayCommand]
@@ -58,6 +84,7 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void Edit()
         {
+            EditingCategory = SelectedCategory!.CategoryName;
             CurrentView = new CategoryEditView();
         }
 
