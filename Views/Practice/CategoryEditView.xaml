@@ -35,6 +35,9 @@
 
             <Border Style="{StaticResource 12}">
                 <TextBlock Style="{StaticResource 8}" Text="Lưu" />
+                <Border.InputBindings>
+                    <MouseBinding Command="{Binding UpdateCategoryCommand}" MouseAction="LeftClick" />
+                </Border.InputBindings>
             </Border>
         </DockPanel>
     </StackPanel>
