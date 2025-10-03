@@ -111,6 +111,8 @@
                 <ControlTemplate TargetType="TextBox">
                     <Border x:Name="Border"
                             Background="#5D6E8B"
+                            BorderBrush="#5D6E8B"
+                            BorderThickness="2"
                             CornerRadius="10">
                         <ScrollViewer x:Name="PART_ContentHost" />
                     </Border>

@@ -70,7 +70,27 @@ namespace Bingoly.ViewModels
                 return;
             }
 
+            await _categoryService.UpdateCategoryNameAsync(categoryId, EditingCategory);
+
+            var categoryInList = Categories.FirstOrDefault(c => c.CategoryId == categoryId);
+
+            var index = Categories.IndexOf(categoryInList!);
+            Categories[index] = new Category
+            {
+                CategoryId = categoryId,
+                CategoryName = EditingCategory,
+                TotalVocabulary = categoryInList!.TotalVocabulary
+            };
+            SelectedCategory = Categories[index];
+
+
+            var categoryInAll = _allCategories.FirstOrDefault(c => c.CategoryId == categoryId);
+
+            categoryInAll!.CategoryName = EditingCategory;
+
+
             Error = null;
+            DialogConfirmView4 = null;
         }
 
         [RelayCommand]
