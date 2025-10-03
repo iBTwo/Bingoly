@@ -47,6 +47,17 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
+        private async Task DeleteCategory()
+        {
+            await _categoryService.DeleteCategoryAsync(SelectedCategory!.CategoryId);
+
+            Categories.Remove(SelectedCategory);
+            _allCategories.Remove(SelectedCategory);
+
+            DialogConfirmView4 = null;
+        }
+
+        [RelayCommand]
         private async Task UpdateCategory(int categoryId)
         {
             EditingCategory = EditingCategory!.Trim();
@@ -83,11 +94,9 @@ namespace Bingoly.ViewModels
             };
             SelectedCategory = Categories[index];
 
-
             var categoryInAll = _allCategories.FirstOrDefault(c => c.CategoryId == categoryId);
 
             categoryInAll!.CategoryName = EditingCategory;
-
 
             Error = null;
             DialogConfirmView4 = null;
