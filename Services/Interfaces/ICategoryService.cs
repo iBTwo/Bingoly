@@ -11,5 +11,6 @@ namespace Bingoly.Services.Interfaces
         Task<string?> GetCategoryNameByIdAsync(int? categoryId);
         Task<IEnumerable<Category>> GetAllCategoriesWithVocabularyCountAsync();
         Task UpdateCategoryNameAsync(int categoryId, string categoryName);
+        Task DeleteCategoryAsync(int categoryId);
     }
 }

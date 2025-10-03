@@ -100,5 +100,13 @@ namespace Bingoly.Services.Implementations
             await context.SaveChangesAsync();
         }
 
+        public async Task DeleteCategoryAsync(int categoryId)
+        {
+            using var context = _contextFactory.CreateDbContext();
+            var category = await context.Categories.FirstOrDefaultAsync(c => c.CategoryId == categoryId);
+            context.Categories.Remove(category!);
+            await context.SaveChangesAsync();
+        }
+
     }
 }
