@@ -66,6 +66,9 @@ namespace Bingoly.Migrations
                     b.Property<bool>("IsFavorite")
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime>("LastProficientStudiedDate")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("LastStudiedDate")
                         .HasColumnType("TEXT");
 
