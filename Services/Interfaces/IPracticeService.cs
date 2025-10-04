@@ -7,7 +7,8 @@ namespace Bingoly.Services.Interfaces
         int Favorite,
         int Categories,
         int Proficient,
-        int NewToday
+        int NewToday,
+        int Wrong
     );
 
     public interface IPracticeService
@@ -22,6 +23,7 @@ namespace Bingoly.Services.Interfaces
         Task<IEnumerable<WordDTO>> GetFavoriteWordsAsync();
         Task<IEnumerable<WordDTO>> GetNewWordsAsync();
         Task<IEnumerable<WordDTO>> GetCategoryWordsAsync(int categoryId);
+        Task<IEnumerable<WordDTO>> GetWrongWordsAsync(int quantity);
         Task UpdateVocabularyStatsAsync(int vocabularyId, bool isCorrect, string mode, double scoreChange);
     }
 }

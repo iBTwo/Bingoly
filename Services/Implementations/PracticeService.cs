@@ -35,17 +35,25 @@ namespace Bingoly.Services.Implementations
 
                 var categoryCount = await context.Categories.AsNoTracking().CountAsync();
 
+                var wrongCount = await context.Vocabularies
+                    .AsNoTracking()
+                    .CountAsync(v => v.CorrectCount < v.WrongCount
+                        && (v.CorrectCount + v.WrongCount) >= 10
+                        && v.CorrectTracking < 3
+                        && v.Proficient < 80);
+
                 return new PracticeStatistics(
                     vocabStats?.BelowProficient ?? 0,
                     vocabStats?.Favorite ?? 0,
                     categoryCount,
                     vocabStats?.Proficient ?? 0,
-                    vocabStats?.NewToday ?? 0
+                    vocabStats?.NewToday ?? 0,
+                    wrongCount
                 );
             }
             catch
             {
-                return new PracticeStatistics(0, 0, 0, 0, 0);
+                return new PracticeStatistics(0, 0, 0, 0, 0, 0);
             }
         }
 
@@ -314,6 +322,38 @@ namespace Bingoly.Services.Implementations
 
                 var words = await context.Vocabularies.AsNoTracking()
                     .Where(v => v.CategoryId == categoryId)
+                    .Select(v => new WordDTO
+                    {
+                        VocabularyId = v.VocabularyId,
+                        EnglishWord = v.EnglishWord,
+                        VietnameseWord = v.VietnameseWord,
+                        Note = v.Note,
+                        Proficient = v.Proficient,
+                        CorrectTracking = v.CorrectTracking
+                    }).ToListAsync();
+
+                return words;
+            }
+            catch
+            {
+                return [];
+            }
+        }
+
+        public async Task<IEnumerable<WordDTO>> GetWrongWordsAsync(int quantity)
+        {
+            try
+            {
+                using var context = _contextFactory.CreateDbContext();
+
+                var words = await context.Vocabularies.AsNoTracking()
+                    .Where(v => v.CorrectCount < v.WrongCount
+                        && (v.CorrectCount + v.WrongCount) >= 10
+                        && v.CorrectTracking < 3
+                        && v.Proficient < 80)
+                    .OrderByDescending(v => v.WrongCount)
+                    .ThenBy(v => v.Proficient)
+                    .Take(quantity)
                     .Select(v => new WordDTO
                     {
                         VocabularyId = v.VocabularyId,

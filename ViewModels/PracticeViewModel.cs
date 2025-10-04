@@ -25,6 +25,8 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private int totalVocabularyProficient;
         public int TotalVocabularyNew { get; set; }
+        [ObservableProperty]
+        private int totalVocabularyWrong;
 
         [ObservableProperty]
         private string? selectedVoice;
@@ -57,6 +59,7 @@ namespace Bingoly.ViewModels
                     "Yêu thích" => TotalVocabularyFavorite > 0,
                     "Thành thạo" => TotalVocabularyProficient > 0,
                     "Từ mới" => TotalVocabularyNew > 0,
+                    "Từ sai" => TotalVocabularyWrong > 0,
                     "Thể loại" => _selectedCategoryVocabularyCount > 0,
                     _ => false
                 };
@@ -127,6 +130,7 @@ namespace Bingoly.ViewModels
                     break;
                 case "Từ sai":
                     _practiceWindowViewModel.ModeImage = "/Assets/Images/alert (2).png";
+                    await _practiceWindowViewModel.LoadWordsForWrongMode();
                     break;
             }
 
@@ -157,6 +161,7 @@ namespace Bingoly.ViewModels
                 var count = await _practiceService.GetPracticeStatisticsAsync();
                 TotalVocabulary = count.BelowProficient;
                 TotalVocabularyProficient = count.Proficient;
+                TotalVocabularyWrong = count.Wrong;
                 OnPropertyChanged(nameof(CanStartPractice));
             };
             practiceWindow.Show();
@@ -170,6 +175,7 @@ namespace Bingoly.ViewModels
             TotalCagegory = count.Categories;
             TotalVocabularyProficient = count.Proficient;
             TotalVocabularyNew = count.NewToday;
+            TotalVocabularyWrong = count.Wrong;
             OnPropertyChanged(nameof(CanStartPractice));
         }
 
