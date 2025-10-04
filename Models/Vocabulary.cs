@@ -62,6 +62,9 @@ namespace Bingoly.Models
         [Required]
         public DateTime LastStudiedDate { get; set; } = DateTime.Now;
 
+        [Required]
+        public DateTime LastProficientStudiedDate { get; set; } = DateTime.Now;
+
         public int? CategoryId { get; set; }
 
         [ForeignKey("CategoryId")]

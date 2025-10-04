@@ -241,7 +241,7 @@ namespace Bingoly.Services.Implementations
 
                 var words = await context.Vocabularies.AsNoTracking()
                     .Where(v => v.Proficient == 100)
-                    .OrderBy(v => EF.Functions.Random())
+                    .OrderBy(v => v.LastProficientStudiedDate)
                     .Take(quantity)
                     .Select(v => new WordDTO
                     {
@@ -393,6 +393,11 @@ namespace Bingoly.Services.Implementations
                 if (mode == "Toàn bộ")
                 {
                     vocabulary.LastStudiedDate = DateTime.Now;
+                }
+
+                if (mode == "Thành thạo")
+                {
+                    vocabulary.LastProficientStudiedDate = DateTime.Now;
                 }
 
                 vocabulary.Proficient = Math.Max(0, Math.Min(100, vocabulary.Proficient + scoreChange));
