@@ -137,6 +137,8 @@
                             <ComboBoxItem Content="Thành thạo" />
                             <ComboBoxItem Content="Đang học" />
                             <ComboBoxItem Content="Yêu thích" />
+                            <ComboBoxItem Content="Từ mới" />
+                            <ComboBoxItem Content="Từ sai" />
                         </ComboBox>
                         <ComboBox Style="{StaticResource 61}" />
                     </StackPanel>

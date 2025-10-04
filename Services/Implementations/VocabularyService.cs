@@ -70,6 +70,15 @@ namespace Bingoly.Services.Implementations
                     case "Đang học":
                         query = query.Where(xuanly => xuanly.Proficient < 100);
                         break;
+                    case "Từ mới":
+                        query = query.Where(xuanly => xuanly.CreatedDate.Date == DateTime.Today);
+                        break;
+                    case "Từ sai":
+                        query = query.Where(xuanly => xuanly.CorrectCount < xuanly.WrongCount
+                            && (xuanly.CorrectCount + xuanly.WrongCount) >= 10
+                            && xuanly.CorrectTracking < 4
+                            && xuanly.Proficient < 80);
+                        break;
                 }
             }
 
