@@ -67,8 +67,8 @@ namespace Bingoly.Services.Implementations
                     case "Thành thạo":
                         query = query.Where(xuanly => xuanly.Proficient >= 100);
                         break;
-                    case "Đang học":
-                        query = query.Where(xuanly => xuanly.Proficient < 100);
+                    case "Toàn bộ":
+                        query = query.Where(xuanly => xuanly.Proficient < 100 && xuanly.CreatedDate.Date != DateTime.Today);
                         break;
                     case "Từ mới":
                         query = query.Where(xuanly => xuanly.CreatedDate.Date == DateTime.Today);
