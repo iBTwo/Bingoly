@@ -39,7 +39,7 @@ namespace Bingoly.Services.Implementations
                     .AsNoTracking()
                     .CountAsync(v => v.CorrectCount < v.WrongCount
                         && (v.CorrectCount + v.WrongCount) >= 10
-                        && v.CorrectTracking < 3
+                        && v.CorrectTracking < 4
                         && v.Proficient < 80);
 
                 return new PracticeStatistics(
@@ -349,7 +349,7 @@ namespace Bingoly.Services.Implementations
                 var words = await context.Vocabularies.AsNoTracking()
                     .Where(v => v.CorrectCount < v.WrongCount
                         && (v.CorrectCount + v.WrongCount) >= 10
-                        && v.CorrectTracking < 3
+                        && v.CorrectTracking < 4
                         && v.Proficient < 80)
                     .OrderByDescending(v => v.WrongCount)
                     .ThenBy(v => v.Proficient)

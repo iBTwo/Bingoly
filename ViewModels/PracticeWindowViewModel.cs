@@ -160,11 +160,11 @@ namespace Bingoly.ViewModels
                 return isCorrect ? 0 : -20;
             }
 
-            var baseScore = (mode == "Yêu thích" || mode == "Thể loại" || mode == "Từ mới")
+            var baseScore = (mode == "Yêu thích" || mode == "Thể loại" || mode == "Từ mới" || mode == "Từ sai")
                 ? (proficient < 80 ? 1.0 : 0.5)
                 : (proficient < 80 ? 2.0 : 1.0);
 
-            var multiplier = (mode == "Yêu thích" || mode == "Thể loại" || mode == "Từ mới")
+            var multiplier = (mode == "Yêu thích" || mode == "Thể loại" || mode == "Từ mới" || mode == "Từ sai")
                 ? (proficient < 80
                     ? correctTracking switch
                     {
@@ -204,7 +204,7 @@ namespace Bingoly.ViewModels
                         _ => 1.0
                     });
 
-            var timeBonus = (mode == "Yêu thích" || mode == "Thể loại" || mode == "Từ mới")
+            var timeBonus = (mode == "Yêu thích" || mode == "Thể loại" || mode == "Từ mới" || mode == "Từ sai")
                 ? (proficient < 80
                     ? completionTimeSeconds switch
                     {
