@@ -536,7 +536,7 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void Sound()
         {
-            if (Type == "Listen")
+            if (Type == "Listen" || (Type == "Text" && ShowContinueButton))
             {
                 _voiceService.SpeakText(CurrentEnglishWord!);
             }
