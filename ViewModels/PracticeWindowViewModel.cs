@@ -288,7 +288,7 @@ namespace Bingoly.ViewModels
             // If not enough wrong choices, get additional from database
             if (wrongChoices.Count < 3)
             {
-                var additionalWords = await _practiceService.GetRandomVietnameseWordsAsync(3 - wrongChoices.Count);
+                var additionalWords = await _practiceService.GetRandomVietnameseWordsAsync(3 - wrongChoices.Count, CurrentVietnameseWord!);
                 wrongChoices.AddRange(additionalWords);
             }
 
