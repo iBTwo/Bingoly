@@ -410,7 +410,7 @@ namespace Bingoly.Services.Implementations
             }
         }
 
-        public async Task<IEnumerable<string>> GetRandomVietnameseWordsAsync(int quantity)
+        public async Task<IEnumerable<string>> GetRandomVietnameseWordsAsync(int quantity, string excludeWord)
         {
             try
             {
@@ -419,6 +419,7 @@ namespace Bingoly.Services.Implementations
                 var words = await context.Vocabularies.AsNoTracking()
                     .Select(v => v.VietnameseWord)
                     .Distinct()
+                    .Where(w => w != excludeWord)
                     .OrderBy(v => EF.Functions.Random())
                     .Take(quantity)
                     .ToListAsync();
