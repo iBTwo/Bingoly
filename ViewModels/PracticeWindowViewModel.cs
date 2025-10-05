@@ -259,20 +259,18 @@ namespace Bingoly.ViewModels
 
         public void ShuffleWords()
         {
-            var random = new Random();
             for (int i = WordsinSession!.Count - 1; i > 0; i--)
             {
-                int j = random.Next(i + 1);
+                int j = Random.Shared.Next(i + 1);
                 (WordsinSession[i], WordsinSession[j]) = (WordsinSession[j], WordsinSession[i]);
             }
         }
 
         public void ShuffleWrongWords()
         {
-            var random = new Random();
             for (int i = WrongWords.Count - 1; i > 0; i--)
             {
-                int j = random.Next(i + 1);
+                int j = Random.Shared.Next(i + 1);
                 (WrongWords[i], WrongWords[j]) = (WrongWords[j], WrongWords[i]);
             }
         }
