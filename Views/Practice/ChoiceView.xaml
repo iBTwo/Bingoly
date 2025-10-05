@@ -4,14 +4,131 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Bingoly.Views.Practice"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Bingoly.ViewModels"
              d:DesignHeight="740"
              d:DesignWidth="1350"
              mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Assets/Styles/PracticeWindowStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
 
-        <TextBlock HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   Foreground="Red"
-                   Text="Choice" />
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ProgressBar Grid.Row="0"
+                     Maximum="{Binding ProgressMaximum}"
+                     Style="{StaticResource 11}"
+                     Value="{Binding CurrentQuestionIndex}" />
+        <StackPanel Grid.Row="0" Style="{StaticResource 30}">
+            <Image Style="{StaticResource 28}" />
+            <TextBlock Style="{StaticResource 29}" />
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <!--  Voice  -->
+            <Image Grid.Row="0" Style="{StaticResource 31}">
+                <Image.InputBindings>
+                    <MouseBinding Command="{Binding SoundCommand}" MouseAction="LeftClick" />
+                </Image.InputBindings>
+            </Image>
+
+            <StackPanel Grid.Row="1" Margin="0,25,0,0">
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <Border Style="{StaticResource 32}">
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                                       Style="{StaticResource 34}"
+                                       Text="Nhấn phím 1" />
+                            <TextBlock Grid.Row="1"
+                                       Style="{StaticResource 33}"
+                                       Text="Xin chào" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource 32}">
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                                       Style="{StaticResource 34}"
+                                       Text="Nhấn phím 2" />
+                            <TextBlock Grid.Row="1"
+                                       Style="{StaticResource 33}"
+                                       Text="Đại dương" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <Border Style="{StaticResource 32}">
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                                       Style="{StaticResource 34}"
+                                       Text="Nhấn phím 3" />
+                            <TextBlock Grid.Row="1"
+                                       Style="{StaticResource 33}"
+                                       Text="Thanh thiếu niên" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource 32}">
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                                       Style="{StaticResource 34}"
+                                       Text="Nhấn phím 4" />
+                            <TextBlock Grid.Row="1"
+                                       Style="{StaticResource 33}"
+                                       Text="Côn trùng" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <Border Style="{StaticResource 35}">
+                    <TextBlock Style="{StaticResource 36}" Text="Tiếp tục - Nhấn Space" />
+                </Border>
+            </StackPanel>
+        </Grid>
+
+
+        <!--  Dialog Overlay  -->
+        <ContentControl Grid.RowSpan="3" Content="{Binding DialogConfirmViewModel}">
+            <ContentControl.Resources>
+                <DataTemplate DataType="{x:Type vm:DialogConfirm2ViewModel}">
+                    <local:DialogConfirmView2 />
+                </DataTemplate>
+            </ContentControl.Resources>
+        </ContentControl>
     </Grid>
 </UserControl>

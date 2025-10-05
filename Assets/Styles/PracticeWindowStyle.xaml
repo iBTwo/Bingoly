@@ -744,6 +744,116 @@
         </Style.Triggers>
     </Style>
 
+    <!--  choice view  -->
+
+    <!--  31  -->
+    <Style x:Key="31" TargetType="Image">
+        <Setter Property="Source" Value="/Assets/Images/radio.png" />
+        <Setter Property="Width" Value="80" />
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <ScaleTransform ScaleX="1" ScaleY="1" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+        <Style.Triggers>
+            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="0.8"
+                                         Duration="0:0:0.1" />
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="0.8"
+                                         Duration="0:0:0.1" />
+                        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                         To="0.7"
+                                         Duration="0:0:0.1" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="1"
+                                         Duration="0:0:0.15" />
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="1"
+                                         Duration="0:0:0.15" />
+                        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                         To="1"
+                                         Duration="0:0:0.15" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="MouseLeave">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                         To="1"
+                                         Duration="0:0:0.2" />
+                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                         To="1"
+                                         Duration="0:0:0.2" />
+                        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                         To="1"
+                                         Duration="0:0:0.2" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  32  -->
+    <Style x:Key="32" TargetType="Border">
+        <Setter Property="BorderBrush" Value="#A2B3CC" />
+        <Setter Property="BorderThickness" Value="1.5" />
+        <Setter Property="CornerRadius" Value="15" />
+        <Setter Property="Margin" Value="10" />
+        <Setter Property="Width" Value="300" />
+        <Setter Property="Height" Value="200" />
+        <Setter Property="Padding" Value="10" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <!--  33  -->
+    <Style x:Key="33" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!--  34  -->
+    <Style x:Key="34" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+
+    <!--  35  -->
+    <Style x:Key="35" TargetType="Border">
+        <Setter Property="Height" Value="50" />
+        <Setter Property="Width" Value="500" />
+        <Setter Property="Background" Value="#22A22B" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Margin" Value="25" />
+    </Style>
+
+    <!--  36  -->
+    <Style x:Key="36" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
 
 
 </ResourceDictionary>
