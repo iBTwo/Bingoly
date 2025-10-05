@@ -138,7 +138,7 @@
                             <Image Source="/Assets/Images/alert (2).png" Style="{StaticResource 5}" />
                             <TextBlock Style="{StaticResource 6}" Text="Từ sai" />
                         </StackPanel>
-                        <TextBlock Style="{StaticResource 7}" Text="Các từ cần ôn luyện thêm. Luyện đều để ghi nhớ tốt hơn" />
+                        <TextBlock Style="{StaticResource 7}" Text="Các từ cần ôn luyện thêm. Luyện tập để ghi nhớ tốt hơn" />
                         <Rectangle Style="{StaticResource 34}" />
                         <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyWrong}" />
                     </StackPanel>
