@@ -442,7 +442,7 @@ namespace Bingoly.ViewModels
         {
             _voiceService.CancelAllSounds();
 
-            if (DialogConfirm3 != null)
+            if (DialogConfirmViewModel != null || DialogConfirm3 != null)
             {
                 return;
             }

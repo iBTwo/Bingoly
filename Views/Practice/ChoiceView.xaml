@@ -18,6 +18,7 @@
 
     <i:Interaction.Behaviors>
         <behaviors:UserControlFocusBehavior />
+        <behaviors:SpaceKeyContinueBehavior />
     </i:Interaction.Behaviors>
 
     <UserControl.Resources>
