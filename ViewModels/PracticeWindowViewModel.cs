@@ -153,6 +153,18 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private bool isReviewingWrongWords;
 
+        [ObservableProperty]
+        private string? choice1;
+
+        [ObservableProperty]
+        private string? choice2;
+
+        [ObservableProperty]
+        private string? choice3;
+
+        [ObservableProperty]
+        private string? choice4;
+
         private double CalculateScoreChange(double proficient, int correctTracking, bool isCorrect, double completionTimeSeconds, string mode)
         {
             if (proficient == 100 && !IsReviewingWrongWords)
@@ -263,6 +275,31 @@ namespace Bingoly.ViewModels
                 int j = random.Next(i + 1);
                 (WrongWords[i], WrongWords[j]) = (WrongWords[j], WrongWords[i]);
             }
+        }
+
+        private void GenerateChoices()
+        {
+            var wrongChoices = WordsinSession!
+                .Where(w => w.VietnameseWord != CurrentVietnameseWord)
+                .Select(w => w.VietnameseWord)
+                .Distinct()
+                .OrderBy(_ => Random.Shared.Next())
+                .Take(3)
+                .ToList();
+
+            var allChoices = new List<string?> { CurrentVietnameseWord };
+            allChoices.AddRange(wrongChoices);
+
+            for (int i = allChoices.Count - 1; i > 0; i--)
+            {
+                int j = Random.Shared.Next(i + 1);
+                (allChoices[i], allChoices[j]) = (allChoices[j], allChoices[i]);
+            }
+
+            Choice1 = allChoices[0];
+            Choice2 = allChoices[1];
+            Choice3 = allChoices[2];
+            Choice4 = allChoices[3];
         }
 
         [RelayCommand]
@@ -390,6 +427,11 @@ namespace Bingoly.ViewModels
             CurrentNote = WordsinSession[CurrentQuestionIndex].Note;
             HintsRemaining = CurrentEnglishWord.Length / 2;
             questionStartTime = DateTime.Now;
+
+            if (Type == "Choice")
+            {
+                GenerateChoices();
+            }
 
             if (Type == "Listen" || Type == "Choice")
             {
@@ -526,6 +568,11 @@ namespace Bingoly.ViewModels
             CurrentNote = WordsinSession[0].Note;
             HintsRemaining = CurrentEnglishWord.Length / 2;
             questionStartTime = DateTime.Now;
+
+            if (Type == "Choice")
+            {
+                GenerateChoices();
+            }
 
             if (Type == "Listen" || Type == "Choice")
             {

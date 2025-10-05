@@ -71,7 +71,7 @@
                                        Text="Nhấn phím 1" />
                             <TextBlock Grid.Row="1"
                                        Style="{StaticResource 33}"
-                                       Text="Xin chào" />
+                                       Text="{Binding Choice1}" />
                         </Grid>
                     </Border>
                     <Border Style="{StaticResource 32}">
@@ -87,7 +87,7 @@
                                        Text="Nhấn phím 2" />
                             <TextBlock Grid.Row="1"
                                        Style="{StaticResource 33}"
-                                       Text="Đại dương" />
+                                       Text="{Binding Choice2}" />
                         </Grid>
                     </Border>
                 </StackPanel>
@@ -105,7 +105,7 @@
                                        Text="Nhấn phím 3" />
                             <TextBlock Grid.Row="1"
                                        Style="{StaticResource 33}"
-                                       Text="Thanh thiếu niên" />
+                                       Text="{Binding Choice3}" />
                         </Grid>
                     </Border>
                     <Border Style="{StaticResource 32}">
@@ -121,7 +121,7 @@
                                        Text="Nhấn phím 4" />
                             <TextBlock Grid.Row="1"
                                        Style="{StaticResource 33}"
-                                       Text="Côn trùng" />
+                                       Text="{Binding Choice4}" />
                         </Grid>
                     </Border>
                 </StackPanel>
