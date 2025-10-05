@@ -391,7 +391,7 @@ namespace Bingoly.ViewModels
             HintsRemaining = CurrentEnglishWord.Length / 2;
             questionStartTime = DateTime.Now;
 
-            if (Type == "Listen")
+            if (Type == "Listen" || Type == "Choice")
             {
                 _voiceService.SpeakText(CurrentEnglishWord);
             }
@@ -527,7 +527,7 @@ namespace Bingoly.ViewModels
             HintsRemaining = CurrentEnglishWord.Length / 2;
             questionStartTime = DateTime.Now;
 
-            if (Type == "Listen")
+            if (Type == "Listen" || Type == "Choice")
             {
                 _voiceService.SpeakText(CurrentEnglishWord);
             }
@@ -536,7 +536,7 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void Sound()
         {
-            if (Type == "Listen" || (Type == "Text" && ShowContinueButton))
+            if (Type == "Listen" || (Type == "Text" && ShowContinueButton) || Type == "Choice")
             {
                 _voiceService.SpeakText(CurrentEnglishWord!);
             }
