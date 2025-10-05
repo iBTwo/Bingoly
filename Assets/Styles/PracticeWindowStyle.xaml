@@ -820,6 +820,161 @@
         <Setter Property="Background" Value="Transparent" />
     </Style>
 
+    <!--  32a - Choice 1  -->
+    <Style x:Key="32a"
+           BasedOn="{StaticResource 32}"
+           TargetType="Border">
+        <Style.Triggers>
+            <!--  Được chọn và đúng → xanh  -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowResult}" Value="True" />
+                    <Condition Binding="{Binding IsChoice1Selected}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#3305DD05" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#05DD05" />
+            </MultiDataTrigger>
+            <!--  Được chọn và sai → đỏ  -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowResult}" Value="True" />
+                    <Condition Binding="{Binding IsChoice1Selected}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#33DD0505" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#DD0505" />
+            </MultiDataTrigger>
+            <!--  Là đáp án đúng khi chọn sai → xanh  -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowResult}" Value="True" />
+                    <Condition Binding="{Binding IsChoice1Correct}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#3305DD05" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#05DD05" />
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  32b - Choice 2  -->
+    <Style x:Key="32b"
+           BasedOn="{StaticResource 32}"
+           TargetType="Border">
+        <Style.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowResult}" Value="True" />
+                    <Condition Binding="{Binding IsChoice2Selected}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#3305DD05" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#05DD05" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowResult}" Value="True" />
+                    <Condition Binding="{Binding IsChoice2Selected}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#33DD0505" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#DD0505" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowResult}" Value="True" />
+                    <Condition Binding="{Binding IsChoice2Correct}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#3305DD05" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#05DD05" />
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  32c - Choice 3  -->
+    <Style x:Key="32c"
+           BasedOn="{StaticResource 32}"
+           TargetType="Border">
+        <Style.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowResult}" Value="True" />
+                    <Condition Binding="{Binding IsChoice3Selected}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#3305DD05" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#05DD05" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowResult}" Value="True" />
+                    <Condition Binding="{Binding IsChoice3Selected}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#33DD0505" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#DD0505" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowResult}" Value="True" />
+                    <Condition Binding="{Binding IsChoice3Correct}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#3305DD05" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#05DD05" />
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  32d - Choice 4  -->
+    <Style x:Key="32d"
+           BasedOn="{StaticResource 32}"
+           TargetType="Border">
+        <Style.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowResult}" Value="True" />
+                    <Condition Binding="{Binding IsChoice4Selected}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#3305DD05" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#05DD05" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowResult}" Value="True" />
+                    <Condition Binding="{Binding IsChoice4Selected}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#33DD0505" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#DD0505" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowResult}" Value="True" />
+                    <Condition Binding="{Binding IsChoice4Correct}" Value="True" />
+                    <Condition Binding="{Binding IsCorrect}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#3305DD05" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="BorderBrush" Value="#05DD05" />
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+
     <!--  33  -->
     <Style x:Key="33" TargetType="TextBlock">
         <Setter Property="FontSize" Value="24" />

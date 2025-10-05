@@ -59,7 +59,7 @@
 
             <StackPanel Grid.Row="1" Margin="0,25,0,0">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                    <Border Style="{StaticResource 32}">
+                    <Border Style="{StaticResource 32a}">
                         <Grid>
 
                             <Grid.RowDefinitions>
@@ -80,7 +80,7 @@
                                           MouseAction="LeftClick" />
                         </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 32}">
+                    <Border Style="{StaticResource 32b}">
                         <Grid>
 
                             <Grid.RowDefinitions>
@@ -103,7 +103,7 @@
                     </Border>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                    <Border Style="{StaticResource 32}">
+                    <Border Style="{StaticResource 32c}">
                         <Grid>
 
                             <Grid.RowDefinitions>
@@ -124,7 +124,7 @@
                                           MouseAction="LeftClick" />
                         </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 32}">
+                    <Border Style="{StaticResource 32d}">
                         <Grid>
 
                             <Grid.RowDefinitions>

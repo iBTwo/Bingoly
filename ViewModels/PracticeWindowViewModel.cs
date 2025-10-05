@@ -165,6 +165,33 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string? choice4;
 
+        [ObservableProperty]
+        private bool showResult;
+
+        [ObservableProperty]
+        private bool isChoice1Correct;
+
+        [ObservableProperty]
+        private bool isChoice2Correct;
+
+        [ObservableProperty]
+        private bool isChoice3Correct;
+
+        [ObservableProperty]
+        private bool isChoice4Correct;
+
+        [ObservableProperty]
+        private bool isChoice1Selected;
+
+        [ObservableProperty]
+        private bool isChoice2Selected;
+
+        [ObservableProperty]
+        private bool isChoice3Selected;
+
+        [ObservableProperty]
+        private bool isChoice4Selected;
+
         private double CalculateScoreChange(double proficient, int correctTracking, bool isCorrect, double completionTimeSeconds, string mode)
         {
             if (proficient == 100 && !IsReviewingWrongWords)
@@ -342,6 +369,12 @@ namespace Bingoly.ViewModels
         {
             if (ShowContinueButton) return;
 
+            ShowResult = true;
+            IsChoice1Selected = selectedAnswer == Choice1;
+            IsChoice2Selected = selectedAnswer == Choice2;
+            IsChoice3Selected = selectedAnswer == Choice3;
+            IsChoice4Selected = selectedAnswer == Choice4;
+
             var completionTime = DateTime.Now - questionStartTime!.Value;
             var currentWord = WordsinSession![CurrentQuestionIndex];
             IsCorrect = selectedAnswer == CurrentVietnameseWord;
@@ -471,7 +504,16 @@ namespace Bingoly.ViewModels
 
             if (Type == "Choice")
             {
+                ShowResult = false;
+                IsChoice1Selected = false;
+                IsChoice2Selected = false;
+                IsChoice3Selected = false;
+                IsChoice4Selected = false;
                 await GenerateChoices();
+                IsChoice1Correct = Choice1 == CurrentVietnameseWord;
+                IsChoice2Correct = Choice2 == CurrentVietnameseWord;
+                IsChoice3Correct = Choice3 == CurrentVietnameseWord;
+                IsChoice4Correct = Choice4 == CurrentVietnameseWord;
                 _voiceService.SpeakText(CurrentEnglishWord);
             }
             else
@@ -615,7 +657,16 @@ namespace Bingoly.ViewModels
 
             if (Type == "Choice")
             {
+                ShowResult = false;
+                IsChoice1Selected = false;
+                IsChoice2Selected = false;
+                IsChoice3Selected = false;
+                IsChoice4Selected = false;
                 await GenerateChoices();
+                IsChoice1Correct = Choice1 == CurrentVietnameseWord;
+                IsChoice2Correct = Choice2 == CurrentVietnameseWord;
+                IsChoice3Correct = Choice3 == CurrentVietnameseWord;
+                IsChoice4Correct = Choice4 == CurrentVietnameseWord;
                 _voiceService.SpeakText(CurrentEnglishWord);
             }
             else
