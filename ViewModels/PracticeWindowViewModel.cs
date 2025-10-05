@@ -341,6 +341,8 @@ namespace Bingoly.ViewModels
             var currentWord = WordsinSession![CurrentQuestionIndex];
             IsCorrect = selectedAnswer == CurrentVietnameseWord;
 
+            CalculatedScoreChange = CalculateScoreChange(currentWord.Proficient, currentWord.CorrectTracking, IsCorrect, completionTime.TotalSeconds, Mode!);
+
             if (IsCorrect)
             {
                 CorrectAnswers++;
@@ -352,12 +354,14 @@ namespace Bingoly.ViewModels
                 ProgressMaximum++;
                 WrongWords.Add(currentWord);
                 _voiceService.PlayWrongSound();
+
+                // Update object in memory to sync with database
+                currentWord.CorrectTracking = 0;
+                currentWord.Proficient = Math.Max(0, Math.Min(100, currentWord.Proficient + CalculatedScoreChange));
             }
 
             var totalAnswered = CorrectAnswers + IncorrectAnswers;
             Accuracy = totalAnswered > 0 ? (int)Math.Round((double)CorrectAnswers / totalAnswered * 100) : 100;
-
-            CalculatedScoreChange = CalculateScoreChange(currentWord.Proficient, currentWord.CorrectTracking, IsCorrect, completionTime.TotalSeconds, Mode!);
 
             await _practiceService.UpdateVocabularyStatsAsync(currentWord.VocabularyId, IsCorrect, Mode!, CalculatedScoreChange);
 
@@ -383,6 +387,17 @@ namespace Bingoly.ViewModels
             var currentWord = WordsinSession![CurrentQuestionIndex];
             IsCorrect = string.Equals(UserAnswer.Trim(), CurrentEnglishWord, StringComparison.OrdinalIgnoreCase);
 
+            CalculatedScoreChange = CalculateScoreChange(currentWord.Proficient, currentWord.CorrectTracking, IsCorrect, completionTime.TotalSeconds, Mode!);
+
+            if (currentWord.Proficient == 100 && !IsReviewingWrongWords)
+            {
+                ScoreChangeDisplay = IsCorrect ? "Perfect" : $"{CalculatedScoreChange}%";
+            }
+            else
+            {
+                ScoreChangeDisplay = $"{CalculatedScoreChange:+0.#;-0.#}%";
+            }
+
             if (IsCorrect)
             {
                 CorrectAnswers++;
@@ -401,21 +416,14 @@ namespace Bingoly.ViewModels
                 ProgressMaximum++;
                 WrongWords.Add(currentWord);
                 _voiceService.PlayWrongSound();
+
+                // Update object in memory to sync with database
+                currentWord.CorrectTracking = 0;
+                currentWord.Proficient = Math.Max(0, Math.Min(100, currentWord.Proficient + CalculatedScoreChange));
             }
 
             var totalAnswered = CorrectAnswers + IncorrectAnswers;
             Accuracy = totalAnswered > 0 ? (int)Math.Round((double)CorrectAnswers / totalAnswered * 100) : 100;
-
-            CalculatedScoreChange = CalculateScoreChange(currentWord.Proficient, currentWord.CorrectTracking, IsCorrect, completionTime.TotalSeconds, Mode!);
-
-            if (currentWord.Proficient == 100 && !IsReviewingWrongWords)
-            {
-                ScoreChangeDisplay = IsCorrect ? "Perfect" : $"{CalculatedScoreChange}%";
-            }
-            else
-            {
-                ScoreChangeDisplay = $"{CalculatedScoreChange:+0.#;-0.#}%";
-            }
 
             await _practiceService.UpdateVocabularyStatsAsync(currentWord.VocabularyId, IsCorrect, Mode!, CalculatedScoreChange);
 
