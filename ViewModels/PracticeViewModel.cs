@@ -151,7 +151,7 @@ namespace Bingoly.ViewModels
                     break;
             }
 
-            _practiceWindowViewModel.NewPracticeSession();
+            await _practiceWindowViewModel.NewPracticeSession();
 
             practiceWindow.Closed += async (s, e) =>
             {

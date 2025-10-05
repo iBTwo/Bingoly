@@ -275,7 +275,7 @@ namespace Bingoly.ViewModels
             }
         }
 
-        private void GenerateChoices()
+        private async Task GenerateChoices()
         {
             var wrongChoices = WordsinSession!
                 .Where(w => w.VietnameseWord != CurrentVietnameseWord)
@@ -284,6 +284,13 @@ namespace Bingoly.ViewModels
                 .OrderBy(_ => Random.Shared.Next())
                 .Take(3)
                 .ToList();
+
+            // If not enough wrong choices, get additional from database
+            if (wrongChoices.Count < 3)
+            {
+                var additionalWords = await _practiceService.GetRandomVietnameseWordsAsync(3 - wrongChoices.Count);
+                wrongChoices.AddRange(additionalWords);
+            }
 
             var allChoices = new List<string?> { CurrentVietnameseWord };
             allChoices.AddRange(wrongChoices);
@@ -431,7 +438,7 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private void Continue()
+        private async Task Continue()
         {
             _voiceService.CancelAllSounds();
 
@@ -464,7 +471,7 @@ namespace Bingoly.ViewModels
 
             if (Type == "Choice")
             {
-                GenerateChoices();
+                await GenerateChoices();
                 _voiceService.SpeakText(CurrentEnglishWord);
             }
             else
@@ -522,7 +529,7 @@ namespace Bingoly.ViewModels
                 return;
             }
 
-            NewPracticeSession();
+            await NewPracticeSession();
         }
 
         public async Task LoadWordsForAllMode()
@@ -589,7 +596,7 @@ namespace Bingoly.ViewModels
             WordsinSession!.AddRange(wrongWords);
         }
 
-        public void NewPracticeSession()
+        public async Task NewPracticeSession()
         {
             ShuffleWords();
             TotalQuestions = WordsinSession!.Count;
@@ -608,7 +615,7 @@ namespace Bingoly.ViewModels
 
             if (Type == "Choice")
             {
-                GenerateChoices();
+                await GenerateChoices();
                 _voiceService.SpeakText(CurrentEnglishWord);
             }
             else
