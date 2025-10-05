@@ -409,5 +409,26 @@ namespace Bingoly.Services.Implementations
                 System.Diagnostics.Debug.WriteLine("Error");
             }
         }
+
+        public async Task<IEnumerable<string>> GetRandomVietnameseWordsAsync(int quantity)
+        {
+            try
+            {
+                using var context = _contextFactory.CreateDbContext();
+
+                var words = await context.Vocabularies.AsNoTracking()
+                    .Select(v => v.VietnameseWord)
+                    .Distinct()
+                    .OrderBy(v => EF.Functions.Random())
+                    .Take(quantity)
+                    .ToListAsync();
+
+                return words;
+            }
+            catch
+            {
+                return [];
+            }
+        }
     }
 }

@@ -25,5 +25,6 @@ namespace Bingoly.Services.Interfaces
         Task<IEnumerable<WordDTO>> GetCategoryWordsAsync(int categoryId);
         Task<IEnumerable<WordDTO>> GetWrongWordsAsync(int quantity);
         Task UpdateVocabularyStatsAsync(int vocabularyId, bool isCorrect, string mode, double scoreChange);
+        Task<IEnumerable<string>> GetRandomVietnameseWordsAsync(int quantity);
     }
 }
