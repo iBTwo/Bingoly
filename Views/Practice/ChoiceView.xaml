@@ -14,6 +14,14 @@
 
     <UserControl.InputBindings>
         <KeyBinding Key="Tab" Command="{Binding SoundCommand}" />
+        <KeyBinding Key="D1" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice1}" />
+        <KeyBinding Key="D2" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice2}" />
+        <KeyBinding Key="D3" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice3}" />
+        <KeyBinding Key="D4" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice4}" />
+        <KeyBinding Key="NumPad1" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice1}" />
+        <KeyBinding Key="NumPad2" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice2}" />
+        <KeyBinding Key="NumPad3" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice3}" />
+        <KeyBinding Key="NumPad4" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice4}" />
     </UserControl.InputBindings>
 
     <i:Interaction.Behaviors>
