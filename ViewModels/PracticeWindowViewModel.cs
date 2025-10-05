@@ -333,6 +333,39 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
+        private async Task SelectChoice(string selectedAnswer)
+        {
+            if (ShowContinueButton) return;
+
+            var completionTime = DateTime.Now - questionStartTime!.Value;
+            var currentWord = WordsinSession![CurrentQuestionIndex];
+            IsCorrect = selectedAnswer == CurrentVietnameseWord;
+
+            if (IsCorrect)
+            {
+                CorrectAnswers++;
+                _voiceService.PlayCorrectSoundOnly();
+            }
+            else
+            {
+                IncorrectAnswers++;
+                ProgressMaximum++;
+                WrongWords.Add(currentWord);
+                _voiceService.PlayWrongSound();
+            }
+
+            var totalAnswered = CorrectAnswers + IncorrectAnswers;
+            Accuracy = totalAnswered > 0 ? (int)Math.Round((double)CorrectAnswers / totalAnswered * 100) : 100;
+
+            CalculatedScoreChange = CalculateScoreChange(currentWord.Proficient, currentWord.CorrectTracking, IsCorrect, completionTime.TotalSeconds, Mode!);
+
+            await _practiceService.UpdateVocabularyStatsAsync(currentWord.VocabularyId, IsCorrect, Mode!, CalculatedScoreChange);
+
+            CurrentQuestionIndex++;
+            ShowContinueButton = true;
+        }
+
+        [RelayCommand]
         private async Task Check()
         {
             if (string.IsNullOrWhiteSpace(UserAnswer))
@@ -419,23 +452,26 @@ namespace Bingoly.ViewModels
                 }
             }
             ShowContinueButton = false;
-            IsTextBoxEnabled = true;
-            UserAnswer = string.Empty;
-            QuestionCompletionTime = null;
             CurrentVietnameseWord = WordsinSession[CurrentQuestionIndex].VietnameseWord;
             CurrentEnglishWord = WordsinSession[CurrentQuestionIndex].EnglishWord;
-            CurrentNote = WordsinSession[CurrentQuestionIndex].Note;
-            HintsRemaining = CurrentEnglishWord.Length / 2;
             questionStartTime = DateTime.Now;
 
             if (Type == "Choice")
             {
                 GenerateChoices();
-            }
-
-            if (Type == "Listen" || Type == "Choice")
-            {
                 _voiceService.SpeakText(CurrentEnglishWord);
+            }
+            else
+            {
+                CurrentNote = WordsinSession[CurrentQuestionIndex].Note;
+                IsTextBoxEnabled = true;
+                UserAnswer = string.Empty;
+                QuestionCompletionTime = null;
+                HintsRemaining = CurrentEnglishWord.Length / 2;
+                if (Type == "Listen")
+                {
+                    _voiceService.SpeakText(CurrentEnglishWord);
+                }
             }
         }
 
@@ -558,25 +594,28 @@ namespace Bingoly.ViewModels
             CorrectAnswers = 0;
             IncorrectAnswers = 0;
             Accuracy = 100;
-            UserAnswer = string.Empty;
-            IsTextBoxEnabled = true;
             ShowContinueButton = false;
-            QuestionCompletionTime = null;
             StartTimer();
             CurrentVietnameseWord = WordsinSession[0].VietnameseWord;
             CurrentEnglishWord = WordsinSession[0].EnglishWord;
-            CurrentNote = WordsinSession[0].Note;
-            HintsRemaining = CurrentEnglishWord.Length / 2;
             questionStartTime = DateTime.Now;
 
             if (Type == "Choice")
             {
                 GenerateChoices();
-            }
-
-            if (Type == "Listen" || Type == "Choice")
-            {
                 _voiceService.SpeakText(CurrentEnglishWord);
+            }
+            else
+            {
+                CurrentNote = WordsinSession[0].Note;
+                UserAnswer = string.Empty;
+                IsTextBoxEnabled = true;
+                QuestionCompletionTime = null;
+                HintsRemaining = CurrentEnglishWord.Length / 2;
+                if (Type == "Listen")
+                {
+                    _voiceService.SpeakText(CurrentEnglishWord);
+                }
             }
         }
 

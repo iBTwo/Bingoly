@@ -73,6 +73,11 @@
                                        Style="{StaticResource 33}"
                                        Text="{Binding Choice1}" />
                         </Grid>
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectChoiceCommand}"
+                                          CommandParameter="{Binding Choice1}"
+                                          MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
                     <Border Style="{StaticResource 32}">
                         <Grid>
@@ -89,6 +94,11 @@
                                        Style="{StaticResource 33}"
                                        Text="{Binding Choice2}" />
                         </Grid>
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectChoiceCommand}"
+                                          CommandParameter="{Binding Choice2}"
+                                          MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
@@ -107,6 +117,11 @@
                                        Style="{StaticResource 33}"
                                        Text="{Binding Choice3}" />
                         </Grid>
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectChoiceCommand}"
+                                          CommandParameter="{Binding Choice3}"
+                                          MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
                     <Border Style="{StaticResource 32}">
                         <Grid>
@@ -123,11 +138,19 @@
                                        Style="{StaticResource 33}"
                                        Text="{Binding Choice4}" />
                         </Grid>
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectChoiceCommand}"
+                                          CommandParameter="{Binding Choice4}"
+                                          MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
                 </StackPanel>
 
                 <Border Style="{StaticResource 35}">
                     <TextBlock Style="{StaticResource 36}" Text="Tiếp tục - Nhấn Space" />
+                    <Border.InputBindings>
+                        <MouseBinding Command="{Binding ContinueCommand}" MouseAction="LeftClick" />
+                    </Border.InputBindings>
                 </Border>
             </StackPanel>
         </Grid>
