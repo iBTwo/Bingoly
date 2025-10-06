@@ -29,18 +29,15 @@ namespace Bingoly.Services.Implementations
                         BelowProficient = g.Count(v => v.Proficient < 100 && v.CreatedDate.Date != today),
                         Favorite = g.Count(v => v.IsFavorite),
                         Proficient = g.Count(v => v.Proficient == 100),
-                        NewToday = g.Count(v => v.CreatedDate.Date == today)
+                        NewToday = g.Count(v => v.CreatedDate.Date == today),
+                        Wrong = g.Count(v => v.CorrectCount < v.WrongCount
+                            && (v.CorrectCount + v.WrongCount) >= 10
+                            && v.CorrectTracking < 4
+                            && v.Proficient < 80)
                     })
                     .FirstOrDefaultAsync();
 
                 var categoryCount = await context.Categories.AsNoTracking().CountAsync();
-
-                var wrongCount = await context.Vocabularies
-                    .AsNoTracking()
-                    .CountAsync(v => v.CorrectCount < v.WrongCount
-                        && (v.CorrectCount + v.WrongCount) >= 10
-                        && v.CorrectTracking < 4
-                        && v.Proficient < 80);
 
                 return new PracticeStatistics(
                     vocabStats?.BelowProficient ?? 0,
@@ -48,7 +45,7 @@ namespace Bingoly.Services.Implementations
                     categoryCount,
                     vocabStats?.Proficient ?? 0,
                     vocabStats?.NewToday ?? 0,
-                    wrongCount
+                    vocabStats?.Wrong ?? 0
                 );
             }
             catch
