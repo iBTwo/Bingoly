@@ -1,16 +1,25 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Bingoly.Services.Interfaces;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Bingoly.ViewModels
 {
     public partial class StatisticsViewModel : ObservableObject
     {
-        public StatisticsViewModel()
+        private readonly IStatisticService _statisticService;
+
+        public int TotalVocabularyCount { get; private set; }
+        public int ProficientVocabularyCount { get; private set; }
+
+        public StatisticsViewModel(IStatisticService statisticService)
         {
-            System.Diagnostics.Debug.WriteLine("33333333333333333333333333_StatisticsViewModel3 created_33333333333333333333333333");
+            _statisticService = statisticService;
         }
-        ~StatisticsViewModel()
+
+        public async Task LoadStatisticsAsync()
         {
-            System.Diagnostics.Debug.WriteLine("33333333333333333333333333_StatisticsViewModel3 destroyed_33333333333333333333333333");
+            var (total, proficient) = await _statisticService.GetVocabularyStatisticsAsync();
+            TotalVocabularyCount = total;
+            ProficientVocabularyCount = proficient;
         }
     }
 }

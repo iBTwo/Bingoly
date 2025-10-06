@@ -31,7 +31,7 @@
                     <DockPanel>
                         <StackPanel Margin="20,13,0,0">
                             <TextBlock Style="{StaticResource 8}" Text="Tổng từ vựng" />
-                            <TextBlock Style="{StaticResource 9}" Text="120,000" />
+                            <TextBlock Style="{StaticResource 9}" Text="{Binding TotalVocabularyCount, StringFormat=N0}" />
                             <TextBlock Style="{StaticResource 8}" Text="Từ" />
                         </StackPanel>
                         <Image Source="/Assets/Images/Total.png" Style="{StaticResource 10}" />
@@ -45,7 +45,7 @@
                     <DockPanel>
                         <StackPanel Margin="20,13,0,0">
                             <TextBlock Style="{StaticResource 8}" Text="Đã thành thạo" />
-                            <TextBlock Style="{StaticResource 9}" Text="120,000" />
+                            <TextBlock Style="{StaticResource 9}" Text="{Binding ProficientVocabularyCount, StringFormat=N0}" />
                             <TextBlock Style="{StaticResource 8}" Text="Từ" />
                         </StackPanel>
                         <Image Source="/Assets/Images/Proficient.png" Style="{StaticResource 10}" />

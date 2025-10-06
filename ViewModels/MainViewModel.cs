@@ -29,6 +29,9 @@ namespace Bingoly.ViewModels
 
             // Set default view to Statistics
             CurrentViewModel = _statisticsViewModel;
+
+            // Load statistics data on startup
+            _ = _statisticsViewModel.LoadStatisticsAsync();
         }
 
         [RelayCommand]
@@ -55,7 +58,7 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private void StatisticsView()
+        private async Task StatisticsView()
         {
             if (CurrentViewModel is VocabularyViewModel clean)
             {
@@ -65,6 +68,7 @@ namespace Bingoly.ViewModels
             {
                 practiceClean.OnNavigatedFrom();
             }
+            await _statisticsViewModel.LoadStatisticsAsync();
             CurrentViewModel = _statisticsViewModel;
             SelectedMenu = MenuType.StatisticsView.ToString();
         }
