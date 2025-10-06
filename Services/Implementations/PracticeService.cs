@@ -30,10 +30,10 @@ namespace Bingoly.Services.Implementations
                         Favorite = g.Count(v => v.IsFavorite),
                         Proficient = g.Count(v => v.Proficient == 100),
                         NewToday = g.Count(v => v.CreatedDate.Date == today),
-                        Wrong = g.Count(v => v.CorrectCount < v.WrongCount
-                            && (v.CorrectCount + v.WrongCount) >= 10
-                            && v.CorrectTracking < 4
-                            && v.Proficient < 80)
+                        Wrong = g.Count(v => (v.CorrectCount + v.WrongCount) >= 10
+                            && v.WrongCount * 10 >= (v.CorrectCount + v.WrongCount) * 3
+                            && v.Proficient < 80
+                            && v.CorrectTracking < 4)
                     })
                     .FirstOrDefaultAsync();
 
@@ -68,10 +68,10 @@ namespace Bingoly.Services.Implementations
                     {
                         BelowProficient = g.Count(v => v.Proficient < 100 && v.CreatedDate.Date != today),
                         Proficient = g.Count(v => v.Proficient == 100),
-                        Wrong = g.Count(v => v.CorrectCount < v.WrongCount
-                            && (v.CorrectCount + v.WrongCount) >= 10
-                            && v.CorrectTracking < 4
-                            && v.Proficient < 80)
+                        Wrong = g.Count(v => (v.CorrectCount + v.WrongCount) >= 10
+                            && v.WrongCount * 10 >= (v.CorrectCount + v.WrongCount) * 3
+                            && v.Proficient < 80
+                            && v.CorrectTracking < 4)
                     })
                     .FirstOrDefaultAsync();
 
@@ -377,11 +377,12 @@ namespace Bingoly.Services.Implementations
                 using var context = _contextFactory.CreateDbContext();
 
                 var words = await context.Vocabularies.AsNoTracking()
-                    .Where(v => v.CorrectCount < v.WrongCount
-                        && (v.CorrectCount + v.WrongCount) >= 10
-                        && v.CorrectTracking < 4
-                        && v.Proficient < 80)
-                    .OrderByDescending(v => v.WrongCount)
+                    .Where(v => (v.CorrectCount + v.WrongCount) >= 10
+                        && v.WrongCount * 10 >= (v.CorrectCount + v.WrongCount) * 3
+                        && v.Proficient < 80
+                        && v.CorrectTracking < 4)
+                    .OrderByDescending(v => v.WrongCount * 1.0 / (v.CorrectCount + v.WrongCount))
+                    .ThenByDescending(v => v.WrongCount)
                     .ThenBy(v => v.Proficient)
                     .Take(quantity)
                     .Select(v => new WordDTO
