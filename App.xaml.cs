@@ -52,6 +52,7 @@ namespace Bingoly
             services.AddSingleton<PracticeViewModel>();
             services.AddSingleton<IPracticeService, PracticeService>();
             services.AddSingleton<StatisticsViewModel>();
+            services.AddSingleton<IStatisticService, StatisticService>();
 
             services.AddSingleton<IShowDialogService, ShowDialogService>();
             services.AddTransient<IDialogOfVocabService, DialogOfVocabService>();
