@@ -87,7 +87,7 @@ namespace Bingoly.Services.Implementations
                 {
                     CategoryId = c.CategoryId,
                     CategoryName = c.CategoryName,
-                    TotalVocabulary = context.Vocabularies.Count(v => v.CategoryId == c.CategoryId)
+                    TotalVocabulary = context.Vocabularies.AsNoTracking().Count(v => v.CategoryId == c.CategoryId)
                 }).ToListAsync();
             return categories;
         }
