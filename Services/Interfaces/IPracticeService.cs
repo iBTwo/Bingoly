@@ -14,6 +14,7 @@ namespace Bingoly.Services.Interfaces
     public interface IPracticeService
     {
         Task<PracticeStatistics> GetPracticeStatisticsAsync();
+        Task<(int BelowProficient, int Proficient, int Wrong)> GetPracticeCountUpdateAsync();
         Task<IEnumerable<WordDTO>> Case1(int quantity);
         Task<IEnumerable<WordDTO>> Case2(int quantity);
         Task<IEnumerable<WordDTO>> Case3(int quantity);

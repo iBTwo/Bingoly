@@ -57,6 +57,39 @@ namespace Bingoly.Services.Implementations
             }
         }
 
+        public async Task<(int BelowProficient, int Proficient, int Wrong)> GetPracticeCountUpdateAsync()
+        {
+            try
+            {
+                using var context = _contextFactory.CreateDbContext();
+                var today = DateTime.Today;
+
+                var counts = await context.Vocabularies
+                    .AsNoTracking()
+                    .GroupBy(_ => 1)
+                    .Select(g => new
+                    {
+                        BelowProficient = g.Count(v => v.Proficient < 100 && v.CreatedDate.Date != today),
+                        Proficient = g.Count(v => v.Proficient == 100),
+                        Wrong = g.Count(v => v.CorrectCount < v.WrongCount
+                            && (v.CorrectCount + v.WrongCount) >= 10
+                            && v.CorrectTracking < 4
+                            && v.Proficient < 80)
+                    })
+                    .FirstOrDefaultAsync();
+
+                return (
+                    counts?.BelowProficient ?? 0,
+                    counts?.Proficient ?? 0,
+                    counts?.Wrong ?? 0
+                );
+            }
+            catch
+            {
+                return (0, 0, 0);
+            }
+        }
+
         public async Task<IEnumerable<WordDTO>> Case1(int quantity)
         {
             try
