@@ -158,7 +158,7 @@ namespace Bingoly.ViewModels
                 mainWindow.Show();
 
                 // Refresh counts that can change during practice
-                var count = await _practiceService.GetPracticeStatisticsAsync();
+                var count = await _practiceService.GetPracticeCountUpdateAsync();
                 TotalVocabulary = count.BelowProficient;
                 TotalVocabularyProficient = count.Proficient;
                 TotalVocabularyWrong = count.Wrong;
