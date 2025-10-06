@@ -8,12 +8,81 @@
              d:DesignWidth="1100"
              mc:Ignorable="d">
 
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Assets/Styles/StatisticsStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid Background="Transparent">
-        <TextBlock HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   FontSize="32"
-                   Foreground="White"
-                   Text="Statistics3" />
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Style="{StaticResource 2}">
+            <Border Style="{StaticResource 1}">
+                <StackPanel>
+                    <Border Style="{StaticResource 4}" />
+                    <DockPanel>
+                        <StackPanel Margin="20,13,0,0">
+                            <TextBlock Style="{StaticResource 8}" Text="Tổng từ vựng" />
+                            <TextBlock Style="{StaticResource 9}" Text="120,000" />
+                            <TextBlock Style="{StaticResource 8}" Text="Từ" />
+                        </StackPanel>
+                        <Image Source="/Assets/Images/Total.png" Style="{StaticResource 10}" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource 1}">
+                <StackPanel>
+                    <Border Style="{StaticResource 5}" />
+                    <DockPanel>
+                        <StackPanel Margin="20,13,0,0">
+                            <TextBlock Style="{StaticResource 8}" Text="Đã thành thạo" />
+                            <TextBlock Style="{StaticResource 9}" Text="120,000" />
+                            <TextBlock Style="{StaticResource 8}" Text="Từ" />
+                        </StackPanel>
+                        <Image Source="/Assets/Images/Proficient.png" Style="{StaticResource 10}" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource 1}">
+                <StackPanel>
+                    <Border Style="{StaticResource 6}" />
+                    <DockPanel>
+                        <StackPanel Margin="20,13,0,0">
+                            <TextBlock Style="{StaticResource 8}" Text="Tổng thời gian học" />
+                            <TextBlock Style="{StaticResource 9}" Text="120" />
+                            <TextBlock Style="{StaticResource 8}" Text="Giờ" />
+                        </StackPanel>
+                        <Image Source="/Assets/Images/time-management.png" Style="{StaticResource 10}" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource 1}">
+                <StackPanel>
+                    <Border Style="{StaticResource 7}" />
+                    <DockPanel>
+                        <StackPanel Margin="20,13,0,0">
+                            <TextBlock Style="{StaticResource 8}" Text="Chuỗi học liên tiếp" />
+                            <TextBlock Style="{StaticResource 9}" Text="350" />
+                            <TextBlock Style="{StaticResource 8}" Text="Ngày" />
+                        </StackPanel>
+                        <Image Source="/Assets/Images/fire.png" Style="{StaticResource 10}" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+
     </Grid>
 
 </UserControl>
