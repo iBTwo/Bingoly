@@ -4,6 +4,6 @@ namespace Bingoly.Services.Interfaces
     {
         Task<(int Total, int Proficient)> GetVocabularyStatisticsAsync();
         Task CheckAndResetStreakAsync();
-        Task UpdateDailyStudyRecordAsync(int correctCount, int wrongCount, TimeSpan duration, int proficientWords, int nonProficientWords);
+        Task UpdateDailyStudyRecordAsync(int correctCount, int wrongCount, TimeSpan duration);
     }
 }

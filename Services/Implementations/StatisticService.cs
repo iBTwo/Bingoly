@@ -50,7 +50,7 @@ namespace Bingoly.Services.Implementations
             }
         }
 
-        public async Task UpdateDailyStudyRecordAsync(int correctCount, int wrongCount, TimeSpan duration, int proficientWords, int nonProficientWords)
+        public async Task UpdateDailyStudyRecordAsync(int correctCount, int wrongCount, TimeSpan duration)
         {
             using var context = _contextFactory.CreateDbContext();
 
@@ -65,10 +65,7 @@ namespace Bingoly.Services.Implementations
                     StudyDate = today,
                     TotalStudyDuration = duration,
                     CorrectCount = correctCount,
-                    WrongCount = wrongCount,
-                    VocabulariesAdded = 0,
-                    ProficientWordsCount = proficientWords,
-                    NonProficientWordsCount = nonProficientWords
+                    WrongCount = wrongCount
                 };
                 context.DailyStudyRecords.Add(todayRecord);
 
@@ -90,9 +87,15 @@ namespace Bingoly.Services.Implementations
                 todayRecord.TotalStudyDuration += duration;
                 todayRecord.CorrectCount += correctCount;
                 todayRecord.WrongCount += wrongCount;
-                todayRecord.ProficientWordsCount += proficientWords;
-                todayRecord.NonProficientWordsCount += nonProficientWords;
             }
+
+            var proficientCount = await context.Vocabularies
+                .CountAsync(v => v.LastStudiedDate.Date == today && v.Proficient == 100);
+            var nonProficientCount = await context.Vocabularies
+                .CountAsync(v => v.LastStudiedDate.Date == today && v.Proficient < 100);
+
+            todayRecord.ProficientWordsCount = proficientCount;
+            todayRecord.NonProficientWordsCount = nonProficientCount;
 
             await context.SaveChangesAsync();
         }
