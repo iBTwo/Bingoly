@@ -30,6 +30,9 @@ namespace Bingoly.ViewModels
             // Set default view to Statistics
             CurrentViewModel = _statisticsViewModel;
 
+            // Check and reset streak on app startup
+            _ = _statisticsViewModel.CheckAndResetStreakAsync();
+
             // Load statistics data on startup
             _ = _statisticsViewModel.LoadStatisticsAsync();
         }
