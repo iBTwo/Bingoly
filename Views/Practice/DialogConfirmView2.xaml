@@ -21,7 +21,7 @@
             <StackPanel>
                 <ContentPresenter ContentTemplate="{StaticResource 2}" />
                 <TextBlock Style="{StaticResource 3}" Text="Xác nhận thoát" />
-                <TextBlock Style="{StaticResource 4}" Text="Bạn có muốn thoát khỏi phiên luyện tập? Kết quả đã làm sẽ được lưu tự động." />
+                <TextBlock Style="{StaticResource 4}" Text="Bạn có chắc chắn muốn thoát khỏi phiên luyện tập? Kết quả đã làm sẽ không được lưu!" />
                 <DockPanel Style="{StaticResource 5}">
                     <Border Style="{StaticResource 6}">
                         <TextBlock Style="{StaticResource 7}" Text="Hủy bỏ" />

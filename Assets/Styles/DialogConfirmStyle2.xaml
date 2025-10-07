@@ -108,7 +108,7 @@
                             </Storyboard>
                         </BeginStoryboard>
                     </EventTrigger>
-                    <!-- CRITICAL: Stop animation when dialog closes to prevent memory leak -->
+                    <!--  CRITICAL: Stop animation when dialog closes to prevent memory leak  -->
                     <EventTrigger RoutedEvent="Unloaded">
                         <StopStoryboard BeginStoryboardName="HeadShakeStoryboard" />
                     </EventTrigger>
@@ -132,7 +132,7 @@
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="TextAlignment" Value="Center" />
-        <Setter Property="Margin" Value="40,0" />
+        <Setter Property="Margin" Value="15,0" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="Regular" />
     </Style>
