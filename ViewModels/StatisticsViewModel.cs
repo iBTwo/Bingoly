@@ -21,5 +21,10 @@ namespace Bingoly.ViewModels
             TotalVocabularyCount = total;
             ProficientVocabularyCount = proficient;
         }
+
+        public async Task CheckAndResetStreakAsync()
+        {
+            await _statisticService.CheckAndResetStreakAsync();
+        }
     }
 }
