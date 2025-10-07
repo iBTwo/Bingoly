@@ -65,6 +65,8 @@ namespace Bingoly.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("StudyDate");
+
                     b.ToTable("DailyStudyRecords");
                 });
 

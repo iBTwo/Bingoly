@@ -1,8 +1,10 @@
+using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Bingoly.Models
 {
+    [Index(nameof(StudyDate))]
     public class DailyStudyRecord
     {
         [Key]
