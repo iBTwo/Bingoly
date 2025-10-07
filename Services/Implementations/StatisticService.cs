@@ -61,7 +61,17 @@ namespace Bingoly.Services.Implementations
         {
             using var context = _contextFactory.CreateDbContext();
 
-            var yesterday = DateTime.Today.AddDays(-1);
+            var today = DateTime.Today;
+            var yesterday = today.AddDays(-1);
+
+            var hadTodayRecord = await context.DailyStudyRecords
+                .AsNoTracking()
+                .AnyAsync(r => r.StudyDate.Date == today);
+
+            if (hadTodayRecord)
+            {
+                return;
+            }
 
             var hadYesterdayRecord = await context.DailyStudyRecords
                 .AsNoTracking()
