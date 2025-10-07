@@ -394,10 +394,17 @@ namespace Bingoly.ViewModels
                 ProgressMaximum++;
                 WrongWords.Add(currentWord);
                 _voiceService.PlayWrongSound();
+            }
 
-                // Update object in memory to sync with database
-                currentWord.CorrectTracking = 0;
-                currentWord.Proficient = Math.Max(0, Math.Min(100, currentWord.Proficient + CalculatedScoreChange));
+            // Update only unanswered instances of this word in session
+            // Don't update already answered words (especially in WrongWords) to keep difficulty
+            for (int i = CurrentQuestionIndex; i < WordsinSession!.Count; i++)
+            {
+                if (WordsinSession[i].VocabularyId == currentWord.VocabularyId)
+                {
+                    WordsinSession[i].CorrectTracking = IsCorrect ? WordsinSession[i].CorrectTracking + 1 : 0;
+                    WordsinSession[i].Proficient = Math.Max(0, Math.Min(100, WordsinSession[i].Proficient + CalculatedScoreChange));
+                }
             }
 
             var totalAnswered = CorrectAnswers + IncorrectAnswers;
@@ -456,10 +463,17 @@ namespace Bingoly.ViewModels
                 ProgressMaximum++;
                 WrongWords.Add(currentWord);
                 _voiceService.PlayWrongSound();
+            }
 
-                // Update object in memory to sync with database
-                currentWord.CorrectTracking = 0;
-                currentWord.Proficient = Math.Max(0, Math.Min(100, currentWord.Proficient + CalculatedScoreChange));
+            // Update only unanswered instances of this word in session
+            // Don't update already answered words (especially in WrongWords) to keep difficulty
+            for (int i = CurrentQuestionIndex; i < WordsinSession!.Count; i++)
+            {
+                if (WordsinSession[i].VocabularyId == currentWord.VocabularyId)
+                {
+                    WordsinSession[i].CorrectTracking = IsCorrect ? WordsinSession[i].CorrectTracking + 1 : 0;
+                    WordsinSession[i].Proficient = Math.Max(0, Math.Min(100, WordsinSession[i].Proficient + CalculatedScoreChange));
+                }
             }
 
             var totalAnswered = CorrectAnswers + IncorrectAnswers;
