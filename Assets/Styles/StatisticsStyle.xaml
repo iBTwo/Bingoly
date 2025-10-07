@@ -103,4 +103,13 @@
         <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
     </Style>
 
+    <!--  11  -->
+    <Style x:Key="11" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+
 </ResourceDictionary>

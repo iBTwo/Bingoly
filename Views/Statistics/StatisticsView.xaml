@@ -59,7 +59,7 @@
                     <DockPanel>
                         <StackPanel Margin="20,13,0,0">
                             <TextBlock Style="{StaticResource 8}" Text="Tổng thời gian học" />
-                            <TextBlock Style="{StaticResource 9}" Text="120" />
+                            <TextBlock Style="{StaticResource 9}" Text="{Binding TotalStudyHours, StringFormat=N0}" />
                             <TextBlock Style="{StaticResource 8}" Text="Giờ" />
                         </StackPanel>
                         <Image Source="/Assets/Images/time-management.png" Style="{StaticResource 10}" />
@@ -73,10 +73,13 @@
                     <DockPanel>
                         <StackPanel Margin="20,13,0,0">
                             <TextBlock Style="{StaticResource 8}" Text="Chuỗi học liên tiếp" />
-                            <TextBlock Style="{StaticResource 9}" Text="350" />
-                            <TextBlock Style="{StaticResource 8}" Text="Ngày" />
+                            <TextBlock Style="{StaticResource 9}" Text="{Binding CurrentStreak, StringFormat=N0}" />
                         </StackPanel>
-                        <Image Source="/Assets/Images/fire.png" Style="{StaticResource 10}" />
+                        <Image Source="{Binding FireImage}" Style="{StaticResource 10}" />
+                    </DockPanel>
+                    <DockPanel Margin="20,0,10,0">
+                        <TextBlock Style="{StaticResource 8}" Text="Ngày" />
+                        <TextBlock Style="{StaticResource 11}" Text="{Binding LongestStreak, StringFormat='kỷ lục {0} ngày'}" />
                     </DockPanel>
                 </StackPanel>
             </Border>
