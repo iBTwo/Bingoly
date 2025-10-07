@@ -24,6 +24,8 @@ namespace Bingoly.Models
         }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Vocabulary> Vocabularies { get; set; }
+        public DbSet<DailyStudyRecord> DailyStudyRecords { get; set; }
+        public DbSet<UserProfile> UserProfiles { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
