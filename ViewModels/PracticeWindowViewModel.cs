@@ -14,12 +14,14 @@ namespace Bingoly.ViewModels
         private readonly IShowDialogService _showDialogService;
         private readonly IPracticeService _practiceService;
         private readonly IVoiceService _voiceService;
+        private readonly IStatisticService _statisticService;
 
-        public PracticeWindowViewModel(IShowDialogService showDialogService, IPracticeService practiceService, IVoiceService voiceService)
+        public PracticeWindowViewModel(IShowDialogService showDialogService, IPracticeService practiceService, IVoiceService voiceService, IStatisticService statisticService)
         {
             _showDialogService = showDialogService;
             _practiceService = practiceService;
             _voiceService = voiceService;
+            _statisticService = statisticService;
         }
 
         public string? ModeImage { get; set; }
@@ -530,9 +532,17 @@ namespace Bingoly.ViewModels
             }
         }
 
-        [RelayCommand]
-        private void CloseConfirm3()
+        private async Task UpdateDailyStudyRecordAsync()
         {
+            var sessionDuration = TimeSpan.FromSeconds(elapsedSeconds);
+
+            await _statisticService.UpdateDailyStudyRecordAsync(CorrectAnswers, IncorrectAnswers, sessionDuration);
+        }
+
+        [RelayCommand]
+        private async Task CloseConfirm3()
+        {
+            await UpdateDailyStudyRecordAsync();
             DialogConfirm3 = null;
             Application.Current.Windows.OfType<PracticeWindow>().FirstOrDefault()?.Close();
         }
@@ -540,6 +550,7 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private async Task Confirm()
         {
+            await UpdateDailyStudyRecordAsync();
             DialogConfirm3 = null;
 
             switch (Mode)
