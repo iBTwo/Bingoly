@@ -47,7 +47,7 @@ namespace Bingoly.Services.Implementations
         {
             using var context = _contextFactory.CreateDbContext();
 
-            return await context.DailyStudyRecords.AnyAsync(r => r.StudyDate.Date == DateTime.Today);
+            return await context.DailyStudyRecords.AsNoTracking().AnyAsync(r => r.StudyDate.Date == DateTime.Today);
         }
 
         public async Task CheckAndResetStreakAsync()
