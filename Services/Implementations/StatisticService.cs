@@ -17,10 +17,17 @@ namespace Bingoly.Services.Implementations
         {
             using var context = _contextFactory.CreateDbContext();
 
-            var total = await context.Vocabularies.AsNoTracking().CountAsync();
-            var proficient = await context.Vocabularies.AsNoTracking().CountAsync(v => v.Proficient == 100);
+            var stats = await context.Vocabularies
+                .AsNoTracking()
+                .GroupBy(_ => 1)
+                .Select(g => new
+                {
+                    Total = g.Count(),
+                    Proficient = g.Count(v => v.Proficient == 100)
+                })
+                .FirstOrDefaultAsync();
 
-            return (total, proficient);
+            return (stats?.Total ?? 0, stats?.Proficient ?? 0);
         }
 
         public async Task<(int CurrentStreak, int LongestStreak, int TotalStudyHours)> GetStreakStatisticsAsync()
@@ -129,15 +136,19 @@ namespace Bingoly.Services.Implementations
                 todayRecord.WrongCount += wrongCount;
             }
 
-            var proficientCount = await context.Vocabularies
+            var counts = await context.Vocabularies
                 .AsNoTracking()
-                .CountAsync(v => v.LastStudiedDate.Date == today && v.Proficient == 100);
-            var nonProficientCount = await context.Vocabularies
-                .AsNoTracking()
-                .CountAsync(v => v.LastStudiedDate.Date == today && v.Proficient < 100);
+                .Where(v => v.LastStudiedDate.Date == today)
+                .GroupBy(_ => 1)
+                .Select(g => new
+                {
+                    Proficient = g.Count(v => v.Proficient == 100),
+                    NonProficient = g.Count(v => v.Proficient < 100)
+                })
+                .FirstOrDefaultAsync();
 
-            todayRecord.ProficientWordsCount = proficientCount;
-            todayRecord.NonProficientWordsCount = nonProficientCount;
+            todayRecord.ProficientWordsCount = counts?.Proficient ?? 0;
+            todayRecord.NonProficientWordsCount = counts?.NonProficient ?? 0;
 
             await context.SaveChangesAsync();
         }
