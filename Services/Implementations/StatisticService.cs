@@ -61,25 +61,24 @@ namespace Bingoly.Services.Implementations
         {
             using var context = _contextFactory.CreateDbContext();
 
-            var today = DateTime.Today;
-            var yesterday = today.AddDays(-1);
+            var yesterday = DateTime.Today.AddDays(-1);
 
-            var userProfile = await context.UserProfiles.FirstOrDefaultAsync();
-            if (userProfile == null)
-            {
-                userProfile = new UserProfile();
-                context.UserProfiles.Add(userProfile);
-                await context.SaveChangesAsync();
-                return;
-            }
-
-            var yesterdayRecord = await context.DailyStudyRecords
+            var hadYesterdayRecord = await context.DailyStudyRecords
                 .AsNoTracking()
-                .FirstOrDefaultAsync(r => r.StudyDate.Date == yesterday);
+                .AnyAsync(r => r.StudyDate.Date == yesterday);
 
-            if (yesterdayRecord == null)
+            if (!hadYesterdayRecord)
             {
-                userProfile.CurrentStreak = 0;
+                var userProfile = await context.UserProfiles.FirstOrDefaultAsync();
+                if (userProfile == null)
+                {
+                    userProfile = new UserProfile();
+                    context.UserProfiles.Add(userProfile);
+                }
+                else
+                {
+                    userProfile.CurrentStreak = 0;
+                }
                 await context.SaveChangesAsync();
             }
         }
