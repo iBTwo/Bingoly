@@ -33,11 +33,17 @@ namespace Bingoly.Services.Implementations
                 return (0, 0, 0);
             }
 
-            var totalStudyTime = await context.DailyStudyRecords
-                .AsNoTracking()
-                .SumAsync(r => r.TotalStudyDuration.TotalSeconds);
+            var records = await context.DailyStudyRecords.AsNoTracking().ToListAsync();
+            var totalHours = (int)records.Sum(r => r.TotalStudyDuration.TotalHours);
 
-            return (userProfile.CurrentStreak, userProfile.LongestStreak, (int)TimeSpan.FromSeconds(totalStudyTime).TotalHours);
+            return (userProfile.CurrentStreak, userProfile.LongestStreak, totalHours);
+        }
+
+        public async Task<bool> HasStudiedTodayAsync()
+        {
+            using var context = _contextFactory.CreateDbContext();
+
+            return await context.DailyStudyRecords.AnyAsync(r => r.StudyDate.Date == DateTime.Today);
         }
 
         public async Task CheckAndResetStreakAsync()
