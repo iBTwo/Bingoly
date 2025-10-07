@@ -33,8 +33,12 @@ namespace Bingoly.Services.Implementations
                 return (0, 0, 0);
             }
 
-            var records = await context.DailyStudyRecords.AsNoTracking().ToListAsync();
-            var totalHours = (int)records.Sum(r => r.TotalStudyDuration.TotalHours);
+            var durations = await context.DailyStudyRecords
+                .AsNoTracking()
+                .Select(r => r.TotalStudyDuration)
+                .ToListAsync();
+
+            var totalHours = (int)durations.Sum(d => d.TotalHours);
 
             return (userProfile.CurrentStreak, userProfile.LongestStreak, totalHours);
         }
