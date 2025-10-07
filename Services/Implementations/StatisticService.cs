@@ -23,6 +23,23 @@ namespace Bingoly.Services.Implementations
             return (total, proficient);
         }
 
+        public async Task<(int CurrentStreak, int LongestStreak, int TotalStudyHours)> GetStreakStatisticsAsync()
+        {
+            using var context = _contextFactory.CreateDbContext();
+
+            var userProfile = await context.UserProfiles.AsNoTracking().FirstOrDefaultAsync();
+            if (userProfile == null)
+            {
+                return (0, 0, 0);
+            }
+
+            var totalStudyTime = await context.DailyStudyRecords
+                .AsNoTracking()
+                .SumAsync(r => r.TotalStudyDuration.TotalSeconds);
+
+            return (userProfile.CurrentStreak, userProfile.LongestStreak, (int)TimeSpan.FromSeconds(totalStudyTime).TotalHours);
+        }
+
         public async Task CheckAndResetStreakAsync()
         {
             using var context = _contextFactory.CreateDbContext();
@@ -90,8 +107,10 @@ namespace Bingoly.Services.Implementations
             }
 
             var proficientCount = await context.Vocabularies
+                .AsNoTracking()
                 .CountAsync(v => v.LastStudiedDate.Date == today && v.Proficient == 100);
             var nonProficientCount = await context.Vocabularies
+                .AsNoTracking()
                 .CountAsync(v => v.LastStudiedDate.Date == today && v.Proficient < 100);
 
             todayRecord.ProficientWordsCount = proficientCount;
