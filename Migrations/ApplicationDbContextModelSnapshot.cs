@@ -36,6 +36,55 @@ namespace Bingoly.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("Bingoly.Models.DailyStudyRecord", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CorrectCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("NonProficientWordsCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ProficientWordsCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("StudyDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<TimeSpan>("TotalStudyDuration")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("VocabulariesAdded")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("WrongCount")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DailyStudyRecords");
+                });
+
+            modelBuilder.Entity("Bingoly.Models.UserProfile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CurrentStreak")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("LongestStreak")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("UserProfiles");
+                });
+
             modelBuilder.Entity("Bingoly.Models.Vocabulary", b =>
                 {
                     b.Property<int>("VocabularyId")
