@@ -103,7 +103,20 @@ namespace Bingoly.Services.Implementations
                     context.UserProfiles.Add(userProfile);
                 }
 
-                userProfile.CurrentStreak++;
+                var yesterday = today.AddDays(-1);
+                var hadYesterdayRecord = await context.DailyStudyRecords
+                    .AsNoTracking()
+                    .AnyAsync(r => r.StudyDate.Date == yesterday);
+
+                if (hadYesterdayRecord)
+                {
+                    userProfile.CurrentStreak++;
+                }
+                else
+                {
+                    userProfile.CurrentStreak = 1;
+                }
+
                 if (userProfile.CurrentStreak > userProfile.LongestStreak)
                 {
                     userProfile.LongestStreak = userProfile.CurrentStreak;
