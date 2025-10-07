@@ -88,20 +88,23 @@ namespace Bingoly.Services.Implementations
                 query = query.Where(xuanly => xuanly.CategoryId == categoryFilter);
             }
 
-            var data = await query.OrderByDescending(xuanly => xuanly.CreatedDate).Skip(skip).Take(take).ToListAsync();
-
-            return data.Select(xuanly => new VocabularyItemDTO
-            {
-                VocabularyId = xuanly.VocabularyId,
-                EnglishWord = xuanly.EnglishWord,
-                VietnameseWord = xuanly.VietnameseWord,
-                Pronunciation = xuanly.Pronunciation,
-                WordType = xuanly.WordType,
-                CefrLevel = xuanly.CefrLevel,
-                CorrectCount = xuanly.CorrectCount,
-                WrongCount = xuanly.WrongCount,
-                IsFavorite = xuanly.IsFavorite
-            });
+            return await query
+                .OrderByDescending(xuanly => xuanly.CreatedDate)
+                .Skip(skip)
+                .Take(take)
+                .Select(xuanly => new VocabularyItemDTO
+                {
+                    VocabularyId = xuanly.VocabularyId,
+                    EnglishWord = xuanly.EnglishWord,
+                    VietnameseWord = xuanly.VietnameseWord,
+                    Pronunciation = xuanly.Pronunciation,
+                    WordType = xuanly.WordType,
+                    CefrLevel = xuanly.CefrLevel,
+                    CorrectCount = xuanly.CorrectCount,
+                    WrongCount = xuanly.WrongCount,
+                    IsFavorite = xuanly.IsFavorite
+                })
+                .ToListAsync();
         }
 
         public async Task<bool?> UpdateFavoriteAsync(int vocabularyId, bool isFavorite)
