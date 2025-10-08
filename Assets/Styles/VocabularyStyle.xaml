@@ -1325,6 +1325,12 @@
            BasedOn="{StaticResource 38}"
            TargetType="TextBlock">
         <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Text" Value="{Binding VocabularyDetail.LastPracticedDate, StringFormat={}{0:d/M/yyyy}}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding VocabularyDetail.LastPracticedDate.Year}" Value="1">
+                <Setter Property="Text" Value="Chưa học" />
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
     <!--  40  -->
