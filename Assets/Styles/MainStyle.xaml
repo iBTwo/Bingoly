@@ -115,7 +115,7 @@
     <Style x:Key="9"
            BasedOn="{StaticResource 8}"
            TargetType="Image">
-        <Setter Property="Source" Value="/Assets/Images/analysis.png" />
+        <Setter Property="Source" Value="/Assets/Images/metrics.png" />
     </Style>
 
     <!--  10  -->
