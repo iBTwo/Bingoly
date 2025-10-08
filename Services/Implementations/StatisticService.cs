@@ -30,24 +30,25 @@ namespace Bingoly.Services.Implementations
             return (stats?.Total ?? 0, stats?.Proficient ?? 0);
         }
 
-        public async Task<(int CurrentStreak, int LongestStreak, int TotalStudyHours)> GetStreakStatisticsAsync()
+        public async Task<(int CurrentStreak, int LongestStreak, int TotalStudyHours, TimeSpan TodayDuration)> GetStreakStatisticsAsync()
         {
             using var context = _contextFactory.CreateDbContext();
 
             var userProfile = await context.UserProfiles.AsNoTracking().FirstOrDefaultAsync();
             if (userProfile == null)
             {
-                return (0, 0, 0);
+                return (0, 0, 0, TimeSpan.Zero);
             }
 
-            var durations = await context.DailyStudyRecords
+            var records = await context.DailyStudyRecords
                 .AsNoTracking()
-                .Select(r => r.TotalStudyDuration)
+                .Select(r => new { r.StudyDate, r.TotalStudyDuration })
                 .ToListAsync();
 
-            var totalHours = (int)durations.Sum(d => d.TotalHours);
+            var totalHours = (int)records.Sum(r => r.TotalStudyDuration.TotalHours);
+            var todayDuration = records.FirstOrDefault(r => r.StudyDate.Date == DateTime.Today)?.TotalStudyDuration ?? TimeSpan.Zero;
 
-            return (userProfile.CurrentStreak, userProfile.LongestStreak, totalHours);
+            return (userProfile.CurrentStreak, userProfile.LongestStreak, totalHours, todayDuration);
         }
 
         public async Task<bool> HasStudiedTodayAsync()
@@ -161,5 +162,6 @@ namespace Bingoly.Services.Implementations
 
             await context.SaveChangesAsync();
         }
+
     }
 }
