@@ -798,8 +798,18 @@
                                                    FontSize="12"
                                                    FontStyle="Italic"
                                                    FontWeight="Regular"
-                                                   Foreground="#9CA3AF"
-                                                   Text="{Binding TotalStudyCount, StringFormat={}{0} lần}" />
+                                                   Foreground="#9CA3AF">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="{Binding LastPracticedDate, StringFormat={}{0:d/M/yyyy}}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding LastPracticedDate.Year}" Value="1">
+                                                            <Setter Property="Text" Value="Chưa học" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
                                     </StackPanel>
                                 </Grid>
                                 <ControlTemplate.Triggers>

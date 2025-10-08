@@ -15,6 +15,7 @@ namespace Bingoly.Assets
         public int CorrectCount { get; set; }
         public int WrongCount { get; set; }
         public int TotalStudyCount { get; set; }
+        public DateTime LastPracticedDate { get; set; }
         [ObservableProperty]
         private bool isFavorite;
 

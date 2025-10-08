@@ -102,6 +102,7 @@ namespace Bingoly.Services.Implementations
                     CefrLevel = xuanly.CefrLevel,
                     CorrectCount = xuanly.CorrectCount,
                     WrongCount = xuanly.WrongCount,
+                    LastPracticedDate = xuanly.LastPracticedDate,
                     IsFavorite = xuanly.IsFavorite
                 })
                 .ToListAsync();
