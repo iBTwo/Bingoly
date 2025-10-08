@@ -150,6 +150,7 @@ namespace Bingoly.Services.Implementations
                         CorrectCount = vocabulary.CorrectCount,
                         WrongCount = vocabulary.WrongCount,
                         TotalStudyCount = vocabulary.TotalStudyCount,
+                        LastPracticedDate = vocabulary.LastPracticedDate,
                         Proficient = vocabulary.Proficient,
                         CategoryId = vocabulary.CategoryId,
                         CategoryName = vocabulary.Category?.CategoryName ?? "Unknown"

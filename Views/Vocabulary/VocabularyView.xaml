@@ -305,8 +305,8 @@
 
                         <Border Style="{StaticResource 37}">
                             <Grid>
-                                <TextBlock Style="{StaticResource 38}" Text="Tiến độ" />
-                                <TextBlock Style="{StaticResource 39}" Text="{Binding VocabularyDetail.CreatedDate, StringFormat='{}{0:d/M/yyyy}'}" />
+                                <TextBlock Style="{StaticResource 38}" Text="{Binding VocabularyDetail.CreatedDate, StringFormat='{}{0:d/M/yyyy}'}" />
+                                <TextBlock Style="{StaticResource 39}" Text="{Binding VocabularyDetail.LastPracticedDate, StringFormat='{}{0:d/M/yyyy}'}" />
 
                                 <lvc:PieChart x:Name="PieChart"
                                               Width="150"
