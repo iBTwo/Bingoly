@@ -147,7 +147,7 @@ namespace Bingoly.Services.Implementations
 
             var counts = await context.Vocabularies
                 .AsNoTracking()
-                .Where(v => v.LastStudiedDate.Date == today)
+                .Where(v => v.LastPracticedDate.Date == today)
                 .GroupBy(_ => 1)
                 .Select(g => new
                 {

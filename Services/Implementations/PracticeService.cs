@@ -421,6 +421,8 @@ namespace Bingoly.Services.Implementations
                     vocabulary.CorrectTracking = 0;
                 }
 
+                vocabulary.LastPracticedDate = DateTime.Now;
+
                 if (mode == "Toàn bộ")
                 {
                     vocabulary.LastStudiedDate = DateTime.Now;
