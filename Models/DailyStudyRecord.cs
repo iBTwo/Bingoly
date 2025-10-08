@@ -26,9 +26,6 @@ namespace Bingoly.Models
         public double AccuracyRate => CorrectCount + WrongCount == 0 ? 0 : (double)CorrectCount / (CorrectCount + WrongCount) * 100;
 
         [Required]
-        public int VocabulariesAdded { get; set; } = 0;
-
-        [Required]
         public int ProficientWordsCount { get; set; } = 0;
 
         [Required]
