@@ -7,6 +7,7 @@ namespace Bingoly.Models
     [Index(nameof(EnglishWord), IsUnique = true)]
     [Index(nameof(CreatedDate))]
     [Index(nameof(LastStudiedDate))]
+    [Index(nameof(LastPracticedDate))]
     [Index(nameof(Proficient))]
     [Index(nameof(CorrectTracking))]
     [Index(nameof(IsFavorite))]
