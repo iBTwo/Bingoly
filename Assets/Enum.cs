@@ -8,7 +8,7 @@ namespace Bingoly.Assets
 {
     public enum MenuType
     {
-        VocabularyView, PracticeView, StatisticsView
+        VocabularyView, PracticeView, StatisticsView, EstablishView
     }
 
     public enum CEFR

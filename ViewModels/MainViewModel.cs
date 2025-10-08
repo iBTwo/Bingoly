@@ -10,6 +10,7 @@ namespace Bingoly.ViewModels
         private readonly VocabularyViewModel _vocabularyViewModel;
         private readonly PracticeViewModel _practiceViewModel;
         private readonly StatisticsViewModel _statisticsViewModel;
+        private readonly EstablishViewModel _establishViewModel;
 
         [ObservableProperty]
         private ObservableObject? currentViewModel;
@@ -21,11 +22,13 @@ namespace Bingoly.ViewModels
         (
             VocabularyViewModel vocabularyViewModel,
             PracticeViewModel practiceViewModel,
-            StatisticsViewModel statisticsViewModel)
+            StatisticsViewModel statisticsViewModel,
+            EstablishViewModel establishViewModel)
         {
             _vocabularyViewModel = vocabularyViewModel;
             _practiceViewModel = practiceViewModel;
             _statisticsViewModel = statisticsViewModel;
+            _establishViewModel = establishViewModel;
 
             // Set default view to Statistics
             CurrentViewModel = _statisticsViewModel;
@@ -74,6 +77,21 @@ namespace Bingoly.ViewModels
             await _statisticsViewModel.LoadStatisticsAsync();
             CurrentViewModel = _statisticsViewModel;
             SelectedMenu = MenuType.StatisticsView.ToString();
+        }
+
+        [RelayCommand]
+        private void EstablishView()
+        {
+            if (CurrentViewModel is VocabularyViewModel clean)
+            {
+                clean.OnNavigatedFrom();
+            }
+            if (CurrentViewModel is PracticeViewModel practiceClean)
+            {
+                practiceClean.OnNavigatedFrom();
+            }
+            CurrentViewModel = _establishViewModel;
+            SelectedMenu = MenuType.EstablishView.ToString();
         }
 
         // 4. Drag cửa sổ

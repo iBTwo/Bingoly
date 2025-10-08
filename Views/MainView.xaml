@@ -81,6 +81,15 @@
                         <Image Style="{StaticResource 9}" />
                         <TextBlock Style="{StaticResource 7}" Text="Thống kê" />
                     </StackPanel>
+                    <!--  Thiếp lập  -->
+                    <StackPanel Style="{StaticResource 18}">
+                        <!--  Gán lệnh click  -->
+                        <StackPanel.InputBindings>
+                            <MouseBinding Command="{Binding EstablishViewCommand}" Gesture="LeftClick" />
+                        </StackPanel.InputBindings>
+                        <Image Style="{StaticResource 19}" />
+                        <TextBlock Style="{StaticResource 7}" Text="Thiếp lập" />
+                    </StackPanel>
                 </StackPanel>
             </Grid>
 
@@ -134,6 +143,9 @@
                         </DataTemplate>
                         <DataTemplate DataType="{x:Type vm:StatisticsViewModel}">
                             <views:StatisticsView />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type vm:EstablishViewModel}">
+                            <views:EstablishView />
                         </DataTemplate>
                     </ContentControl.Resources>
                 </ContentControl>

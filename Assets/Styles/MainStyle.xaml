@@ -245,6 +245,46 @@
         </Style.Triggers>
     </Style>
 
+    <!--  18  -->
+    <Style x:Key="18" TargetType="StackPanel">
+        <Setter Property="Height" Value="50" />
+        <Setter Property="Margin" Value="0,20,0,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Background" Value="Transparent" />
+        <Style.Triggers>
+            <!--  Hover  -->
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0.0" Color="#080F31" />
+                            <GradientStop Offset="1.0" Color="#0F1CAD" />
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <!--  Active  -->
+            <DataTrigger Binding="{Binding SelectedMenu}" Value="EstablishView">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0.0" Color="#FF140D4E" />
+                            <GradientStop Offset="1.0" Color="#FF3B15B8" />
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  19  -->
+    <Style x:Key="19"
+           BasedOn="{StaticResource 8}"
+           TargetType="Image">
+        <Setter Property="Source" Value="/Assets/Images/adjustment.png" />
+    </Style>
+
 
 
 </ResourceDictionary>
