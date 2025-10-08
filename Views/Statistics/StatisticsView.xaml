@@ -86,6 +86,15 @@
 
         </StackPanel>
 
+        <Border Grid.Row="1" Style="{StaticResource 12}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource 13}" Text="Mục tiêu học trong 1 giờ" />
+                <ProgressBar Maximum="100"
+                             Style="{StaticResource 14}"
+                             Value="70" />
+            </StackPanel>
+        </Border>
+
     </Grid>
 
 </UserControl>
