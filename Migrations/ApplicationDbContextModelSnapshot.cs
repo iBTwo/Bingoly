@@ -114,6 +114,9 @@ namespace Bingoly.Migrations
                     b.Property<bool>("IsFavorite")
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime>("LastPracticedDate")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("LastProficientStudiedDate")
                         .HasColumnType("TEXT");
 
@@ -157,6 +160,8 @@ namespace Bingoly.Migrations
                         .IsUnique();
 
                     b.HasIndex("IsFavorite");
+
+                    b.HasIndex("LastPracticedDate");
 
                     b.HasIndex("LastStudiedDate");
 
