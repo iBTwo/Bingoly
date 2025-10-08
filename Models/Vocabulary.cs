@@ -60,10 +60,10 @@ namespace Bingoly.Models
         public int CorrectTracking { get; set; } = 0;
 
         [Required]
-        public DateTime LastStudiedDate { get; set; } = DateTime.Now;
+        public DateTime LastStudiedDate { get; set; } = DateTime.MinValue;
 
         [Required]
-        public DateTime LastProficientStudiedDate { get; set; } = DateTime.Now;
+        public DateTime LastProficientStudiedDate { get; set; } = DateTime.MinValue;
 
         public int? CategoryId { get; set; }
 
