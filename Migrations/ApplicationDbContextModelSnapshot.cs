@@ -57,9 +57,6 @@ namespace Bingoly.Migrations
                     b.Property<TimeSpan>("TotalStudyDuration")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("VocabulariesAdded")
-                        .HasColumnType("INTEGER");
-
                     b.Property<int>("WrongCount")
                         .HasColumnType("INTEGER");
 
