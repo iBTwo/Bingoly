@@ -40,6 +40,13 @@
 
             <!--  Left SideBar  -->
             <Grid Grid.Column="0" Background="#121628">
+                <Grid.Effect>
+                    <DropShadowEffect BlurRadius="15"
+                                      Direction="0"
+                                      Opacity="0.5"
+                                      ShadowDepth="5"
+                                      Color="Black" />
+                </Grid.Effect>
                 <StackPanel>
                     <!--  Logo  -->
                     <StackPanel Height="70" Orientation="Horizontal">
