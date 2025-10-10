@@ -47,6 +47,10 @@ namespace Bingoly.ViewModels
             {
                 practiceClean.OnNavigatedFrom();
             }
+            if (CurrentViewModel is EstablishViewModel establishSave)
+            {
+                establishSave.OnNavigatedFrom();
+            }
             CurrentViewModel = _vocabularyViewModel;
             SelectedMenu = MenuType.VocabularyView.ToString();
         }
@@ -57,6 +61,10 @@ namespace Bingoly.ViewModels
             if (CurrentViewModel is VocabularyViewModel clean)
             {
                 clean.OnNavigatedFrom();
+            }
+            if (CurrentViewModel is EstablishViewModel establishSave)
+            {
+                establishSave.OnNavigatedFrom();
             }
             await _practiceViewModel.LoadCountDataAsync();
             CurrentViewModel = _practiceViewModel;
@@ -73,6 +81,10 @@ namespace Bingoly.ViewModels
             if (CurrentViewModel is PracticeViewModel practiceClean)
             {
                 practiceClean.OnNavigatedFrom();
+            }
+            if (CurrentViewModel is EstablishViewModel establishSave)
+            {
+                establishSave.OnNavigatedFrom();
             }
             await _statisticsViewModel.LoadStatisticsAsync();
             CurrentViewModel = _statisticsViewModel;

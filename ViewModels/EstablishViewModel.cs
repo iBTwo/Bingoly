@@ -1,9 +1,20 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Bingoly.Models;
+using Bingoly.Services.Interfaces;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Bingoly.ViewModels
 {
     public partial class EstablishViewModel : ObservableObject
     {
+        private readonly IEstablishService _establishService;
+        private bool _isDirty = false;
+
+        public EstablishViewModel(IEstablishService establishService)
+        {
+            _establishService = establishService;
+            LoadSettingsAsync();
+        }
+
         [ObservableProperty]
         private int dailyStudyTime = 15;
 
@@ -36,5 +47,62 @@ namespace Bingoly.ViewModels
 
         [ObservableProperty]
         private bool autoFillCefrLevel = true;
+
+        partial void OnDailyStudyTimeChanged(int value) => _isDirty = true;
+        partial void OnNonProficientWordsChanged(int value) => _isDirty = true;
+        partial void OnProficientWordsChanged(int value) => _isDirty = true;
+        partial void OnIsSoundEnabledChanged(bool value) => _isDirty = true;
+        partial void OnVoiceRateChanged(int value) => _isDirty = true;
+        partial void OnVoiceVolumeChanged(int value) => _isDirty = true;
+        partial void OnAutoCapitalizeEnglishChanged(bool value) => _isDirty = true;
+        partial void OnAutoCapitalizeVietnameseChanged(bool value) => _isDirty = true;
+        partial void OnAutoFillPronunciationChanged(bool value) => _isDirty = true;
+        partial void OnAutoFillWordTypeChanged(bool value) => _isDirty = true;
+        partial void OnAutoFillCefrLevelChanged(bool value) => _isDirty = true;
+
+        private async void LoadSettingsAsync()
+        {
+            var profile = await _establishService.LoadSettingsAsync();
+
+            DailyStudyTime = profile.DailyStudyTime;
+            NonProficientWords = profile.NonProficientWords;
+            ProficientWords = profile.ProficientWords;
+            IsSoundEnabled = profile.IsSoundEnabled;
+            VoiceRate = profile.VoiceRate;
+            VoiceVolume = profile.VoiceVolume;
+            AutoCapitalizeEnglish = profile.AutoCapitalizeEnglish;
+            AutoCapitalizeVietnamese = profile.AutoCapitalizeVietnamese;
+            AutoFillPronunciation = profile.AutoFillPronunciation;
+            AutoFillWordType = profile.AutoFillWordType;
+            AutoFillCefrLevel = profile.AutoFillCefrLevel;
+
+            _isDirty = false;
+        }
+
+        public async void OnNavigatedFrom()
+        {
+            if (!_isDirty)
+            {
+                return;
+            }
+
+            var profile = new UserProfile
+            {
+                DailyStudyTime = DailyStudyTime,
+                NonProficientWords = NonProficientWords,
+                ProficientWords = ProficientWords,
+                IsSoundEnabled = IsSoundEnabled,
+                VoiceRate = VoiceRate,
+                VoiceVolume = VoiceVolume,
+                AutoCapitalizeEnglish = AutoCapitalizeEnglish,
+                AutoCapitalizeVietnamese = AutoCapitalizeVietnamese,
+                AutoFillPronunciation = AutoFillPronunciation,
+                AutoFillWordType = AutoFillWordType,
+                AutoFillCefrLevel = AutoFillCefrLevel
+            };
+
+            await _establishService.SaveSettingsAsync(profile);
+            _isDirty = false;
+        }
     }
 }
