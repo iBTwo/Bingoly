@@ -16,6 +16,7 @@ namespace Bingoly.ViewModels
         private readonly IDialogOfVocabService _DialogOfVocab;
         private readonly IShowDialogService _ShowDialogService;
         private readonly ICategoryService _CategoryService;
+        private readonly EstablishViewModel _establishViewModel;
 
         public string? Title { get; set; }
         public string? Icon { get; set; }
@@ -63,13 +64,15 @@ namespace Bingoly.ViewModels
             Action<VocabularyItemDetailDTO?> callback,
             IDialogOfVocabService dialogOfVocab,
             IShowDialogService showDialogService,
-            ICategoryService categoryService
+            ICategoryService categoryService,
+            EstablishViewModel establishViewModel
         )
         {
             _callback = callback;
             _DialogOfVocab = dialogOfVocab;
             _ShowDialogService = showDialogService;
             _CategoryService = categoryService;
+            _establishViewModel = establishViewModel;
 
             CefrList = new ObservableCollection<CefrItem>(_DialogOfVocab.GetCefr());
             TypeOfWord = new ObservableCollection<TypeOfWord>(_DialogOfVocab.GetTypeOfWord());
@@ -311,12 +314,25 @@ namespace Bingoly.ViewModels
         // Auto-capitalize first letter of English word
         partial void OnEnglishWordChanged(string value)
         {
-            if (!string.IsNullOrEmpty(value) && value.Length > 0)
+            if (_establishViewModel.AutoCapitalizeEnglish && !string.IsNullOrEmpty(value) && value.Length > 0)
             {
                 var firstChar = value[0];
                 if (char.IsLower(firstChar))
                 {
                     EnglishWord = char.ToUpper(firstChar) + value.Substring(1);
+                }
+            }
+        }
+
+        // Auto-capitalize first letter of Vietnamese word
+        partial void OnVietnameseWordChanged(string value)
+        {
+            if (_establishViewModel.AutoCapitalizeVietnamese && !string.IsNullOrEmpty(value) && value.Length > 0)
+            {
+                var firstChar = value[0];
+                if (char.IsLower(firstChar))
+                {
+                    VietnameseWord = char.ToUpper(firstChar) + value.Substring(1);
                 }
             }
         }

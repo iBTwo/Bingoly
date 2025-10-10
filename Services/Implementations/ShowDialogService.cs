@@ -10,20 +10,24 @@ namespace Bingoly.Services.Implementations
         private readonly IDialogOfVocabService _DialogOfVacab;
         private readonly ICategoryService _CategoryService;
         private readonly IVocabularyService _VocabularyService;
+        private readonly EstablishViewModel _establishViewModel;
+
         public ShowDialogService
         (
             IDialogOfVocabService dialogOfVacab,
             ICategoryService categoryService,
-            IVocabularyService vocabularyService
+            IVocabularyService vocabularyService,
+            EstablishViewModel establishViewModel
         )
         {
             _DialogOfVacab = dialogOfVacab;
             _CategoryService = categoryService;
             _VocabularyService = vocabularyService;
+            _establishViewModel = establishViewModel;
         }
         public DialogOfVocabularyViewModel ShowDialogVocab(string icon, string title, Action<VocabularyItemDetailDTO?> callback)
         {
-            var dialog = new DialogOfVocabularyViewModel(callback, _DialogOfVacab, this, _CategoryService);
+            var dialog = new DialogOfVocabularyViewModel(callback, _DialogOfVacab, this, _CategoryService, _establishViewModel);
             dialog.Icon = icon;
             dialog.Title = title;
             return dialog;
