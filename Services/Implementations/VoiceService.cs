@@ -15,8 +15,6 @@ namespace Bingoly.Services.Implementations
         public VoiceService()
         {
             _synthesizer = new SpeechSynthesizer();
-            _synthesizer.Rate = 0;
-            _synthesizer.Volume = 100;
             _correctSoundPlayer = new SoundPlayer("Assets/Correct.WAV");
             _wrongSoundPlayer = new SoundPlayer("Assets/Incorrect.WAV");
         }
