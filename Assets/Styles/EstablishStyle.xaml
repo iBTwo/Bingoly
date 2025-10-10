@@ -459,7 +459,14 @@
         <Setter Property="SmallChange" Value="1" />
         <Setter Property="LargeChange" Value="1" />
         <Setter Property="TickFrequency" Value="1" />
-        <Setter Property="Margin" Value="20,5"/>
+        <Setter Property="Margin" Value="20,5" />
+    </Style>
+
+    <!--  24  -->
+    <Style x:Key="24"
+           BasedOn="{StaticResource 19}"
+           TargetType="Border">
+        <Setter Property="Margin" Value="20,0,20,20" />
     </Style>
 
 

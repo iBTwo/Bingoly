@@ -21,5 +21,20 @@ namespace Bingoly.ViewModels
 
         [ObservableProperty]
         private int voiceVolume = 100;
+
+        [ObservableProperty]
+        private bool autoCapitalizeEnglish = true;
+
+        [ObservableProperty]
+        private bool autoCapitalizeVietnamese = true;
+
+        [ObservableProperty]
+        private bool autoFillPronunciation = true;
+
+        [ObservableProperty]
+        private bool autoFillWordType = true;
+
+        [ObservableProperty]
+        private bool autoFillCefrLevel = true;
     }
 }

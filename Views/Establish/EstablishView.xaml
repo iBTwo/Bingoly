@@ -135,6 +135,57 @@
             </Border>
         </StackPanel>
 
+        <StackPanel Grid.Column="3" Margin="0,10,0,0">
+            <Border Style="{StaticResource 1}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Assets/Images/uppercase-and-lowercase-letter.png" Style="{StaticResource 2}" />
+                        <TextBlock Style="{StaticResource 3}" Text="Viết hoa tự động khi thêm từ" />
+                    </StackPanel>
+                    <Border Style="{StaticResource 24}">
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource 20}" Text="Chữ cái đầu tiếng anh" />
+                            <CheckBox IsChecked="{Binding AutoCapitalizeEnglish}" Style="{StaticResource 21}" />
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource 24}">
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource 20}" Text="Chữ cái đầu tiếng việt" />
+                            <CheckBox IsChecked="{Binding AutoCapitalizeVietnamese}" Style="{StaticResource 21}" />
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource 11}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Assets/Images/charging.png" Style="{StaticResource 2}" />
+                        <TextBlock Style="{StaticResource 3}" Text="Tự động điền" />
+                    </StackPanel>
+                    <Border Style="{StaticResource 24}">
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource 20}" Text="Phiên âm" />
+                            <CheckBox IsChecked="{Binding AutoFillPronunciation}" Style="{StaticResource 21}" />
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource 24}">
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource 20}" Text="Loại từ" />
+                            <CheckBox IsChecked="{Binding AutoFillWordType}" Style="{StaticResource 21}" />
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource 24}">
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource 20}" Text="CEFR Level (oxford)" />
+                            <CheckBox IsChecked="{Binding AutoFillCefrLevel}" Style="{StaticResource 21}" />
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+
 
     </Grid>
 </UserControl>
