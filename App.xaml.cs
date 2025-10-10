@@ -54,6 +54,7 @@ namespace Bingoly
             services.AddSingleton<StatisticsViewModel>();
             services.AddSingleton<IStatisticService, StatisticService>();
             services.AddSingleton<EstablishViewModel>();
+            services.AddSingleton<IEstablishService, EstablishService>();
 
             services.AddSingleton<IShowDialogService, ShowDialogService>();
             services.AddTransient<IDialogOfVocabService, DialogOfVocabService>();
