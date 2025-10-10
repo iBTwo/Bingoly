@@ -15,13 +15,15 @@ namespace Bingoly.ViewModels
         private readonly IPracticeService _practiceService;
         private readonly IVoiceService _voiceService;
         private readonly IStatisticService _statisticService;
+        private readonly EstablishViewModel _establishViewModel;
 
-        public PracticeWindowViewModel(IShowDialogService showDialogService, IPracticeService practiceService, IVoiceService voiceService, IStatisticService statisticService)
+        public PracticeWindowViewModel(IShowDialogService showDialogService, IPracticeService practiceService, IVoiceService voiceService, IStatisticService statisticService, EstablishViewModel establishViewModel)
         {
             _showDialogService = showDialogService;
             _practiceService = practiceService;
             _voiceService = voiceService;
             _statisticService = statisticService;
+            _establishViewModel = establishViewModel;
         }
 
         public string? ModeImage { get; set; }
@@ -386,14 +388,20 @@ namespace Bingoly.ViewModels
             if (IsCorrect)
             {
                 CorrectAnswers++;
-                _voiceService.PlayCorrectSoundOnly();
+                if (_establishViewModel.IsSoundEnabled)
+                {
+                    _voiceService.PlayCorrectSoundOnly();
+                }
             }
             else
             {
                 IncorrectAnswers++;
                 ProgressMaximum++;
                 WrongWords.Add(currentWord);
-                _voiceService.PlayWrongSound();
+                if (_establishViewModel.IsSoundEnabled)
+                {
+                    _voiceService.PlayWrongSound();
+                }
             }
 
             // Update only unanswered instances of this word in session
@@ -448,13 +456,16 @@ namespace Bingoly.ViewModels
             if (IsCorrect)
             {
                 CorrectAnswers++;
-                if (Type == "Listen")
+                if (_establishViewModel.IsSoundEnabled)
                 {
-                    _voiceService.PlayCorrectSoundOnly();
-                }
-                else
-                {
-                    _voiceService.PlayCorrectSound(CurrentEnglishWord!);
+                    if (Type == "Listen")
+                    {
+                        _voiceService.PlayCorrectSoundOnly();
+                    }
+                    else
+                    {
+                        _voiceService.PlayCorrectSound(CurrentEnglishWord!);
+                    }
                 }
             }
             else
@@ -462,7 +473,10 @@ namespace Bingoly.ViewModels
                 IncorrectAnswers++;
                 ProgressMaximum++;
                 WrongWords.Add(currentWord);
-                _voiceService.PlayWrongSound();
+                if (_establishViewModel.IsSoundEnabled)
+                {
+                    _voiceService.PlayWrongSound();
+                }
             }
 
             // Update only unanswered instances of this word in session
