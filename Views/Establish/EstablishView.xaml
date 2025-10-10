@@ -1,16 +1,141 @@
 ﻿<UserControl x:Class="Bingoly.Views.EstablishView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:behaviors="clr-namespace:Bingoly.Assets.Behaviors"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:local="clr-namespace:Bingoly.Views"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             d:DesignHeight="450"
-             d:DesignWidth="800"
+             d:DesignHeight="770"
+             d:DesignWidth="1100"
              mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Assets/Styles/EstablishStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
-        <TextBlock HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   Foreground="Red"
-                   Text="Establish" />
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="30" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="20" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="30" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="1" Margin="0,10,0,0">
+            <!--  Quàn lý dữ liệu  -->
+            <Border Style="{StaticResource 1}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Assets/Images/database.png" Style="{StaticResource 2}" />
+                        <TextBlock Style="{StaticResource 3}" Text="Quản lý dữ liệu" />
+                    </StackPanel>
+                    <Border Style="{StaticResource 4}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource 5}" Text="Dung lượng dữ liệu" />
+                            <TextBlock Style="{StaticResource 6}" Text="2,3 MB" />
+                        </StackPanel>
+                    </Border>
+                    <DockPanel Margin="20,15">
+                        <Border Style="{StaticResource 7}">
+                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                <Image Source="/Assets/Images/import.png" Style="{StaticResource 9}" />
+                                <TextBlock Style="{StaticResource 10}" Text="Import" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource 8}">
+                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                <Image Source="/Assets/Images/export.png" Style="{StaticResource 9}" />
+                                <TextBlock Style="{StaticResource 10}" Text="Export" />
+                            </StackPanel>
+                        </Border>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <!--  Mục tiêu học tập  -->
+            <Border Style="{StaticResource 11}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Assets/Images/dart-board.png" Style="{StaticResource 2}" />
+                        <TextBlock Style="{StaticResource 3}" Text="Mục tiêu học tập" />
+                    </StackPanel>
+
+                    <DockPanel Margin="20,-10">
+                        <TextBlock Style="{StaticResource 12}" Text="Thời gian học mỗi ngày" />
+                        <Border Style="{StaticResource 14}">
+                            <TextBlock Style="{StaticResource 13}" Text="{Binding DailyStudyTime, StringFormat={}{0} phút}" />
+                        </Border>
+                    </DockPanel>
+                    <Slider Style="{StaticResource 15}" Value="{Binding DailyStudyTime}" />
+
+                    <DockPanel Margin="20,-10">
+                        <TextBlock Style="{StaticResource 12}" Text="Từ chưa thành thạo" />
+                        <Border Style="{StaticResource 14}">
+                            <TextBlock Style="{StaticResource 13}" Text="{Binding NonProficientWords, StringFormat={}{0} từ}" />
+                        </Border>
+                    </DockPanel>
+                    <Slider Maximum="100"
+                            Style="{StaticResource 16}"
+                            Value="{Binding NonProficientWords}" />
+
+                    <DockPanel Margin="20,-10">
+                        <TextBlock Style="{StaticResource 12}" Text="Từ thành thạo" />
+                        <Border Style="{StaticResource 14}">
+                            <TextBlock Style="{StaticResource 13}" Text="{Binding ProficientWords, StringFormat={}{0} từ}" />
+                        </Border>
+                    </DockPanel>
+                    <Slider Style="{StaticResource 17}" Value="{Binding ProficientWords}" />
+                </StackPanel>
+            </Border>
+
+
+            <!--  Âm thanh  -->
+            <Border Style="{StaticResource 18}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Assets/Images/broadcast.png" Style="{StaticResource 2}" />
+                        <TextBlock Style="{StaticResource 3}" Text="Âm thanh" />
+                    </StackPanel>
+                    <Border Style="{StaticResource 19}">
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource 20}" Text="Âm thanh trả lời (Đúng/Sai)" />
+                            <CheckBox IsChecked="{Binding IsSoundEnabled}" Style="{StaticResource 21}" />
+                        </DockPanel>
+                    </Border>
+
+                    <DockPanel Margin="20,15,20,0">
+                        <TextBlock Style="{StaticResource 12}" Text="Tốc độ phát âm từ" />
+                        <Border Style="{StaticResource 14}">
+                            <TextBlock Style="{StaticResource 13}" Text="{Binding VoiceRate, StringFormat=x{0}}" />
+                        </Border>
+                    </DockPanel>
+                    <Slider Style="{StaticResource 22}" Value="{Binding VoiceRate}">
+                        <i:Interaction.Behaviors>
+                            <behaviors:CenterSliderFillBehavior />
+                        </i:Interaction.Behaviors>
+                    </Slider>
+
+                    <DockPanel Margin="20,-10,20,0">
+                        <TextBlock Style="{StaticResource 12}" Text="Âm lượng" />
+                        <Border Style="{StaticResource 14}">
+                            <TextBlock Style="{StaticResource 13}" Text="{Binding VoiceVolume, StringFormat={}{0}%}" />
+                        </Border>
+                    </DockPanel>
+                    <Slider Maximum="100"
+                            Style="{StaticResource 23}"
+                            Value="{Binding VoiceVolume}" />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+
+
     </Grid>
 </UserControl>
