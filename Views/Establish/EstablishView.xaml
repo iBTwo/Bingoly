@@ -133,7 +133,6 @@
                             Value="{Binding VoiceVolume}" />
                 </StackPanel>
             </Border>
-
         </StackPanel>
 
 
