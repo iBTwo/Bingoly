@@ -27,6 +27,16 @@ namespace Bingoly.Services.Implementations
             _synthesizer.SelectVoice(voiceName);
         }
 
+        public void SetVolume(int volume)
+        {
+            _synthesizer.Volume = Math.Clamp(volume, 0, 100);
+        }
+
+        public void SetRate(int rate)
+        {
+            _synthesizer.Rate = Math.Clamp(rate, -10, 10);
+        }
+
         public void SpeakText(string text)
         {
             if (_disposed)

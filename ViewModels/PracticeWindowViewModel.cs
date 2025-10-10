@@ -679,6 +679,9 @@ namespace Bingoly.ViewModels
 
         public async Task NewPracticeSession()
         {
+            _voiceService.SetVolume(_establishViewModel.VoiceVolume);
+            _voiceService.SetRate(_establishViewModel.VoiceRate);
+
             ShuffleWords();
             TotalQuestions = WordsinSession!.Count;
             ProgressMaximum = TotalQuestions;
