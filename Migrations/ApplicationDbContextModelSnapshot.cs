@@ -73,10 +73,43 @@ namespace Bingoly.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("AutoCapitalizeEnglish")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("AutoCapitalizeVietnamese")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("AutoFillCefrLevel")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("AutoFillPronunciation")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("AutoFillWordType")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("CurrentStreak")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("DailyStudyTime")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsSoundEnabled")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("LongestStreak")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("NonProficientWords")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ProficientWords")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("VoiceRate")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("VoiceVolume")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
