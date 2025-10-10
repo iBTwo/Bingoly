@@ -98,55 +98,68 @@ namespace Bingoly.ViewModels
             }
             System.Diagnostics.Debug.WriteLine("chạy");
             CacheEnglishWord = EnglishWord;
-            var (pronunciation, typeOfWords, isNetworkError) = await _DialogOfVocab.CallAPI(EnglishWord);
 
-            if (isNetworkError)
+            if (_establishViewModel.AutoFillPronunciation || _establishViewModel.AutoFillWordType)
             {
-                Note = "Internet connection required for autofill pronunciation and Type of Word";
-            }
+                var (pronunciation, typeOfWords, isNetworkError) = await _DialogOfVocab.CallAPI(EnglishWord);
 
-            Pronunciation = pronunciation;
-
-            foreach (var xuanly in TypeOfWord)
-            {
-                xuanly.IsSelected = false;
-            }
-            selectedTypeSet.Clear();
-            SelectedTypeOfWords = null;
-
-            if (!string.IsNullOrEmpty(typeOfWords))
-            {
-                var parts = typeOfWords.Split(", ", StringSplitOptions.RemoveEmptyEntries);
-                foreach (var part in parts)
+                if (isNetworkError)
                 {
-                    var Item = TypeOfWord.FirstOrDefault(xuanly => xuanly.Type!.Equals(part, StringComparison.OrdinalIgnoreCase));
-                    if (Item != null && !Item.IsSelected)
+                    Note = "Internet connection required for autofill pronunciation and Type of Word";
+                }
+
+                if (_establishViewModel.AutoFillPronunciation)
+                {
+                    Pronunciation = pronunciation;
+                }
+
+                if (_establishViewModel.AutoFillWordType)
+                {
+                    foreach (var xuanly in TypeOfWord)
                     {
-                        SelectTypeOfWord(Item);
+                        xuanly.IsSelected = false;
+                    }
+                    selectedTypeSet.Clear();
+                    SelectedTypeOfWords = null;
+
+                    if (!string.IsNullOrEmpty(typeOfWords))
+                    {
+                        var parts = typeOfWords.Split(", ", StringSplitOptions.RemoveEmptyEntries);
+                        foreach (var part in parts)
+                        {
+                            var Item = TypeOfWord.FirstOrDefault(xuanly => xuanly.Type!.Equals(part, StringComparison.OrdinalIgnoreCase));
+                            if (Item != null && !Item.IsSelected)
+                            {
+                                SelectTypeOfWord(Item);
+                            }
+                        }
                     }
                 }
             }
 
-            foreach (var xuanly in CefrList)
+            if (_establishViewModel.AutoFillCefrLevel)
             {
-                xuanly.IsSelected = false;
-            }
-            SelectedCefr = null;
+                foreach (var xuanly in CefrList)
+                {
+                    xuanly.IsSelected = false;
+                }
+                SelectedCefr = null;
 
-            var (cefr, isJsonError) = _DialogOfVocab.CallJson(EnglishWord);
+                var (cefr, isJsonError) = _DialogOfVocab.CallJson(EnglishWord);
 
-            if (isJsonError)
-            {
-                Note = "Error in JSON autofill file for CEFR";
-                return;
-            }
+                if (isJsonError)
+                {
+                    Note = "Error in JSON autofill file for CEFR";
+                    return;
+                }
 
-            if (!string.IsNullOrEmpty(cefr))
-            {
-                var CerfrItem = CefrList.FirstOrDefault(xuanly => xuanly.CEFR!.Equals(cefr));
+                if (!string.IsNullOrEmpty(cefr))
+                {
+                    var CerfrItem = CefrList.FirstOrDefault(xuanly => xuanly.CEFR!.Equals(cefr));
 
-                CerfrItem!.IsSelected = true;
-                SelectedCefr = CerfrItem.CEFR;
+                    CerfrItem!.IsSelected = true;
+                    SelectedCefr = CerfrItem.CEFR;
+                }
             }
         }
 
