@@ -14,6 +14,7 @@ namespace Bingoly.ViewModels
         private readonly PracticeWindowViewModel _practiceWindowViewModel;
         private readonly IShowDialogService _showDialogService;
         private readonly IVocabularyService _vocabularyService;
+        private readonly EstablishViewModel _establishViewModel;
 
         public ObservableCollection<string> AvailableVoices { get; }
 
@@ -72,7 +73,8 @@ namespace Bingoly.ViewModels
             IPracticeService practiceService,
             PracticeWindowViewModel practiceWindowViewModel,
             IShowDialogService showDialogService,
-            IVocabularyService vocabularyService
+            IVocabularyService vocabularyService,
+            EstablishViewModel establishViewModel
         )
         {
             _voiceService = voiceService;
@@ -85,6 +87,7 @@ namespace Bingoly.ViewModels
             SelectedVoice = AvailableVoices.FirstOrDefault()!;
 
             _practiceWindowViewModel = practiceWindowViewModel;
+            _establishViewModel = establishViewModel;
         }
 
         [RelayCommand]
@@ -220,6 +223,9 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void PreviewVoice()
         {
+            _voiceService.SetVolume(_establishViewModel.VoiceVolume);
+            _voiceService.SetRate(_establishViewModel.VoiceRate);
+
             _voiceService.SpeakText("Hello, this is a voice preview test. Nice too meet you");
         }
 
