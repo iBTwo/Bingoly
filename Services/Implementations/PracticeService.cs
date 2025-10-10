@@ -33,7 +33,8 @@ namespace Bingoly.Services.Implementations
                         Wrong = g.Count(v => (v.CorrectCount + v.WrongCount) >= 10
                             && v.WrongCount * 10 >= (v.CorrectCount + v.WrongCount) * 3
                             && v.Proficient < 80
-                            && v.CorrectTracking < 4)
+                            && v.CorrectTracking < 4),
+                        PracticedToday = g.Count(v => v.LastPracticedDate.Date == today)
                     })
                     .FirstOrDefaultAsync();
 
@@ -45,16 +46,17 @@ namespace Bingoly.Services.Implementations
                     categoryCount,
                     vocabStats?.Proficient ?? 0,
                     vocabStats?.NewToday ?? 0,
-                    vocabStats?.Wrong ?? 0
+                    vocabStats?.Wrong ?? 0,
+                    vocabStats?.PracticedToday ?? 0
                 );
             }
             catch
             {
-                return new PracticeStatistics(0, 0, 0, 0, 0, 0);
+                return new PracticeStatistics(0, 0, 0, 0, 0, 0, 0);
             }
         }
 
-        public async Task<(int BelowProficient, int Proficient, int Wrong)> GetPracticeCountUpdateAsync()
+        public async Task<(int BelowProficient, int Proficient, int Wrong, int PracticedToday)> GetPracticeCountUpdateAsync()
         {
             try
             {
@@ -71,19 +73,21 @@ namespace Bingoly.Services.Implementations
                         Wrong = g.Count(v => (v.CorrectCount + v.WrongCount) >= 10
                             && v.WrongCount * 10 >= (v.CorrectCount + v.WrongCount) * 3
                             && v.Proficient < 80
-                            && v.CorrectTracking < 4)
+                            && v.CorrectTracking < 4),
+                        PracticedToday = g.Count(v => v.LastPracticedDate.Date == today)
                     })
                     .FirstOrDefaultAsync();
 
                 return (
                     counts?.BelowProficient ?? 0,
                     counts?.Proficient ?? 0,
-                    counts?.Wrong ?? 0
+                    counts?.Wrong ?? 0,
+                    counts?.PracticedToday ?? 0
                 );
             }
             catch
             {
-                return (0, 0, 0);
+                return (0, 0, 0, 0);
             }
         }
 

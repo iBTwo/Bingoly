@@ -209,7 +209,7 @@
                 <StackPanel Width="315">
                     <Border Style="{StaticResource 13}">
                         <StackPanel>
-                            <TextBlock Style="{StaticResource 16}" Text="247" />
+                            <TextBlock Style="{StaticResource 16}" Text="{Binding TotalVocabularyPracticedToday}" />
                             <TextBlock Style="{StaticResource 17}" Text="Tổng số từ đã ôn" />
                         </StackPanel>
                     </Border>
