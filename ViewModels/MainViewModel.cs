@@ -141,5 +141,13 @@ namespace Bingoly.ViewModels
         {
             App.Current.MainWindow.WindowState = WindowState.Minimized;
         }
+
+        public void OnWindowClosing()
+        {
+            if (CurrentViewModel is EstablishViewModel establishSave)
+            {
+                establishSave.OnNavigatedFrom();
+            }
+        }
     }
 }

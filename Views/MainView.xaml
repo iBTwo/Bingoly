@@ -27,6 +27,7 @@
         <behaviors:MinimizeOnF1Behavior />
         <behaviors:ToggleFullscreenOnF2Behavior />
         <behaviors:CenterOnF3Behavior />
+        <behaviors:SaveSettingsOnClosingBehavior />
     </i:Interaction.Behaviors>
 
     <Border Style="{StaticResource 1}">
