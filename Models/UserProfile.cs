@@ -14,7 +14,7 @@ namespace Bingoly.Models
         public int LongestStreak { get; set; } = 0;
 
         [Required]
-        public int DailyStudyTime { get; set; } = 15;
+        public int DailyStudyTime { get; set; } = 5;
 
         [Required]
         public int NonProficientWords { get; set; } = 1;

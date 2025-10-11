@@ -121,7 +121,7 @@
     <!--  15  -->
     <Style x:Key="15" TargetType="Slider">
         <Setter Property="Margin" Value="20,18" />
-        <Setter Property="Minimum" Value="15" />
+        <Setter Property="Minimum" Value="5" />
         <Setter Property="Maximum" Value="180" />
         <Setter Property="SmallChange" Value="5" />
         <Setter Property="LargeChange" Value="5" />

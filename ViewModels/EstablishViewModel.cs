@@ -16,13 +16,13 @@ namespace Bingoly.ViewModels
         }
 
         [ObservableProperty]
-        private int dailyStudyTime = 15;
+        private int dailyStudyTime = 5;
 
         [ObservableProperty]
-        private int nonProficientWords = 10;
+        private int nonProficientWords = 1;
 
         [ObservableProperty]
-        private int proficientWords = 10;
+        private int proficientWords = 1;
 
         [ObservableProperty]
         private bool isSoundEnabled = true;
