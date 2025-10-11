@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Windows.Data;
 
-namespace Bingoly.Converters
+namespace Bingoly.Assets.Converters
 {
     public class IsFavoriteToImageConverter : IValueConverter
     {

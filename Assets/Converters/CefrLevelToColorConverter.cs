@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Windows.Data;
 using System.Windows.Media;
 
-namespace Bingoly.Converters
+namespace Bingoly.Assets.Converters
 {
     public class CefrLevelToColorConverter : IValueConverter
     {
