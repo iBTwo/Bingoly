@@ -17,10 +17,10 @@ namespace Bingoly.Models
         public int DailyStudyTime { get; set; } = 15;
 
         [Required]
-        public int NonProficientWords { get; set; } = 10;
+        public int NonProficientWords { get; set; } = 1;
 
         [Required]
-        public int ProficientWords { get; set; } = 10;
+        public int ProficientWords { get; set; } = 1;
 
         [Required]
         public bool IsSoundEnabled { get; set; } = true;
