@@ -133,30 +133,29 @@ namespace Bingoly.Services.Implementations
             try
             {
                 using var context = _contextFactory.CreateDbContext();
-                var vocabulary = await context.Vocabularies.Include(xuanly => xuanly.Category).AsNoTracking().FirstOrDefaultAsync(v => v.VocabularyId == vocabularyId);
-                if (vocabulary != null)
-                {
-                    return new VocabularyItemDetailDTO
+                return await context.Vocabularies
+                    .AsNoTracking()
+                    .Where(v => v.VocabularyId == vocabularyId)
+                    .Select(v => new VocabularyItemDetailDTO
                     {
-                        VocabularyId = vocabulary.VocabularyId,
-                        EnglishWord = vocabulary.EnglishWord,
-                        VietnameseWord = vocabulary.VietnameseWord,
-                        Pronunciation = vocabulary.Pronunciation,
-                        WordType = vocabulary.WordType,
-                        CefrLevel = vocabulary.CefrLevel,
-                        Note = vocabulary.Note,
-                        CreatedDate = vocabulary.CreatedDate,
-                        IsFavorite = vocabulary.IsFavorite,
-                        CorrectCount = vocabulary.CorrectCount,
-                        WrongCount = vocabulary.WrongCount,
-                        TotalStudyCount = vocabulary.TotalStudyCount,
-                        LastPracticedDate = vocabulary.LastPracticedDate,
-                        Proficient = vocabulary.Proficient,
-                        CategoryId = vocabulary.CategoryId,
-                        CategoryName = vocabulary.Category?.CategoryName ?? "Unknown"
-                    };
-                }
-                return null;
+                        VocabularyId = v.VocabularyId,
+                        EnglishWord = v.EnglishWord,
+                        VietnameseWord = v.VietnameseWord,
+                        Pronunciation = v.Pronunciation,
+                        WordType = v.WordType,
+                        CefrLevel = v.CefrLevel,
+                        Note = v.Note,
+                        CreatedDate = v.CreatedDate,
+                        IsFavorite = v.IsFavorite,
+                        CorrectCount = v.CorrectCount,
+                        WrongCount = v.WrongCount,
+                        TotalStudyCount = v.CorrectCount + v.WrongCount,
+                        LastPracticedDate = v.LastPracticedDate,
+                        Proficient = v.Proficient,
+                        CategoryId = v.CategoryId,
+                        CategoryName = v.Category != null ? v.Category.CategoryName : "Unknown"
+                    })
+                    .FirstOrDefaultAsync();
             }
             catch
             {
