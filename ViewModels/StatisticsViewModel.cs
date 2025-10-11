@@ -13,7 +13,12 @@ namespace Bingoly.ViewModels
         public int LongestStreak { get; private set; }
         public int TotalStudyHours { get; private set; }
         public string FireImage { get; private set; } = string.Empty;
-        public double TotalStudyMinutes { get; private set; }
+        public int GoalStudyMinutes { get; private set; }
+        public double ActualStudyMinutes { get; private set; }
+        public int GoalProficientWords { get; private set; }
+        public int ActualProficientWords { get; private set; }
+        public int GoalNonProficientWords { get; private set; }
+        public int ActualNonProficientWords { get; private set; }
 
         public StatisticsViewModel(IStatisticService statisticService)
         {
@@ -26,14 +31,21 @@ namespace Bingoly.ViewModels
             TotalVocabularyCount = total;
             ProficientVocabularyCount = proficient;
 
-            var (currentStreak, longestStreak, totalStudyHours, todayDuration) = await _statisticService.GetStreakStatisticsAsync();
+            var (currentStreak, longestStreak, totalStudyHours) = await _statisticService.GetStreakStatisticsAsync();
             CurrentStreak = currentStreak;
             LongestStreak = longestStreak;
             TotalStudyHours = totalStudyHours;
-            TotalStudyMinutes = todayDuration.TotalMinutes;
 
             var hasStudiedToday = await _statisticService.HasStudiedTodayAsync();
             FireImage = hasStudiedToday ? "/Assets/Images/fire.png" : "/Assets/Images/no-fire.png";
+
+            var (goalMinutes, actualMinutes, goalProficient, actualProficient, goalNonProficient, actualNonProficient) = await _statisticService.GetDailyGoalProgressAsync();
+            GoalStudyMinutes = goalMinutes;
+            ActualStudyMinutes = actualMinutes;
+            GoalProficientWords = goalProficient;
+            ActualProficientWords = actualProficient;
+            GoalNonProficientWords = goalNonProficient;
+            ActualNonProficientWords = actualNonProficient;
         }
 
         public async Task CheckAndResetStreakAsync()

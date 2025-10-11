@@ -88,10 +88,10 @@
 
         <Border Grid.Row="1" Style="{StaticResource 12}">
             <StackPanel>
-                <TextBlock Style="{StaticResource 13}" Text="Mục tiêu học trong 1 giờ" />
-                <ProgressBar Maximum="100"
+                <TextBlock Style="{StaticResource 13}" Text="{Binding GoalStudyMinutes, StringFormat='Mục tiêu học trong {0} phút'}" />
+                <ProgressBar Maximum="{Binding GoalStudyMinutes}"
                              Style="{StaticResource 14}"
-                             Value="{Binding TotalStudyMinutes, Mode=OneWay}" />
+                             Value="{Binding ActualStudyMinutes, Mode=OneWay}" />
             </StackPanel>
         </Border>
 

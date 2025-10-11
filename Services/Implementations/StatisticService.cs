@@ -30,25 +30,24 @@ namespace Bingoly.Services.Implementations
             return (stats?.Total ?? 0, stats?.Proficient ?? 0);
         }
 
-        public async Task<(int CurrentStreak, int LongestStreak, int TotalStudyHours, TimeSpan TodayDuration)> GetStreakStatisticsAsync()
+        public async Task<(int CurrentStreak, int LongestStreak, int TotalStudyHours)> GetStreakStatisticsAsync()
         {
             using var context = _contextFactory.CreateDbContext();
 
             var userProfile = await context.UserProfiles.AsNoTracking().FirstOrDefaultAsync();
             if (userProfile == null)
             {
-                return (0, 0, 0, TimeSpan.Zero);
+                return (0, 0, 0);
             }
 
             var records = await context.DailyStudyRecords
                 .AsNoTracking()
-                .Select(r => new { r.StudyDate, r.TotalStudyDuration })
+                .Select(r => r.TotalStudyDuration)
                 .ToListAsync();
 
-            var totalHours = (int)records.Sum(r => r.TotalStudyDuration.TotalHours);
-            var todayDuration = records.FirstOrDefault(r => r.StudyDate.Date == DateTime.Today)?.TotalStudyDuration ?? TimeSpan.Zero;
+            var totalHours = (int)records.Sum(r => r.TotalHours);
 
-            return (userProfile.CurrentStreak, userProfile.LongestStreak, totalHours, todayDuration);
+            return (userProfile.CurrentStreak, userProfile.LongestStreak, totalHours);
         }
 
         public async Task<bool> HasStudiedTodayAsync()
@@ -104,21 +103,24 @@ namespace Bingoly.Services.Implementations
 
             if (todayRecord == null)
             {
-                todayRecord = new DailyStudyRecord
-                {
-                    StudyDate = today,
-                    TotalStudyDuration = duration,
-                    CorrectCount = correctCount,
-                    WrongCount = wrongCount
-                };
-                context.DailyStudyRecords.Add(todayRecord);
-
                 var userProfile = await context.UserProfiles.FirstOrDefaultAsync();
                 if (userProfile == null)
                 {
                     userProfile = new UserProfile();
                     context.UserProfiles.Add(userProfile);
                 }
+
+                todayRecord = new DailyStudyRecord
+                {
+                    StudyDate = today,
+                    TotalStudyDuration = duration,
+                    CorrectCount = correctCount,
+                    WrongCount = wrongCount,
+                    GoalStudyMinutes = userProfile.DailyStudyTime,
+                    GoalProficientWords = userProfile.ProficientWords,
+                    GoalNonProficientWords = userProfile.NonProficientWords
+                };
+                context.DailyStudyRecords.Add(todayRecord);
 
                 var yesterday = today.AddDays(-1);
                 var hadYesterdayRecord = await context.DailyStudyRecords
@@ -161,6 +163,47 @@ namespace Bingoly.Services.Implementations
             todayRecord.NonProficientWordsCount = counts?.NonProficient ?? 0;
 
             await context.SaveChangesAsync();
+        }
+
+        public async Task<(int GoalMinutes, double ActualMinutes, int GoalProficient, int ActualProficient, int GoalNonProficient, int ActualNonProficient)> GetDailyGoalProgressAsync()
+        {
+            using var context = _contextFactory.CreateDbContext();
+
+            var todayRecord = await context.DailyStudyRecords
+                .AsNoTracking()
+                .Where(r => r.StudyDate.Date == DateTime.Today)
+                .Select(r => new
+                {
+                    r.GoalStudyMinutes,
+                    r.TotalStudyDuration,
+                    r.GoalProficientWords,
+                    r.ProficientWordsCount,
+                    r.GoalNonProficientWords,
+                    r.NonProficientWordsCount
+                })
+                .FirstOrDefaultAsync();
+
+            if (todayRecord == null)
+            {
+                var userProfile = await context.UserProfiles.AsNoTracking().FirstAsync();
+                return (
+                    userProfile.DailyStudyTime,
+                    0,
+                    userProfile.ProficientWords,
+                    0,
+                    userProfile.NonProficientWords,
+                    0
+                );
+            }
+
+            return (
+                todayRecord.GoalStudyMinutes,
+                todayRecord.TotalStudyDuration.TotalMinutes,
+                todayRecord.GoalProficientWords,
+                todayRecord.ProficientWordsCount,
+                todayRecord.GoalNonProficientWords,
+                todayRecord.NonProficientWordsCount
+            );
         }
 
     }
