@@ -113,14 +113,11 @@ namespace Bingoly.Services.Implementations
             try
             {
                 using var context = _contextFactory.CreateDbContext();
-                var vocabulary = await context.Vocabularies.FindAsync(vocabularyId);
-                if (vocabulary != null)
-                {
-                    vocabulary.IsFavorite = !isFavorite;
-                    await context.SaveChangesAsync();
-                    return vocabulary.IsFavorite;
-                }
-                return null;
+                var affected = await context.Vocabularies
+                    .Where(v => v.VocabularyId == vocabularyId)
+                    .ExecuteUpdateAsync(setters => setters.SetProperty(v => v.IsFavorite, !isFavorite));
+
+                return affected > 0 ? !isFavorite : null;
             }
             catch
             {
