@@ -81,9 +81,7 @@
                             <TextBlock Style="{StaticResource 13}" Text="{Binding NonProficientWords, StringFormat={}{0} từ}" />
                         </Border>
                     </DockPanel>
-                    <Slider Maximum="100"
-                            Style="{StaticResource 16}"
-                            Value="{Binding NonProficientWords}" />
+                    <Slider Style="{StaticResource 16}" Value="{Binding NonProficientWords}" />
 
                     <DockPanel Margin="20,-10">
                         <TextBlock Style="{StaticResource 12}" Text="Từ thành thạo" />
