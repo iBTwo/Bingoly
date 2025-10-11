@@ -189,7 +189,10 @@ namespace Bingoly.Services.Implementations
 
             if (todayRecord == null)
             {
-                var userProfile = await context.UserProfiles.AsNoTracking().FirstAsync();
+                var userProfile = await context.UserProfiles
+                    .AsNoTracking()
+                    .Select(u => new { u.DailyStudyTime, u.ProficientWords, u.NonProficientWords })
+                    .FirstAsync();
                 return (
                     userProfile.DailyStudyTime,
                     0,
