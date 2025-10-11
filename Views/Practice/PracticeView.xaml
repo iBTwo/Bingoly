@@ -48,7 +48,7 @@
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Tổng hợp các từ chưa thuộc. Luyện tập ngay!" />
                         <Rectangle Style="{StaticResource 29}" />
-                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabulary}" />
+                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabulary, StringFormat=N0}" />
                     </StackPanel>
                 </Border>
                 <!--  Favorite  -->
@@ -65,7 +65,7 @@
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Luyện tập các từ mà bạn đã đánh dấu" />
                         <Rectangle Style="{StaticResource 30}" />
-                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyFavorite}" />
+                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyFavorite, StringFormat=N0}" />
                     </StackPanel>
                 </Border>
                 <!--  Category  -->
@@ -83,7 +83,7 @@
                         <TextBlock Style="{StaticResource 7}" Text="Luyện tập theo chủ đề đã chọn" />
                         <Rectangle Style="{StaticResource 31}" />
                         <DockPanel>
-                            <TextBlock Style="{StaticResource 8}" Text="{Binding TotalCagegory}" />
+                            <TextBlock Style="{StaticResource 8}" Text="{Binding TotalCagegory, StringFormat=N0}" />
                             <TextBlock Style="{StaticResource 39}" Text="{Binding SelectedCategoryName}" />
                         </DockPanel>
 
@@ -106,7 +106,7 @@
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Ôn lại các từ đã thuộc để duy trì khả năng ghi nhớ" />
                         <Rectangle Style="{StaticResource 32}" />
-                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyProficient}" />
+                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyProficient, StringFormat=N0}" />
                     </StackPanel>
                 </Border>
                 <!--  New vocabulary  -->
@@ -123,7 +123,7 @@
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Các từ vừa được thêm hôm nay. Bắt đầu ôn luyện" />
                         <Rectangle Style="{StaticResource 33}" />
-                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyNew}" />
+                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyNew, StringFormat=N0}" />
                     </StackPanel>
                 </Border>
                 <!--  Wrong word  -->
@@ -140,7 +140,7 @@
                         </StackPanel>
                         <TextBlock Style="{StaticResource 7}" Text="Các từ cần ôn luyện thêm. Luyện tập để ghi nhớ tốt hơn" />
                         <Rectangle Style="{StaticResource 34}" />
-                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyWrong}" />
+                        <TextBlock Style="{StaticResource 8}" Text="{Binding TotalVocabularyWrong, StringFormat=N0}" />
                     </StackPanel>
                 </Border>
             </StackPanel>
