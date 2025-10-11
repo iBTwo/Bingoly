@@ -166,13 +166,11 @@ namespace Bingoly.Services.Implementations
             try
             {
                 using var context = _contextFactory.CreateDbContext();
-                var vocabulary = await context.Vocabularies.FindAsync(vocabularyId);
-                if (vocabulary != null)
-                {
-                    context.Vocabularies.Remove(vocabulary);
-                    await context.SaveChangesAsync();
-                }
-                return vocabularyId;
+                var affected = await context.Vocabularies
+                    .Where(v => v.VocabularyId == vocabularyId)
+                    .ExecuteDeleteAsync();
+
+                return affected > 0 ? vocabularyId : -1;
             }
             catch (Exception ex)
             {
