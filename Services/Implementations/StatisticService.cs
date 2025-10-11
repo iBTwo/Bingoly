@@ -34,18 +34,22 @@ namespace Bingoly.Services.Implementations
         {
             using var context = _contextFactory.CreateDbContext();
 
-            var userProfile = await context.UserProfiles.AsNoTracking().FirstOrDefaultAsync();
+            var userProfile = await context.UserProfiles
+                .AsNoTracking()
+                .Select(u => new { u.CurrentStreak, u.LongestStreak })
+                .FirstOrDefaultAsync();
+
             if (userProfile == null)
             {
                 return (0, 0, 0);
             }
 
-            var records = await context.DailyStudyRecords
+            var durations = await context.DailyStudyRecords
                 .AsNoTracking()
                 .Select(r => r.TotalStudyDuration)
                 .ToListAsync();
 
-            var totalHours = (int)records.Sum(r => r.TotalHours);
+            var totalHours = (int)durations.Sum(d => d.TotalHours);
 
             return (userProfile.CurrentStreak, userProfile.LongestStreak, totalHours);
         }
