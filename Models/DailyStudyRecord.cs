@@ -30,5 +30,14 @@ namespace Bingoly.Models
 
         [Required]
         public int NonProficientWordsCount { get; set; } = 0;
+
+        [Required]
+        public int GoalStudyMinutes { get; set; } = 0;
+
+        [Required]
+        public int GoalProficientWords { get; set; } = 0;
+
+        [Required]
+        public int GoalNonProficientWords { get; set; } = 0;
     }
 }
