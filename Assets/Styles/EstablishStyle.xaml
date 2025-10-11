@@ -210,7 +210,7 @@
     <Style x:Key="16"
            BasedOn="{StaticResource 15}"
            TargetType="Slider">
-        <Setter Property="Minimum" Value="10" />
+        <Setter Property="Minimum" Value="1" />
         <Setter Property="SmallChange" Value="1" />
         <Setter Property="LargeChange" Value="1" />
         <Setter Property="TickFrequency" Value="1" />
@@ -220,7 +220,7 @@
     <Style x:Key="17"
            BasedOn="{StaticResource 15}"
            TargetType="Slider">
-        <Setter Property="Minimum" Value="10" />
+        <Setter Property="Minimum" Value="1" />
         <Setter Property="Maximum" Value="500" />
         <Setter Property="SmallChange" Value="1" />
         <Setter Property="LargeChange" Value="1" />
