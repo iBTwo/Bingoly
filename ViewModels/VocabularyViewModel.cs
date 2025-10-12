@@ -27,7 +27,7 @@ namespace Bingoly.ViewModels
         public ObservableCollection<VocabularyItemDTO> VocabularyList { get; } = new();
 
         private int skip = 0;
-        private int take = 10;
+        private int take = 20;
         private bool isLoading = false;
         private bool hasMoreData = true;
 
