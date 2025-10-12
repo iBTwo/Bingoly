@@ -1,5 +1,7 @@
 ﻿using Bingoly.Services.Interfaces;
+using Bingoly.Views.Statistics;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace Bingoly.ViewModels
 {
@@ -20,9 +22,36 @@ namespace Bingoly.ViewModels
         public int GoalNonProficientWords { get; private set; }
         public int ActualNonProficientWords { get; private set; }
 
+        [ObservableProperty]
+        private object _currentContentView = new ProgressView();
+
+        [ObservableProperty]
+        private string _selectedTab = "Progress";
+
         public StatisticsViewModel(IStatisticService statisticService)
         {
             _statisticService = statisticService;
+        }
+
+        [RelayCommand]
+        private void Progress()
+        {
+            SelectedTab = "Progress";
+            CurrentContentView = new ProgressView();
+        }
+
+        [RelayCommand]
+        private void Cefr()
+        {
+            SelectedTab = "Cefr";
+            CurrentContentView = new CefrView();
+        }
+
+        [RelayCommand]
+        private void TypeofWord()
+        {
+            SelectedTab = "TypeofWord";
+            CurrentContentView = new TypeofWordView();
         }
 
         public async Task LoadStatisticsAsync()
