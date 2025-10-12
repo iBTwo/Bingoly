@@ -102,22 +102,22 @@
                     <Border Style="{StaticResource 17}">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
-                                <Border CornerRadius="9.4,0,0,0" Style="{StaticResource 19}">
-                                    <TextBlock Style="{StaticResource 20}" Text="Tiến độ" />
+                                <Border CornerRadius="9.4,0,0,0" Style="{StaticResource 19Progress}">
+                                    <TextBlock Style="{StaticResource 20Progress}" Text="Tiến độ" />
                                     <Border.InputBindings>
                                         <MouseBinding Command="{Binding ProgressCommand}" MouseAction="LeftClick" />
                                     </Border.InputBindings>
                                 </Border>
                                 <Border BorderBrush="#121628"
                                         BorderThickness="2,0"
-                                        Style="{StaticResource 19}">
-                                    <TextBlock Style="{StaticResource 20}" Text="CEFR" />
+                                        Style="{StaticResource 19Cefr}">
+                                    <TextBlock Style="{StaticResource 20Cefr}" Text="CEFR" />
                                     <Border.InputBindings>
                                         <MouseBinding Command="{Binding CefrCommand}" MouseAction="LeftClick" />
                                     </Border.InputBindings>
                                 </Border>
-                                <Border CornerRadius="0,9.4,0,0" Style="{StaticResource 19}">
-                                    <TextBlock Style="{StaticResource 20}" Text="Loại từ" />
+                                <Border CornerRadius="0,9.4,0,0" Style="{StaticResource 19TypeofWord}">
+                                    <TextBlock Style="{StaticResource 20TypeofWord}" Text="Loại từ" />
                                     <Border.InputBindings>
                                         <MouseBinding Command="{Binding TypeofWordCommand}" MouseAction="LeftClick" />
                                     </Border.InputBindings>
