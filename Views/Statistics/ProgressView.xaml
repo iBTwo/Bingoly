@@ -3,14 +3,106 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Bingoly.Views.Statistics"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              d:DesignHeight="348"
              d:DesignWidth="370"
              mc:Ignorable="d">
-    <Grid Height="348">
-        <TextBlock HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   Foreground="Red"
-                   Text="Progress" />
-    </Grid>
+    <StackPanel Height="348">
+        <Grid Width="170"
+              Height="170"
+              Margin="0,48,0,35"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Top">
+
+            <lvc:PieChart InitialRotation="-90" Series="{Binding ProficiencySeries}" />
+
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           Foreground="#FFFFFF"
+                           Text="{Binding ProficiencyPercentage, StringFormat={}{0:0.#}%}" />
+                <TextBlock HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontSize="16"
+                           FontWeight="Regular"
+                           Foreground="#FFFFFF"
+                           Text="Hoàn thành" />
+            </StackPanel>
+        </Grid>
+        <ProgressBar Height="10"
+                     Margin="20,0"
+                     Background="#FDC927"
+                     BorderThickness="0"
+                     Foreground="#10BC16"
+                     Maximum="100"
+                     Value="{Binding ProficiencyPercentage, Mode=OneWay}">
+            <ProgressBar.Clip>
+                <RectangleGeometry RadiusX="5"
+                                   RadiusY="5"
+                                   Rect="0,0,328,10" />
+            </ProgressBar.Clip>
+        </ProgressBar>
+
+        <StackPanel Margin="20,15,20,7" Orientation="Horizontal">
+            <Rectangle Width="10"
+                       Height="10"
+                       Fill="#10BC16"
+                       RadiusX="5"
+                       RadiusY="5" />
+            <TextBlock Margin="5,0,0,0"
+                       FontSize="13"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="Thành thạo: " />
+            <TextBlock FontSize="13"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="{Binding ProficientVocabularyCount, StringFormat=N0}" />
+            <TextBlock FontSize="13"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text=" (" />
+            <TextBlock FontSize="13"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="{Binding ProficiencyPercentage, StringFormat=0.#}" />
+            <TextBlock FontSize="13"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="%)" />
+        </StackPanel>
+
+        <StackPanel Margin="20,0,20,7" Orientation="Horizontal">
+            <Rectangle Width="10"
+                       Height="10"
+                       Fill="#FDC927"
+                       RadiusX="5"
+                       RadiusY="5" />
+            <TextBlock Margin="5,0,0,0"
+                       FontSize="13"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="Đang học: " />
+            <TextBlock FontSize="13"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="{Binding NonProficientVocabularyCount, StringFormat=N0}" />
+            <TextBlock FontSize="13"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text=" (" />
+            <TextBlock FontSize="13"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="{Binding NonProficiencyPercentage, StringFormat=0.#}" />
+            <TextBlock FontSize="13"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="%)" />
+        </StackPanel>
+    </StackPanel>
+
 </UserControl>

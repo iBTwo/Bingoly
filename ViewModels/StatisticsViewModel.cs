@@ -2,6 +2,10 @@
 using Bingoly.Views.Statistics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using LiveChartsCore;
+using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Painting;
+using SkiaSharp;
 
 namespace Bingoly.ViewModels
 {
@@ -27,6 +31,11 @@ namespace Bingoly.ViewModels
 
         [ObservableProperty]
         private string _selectedTab = "Progress";
+
+        public ISeries[] ProficiencySeries { get; private set; } = [];
+        public double ProficiencyPercentage { get; private set; }
+        public int NonProficientVocabularyCount { get; private set; }
+        public double NonProficiencyPercentage { get; private set; }
 
         public StatisticsViewModel(IStatisticService statisticService)
         {
@@ -75,6 +84,43 @@ namespace Bingoly.ViewModels
             ActualProficientWords = actualProficient;
             GoalNonProficientWords = goalNonProficient;
             ActualNonProficientWords = actualNonProficient;
+
+            // fix cái này vì mỗi lần navigation đến thì đều gọi Progesschart mặc dù nó ko có hiển thị
+            ProgressChart();
+        }
+
+        private void ProgressChart()
+        {
+            NonProficientVocabularyCount = TotalVocabularyCount - ProficientVocabularyCount;
+
+            if (TotalVocabularyCount > 0)
+            {
+                ProficiencyPercentage = (double)ProficientVocabularyCount / TotalVocabularyCount * 100;
+                NonProficiencyPercentage = (double)NonProficientVocabularyCount / TotalVocabularyCount * 100;
+            }
+            else
+            {
+                ProficiencyPercentage = 0;
+                NonProficiencyPercentage = 0;
+            }
+
+            ProficiencySeries =
+            [
+                new PieSeries<double>
+                {
+                    Values = [ProficientVocabularyCount],
+                    Fill = new SolidColorPaint(SKColor.Parse("#10BC16")),
+                    InnerRadius = 85,
+                    IsHoverable = false
+                },
+                new PieSeries<double>
+                {
+                    Values = [NonProficientVocabularyCount],
+                    Fill = new SolidColorPaint(SKColor.Parse("#FDC927")),
+                    InnerRadius = 85,
+                    IsHoverable = false
+                }
+            ];
         }
 
         public async Task CheckAndResetStreakAsync()
