@@ -95,6 +95,38 @@
             </StackPanel>
         </Border>
 
+        <Border Grid.Row="2" Style="{StaticResource 15}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource 16}" Text="Thống kê học tập" />
+                <StackPanel Orientation="Horizontal">
+                    <Border Style="{StaticResource 17}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border CornerRadius="9.4,0,0,0" Style="{StaticResource 19}">
+                                    <TextBlock Style="{StaticResource 20}" Text="Tiến độ" />
+                                </Border>
+                                <Border BorderBrush="#121628"
+                                        BorderThickness="2,0"
+                                        Style="{StaticResource 19}">
+                                    <TextBlock Style="{StaticResource 20}" Text="CEFR" />
+                                </Border>
+                                <Border CornerRadius="0,9.4,0,0" Style="{StaticResource 19}">
+                                    <TextBlock Style="{StaticResource 20}" Text="Loại từ" />
+                                </Border>
+                            </StackPanel>
+                            <!--  content  -->
+
+
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource 18}">
+
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
     </Grid>
 
 </UserControl>
