@@ -213,5 +213,28 @@ namespace Bingoly.Services.Implementations
             );
         }
 
+        public async Task<(int A1, int A2, int B1, int B2, int C1, int C2, int Unknown)> GetCefrStatisticsAsync()
+        {
+            using var context = _contextFactory.CreateDbContext();
+
+            var cefrCounts = await context.Vocabularies
+                .AsNoTracking()
+                .GroupBy(v => v.CefrLevel ?? "-")
+                .Select(g => new { Level = g.Key, Count = g.Count() })
+                .ToListAsync();
+
+            var countDict = cefrCounts.ToDictionary(x => x.Level, x => x.Count);
+
+            var a1 = countDict.GetValueOrDefault("A1", 0);
+            var a2 = countDict.GetValueOrDefault("A2", 0);
+            var b1 = countDict.GetValueOrDefault("B1", 0);
+            var b2 = countDict.GetValueOrDefault("B2", 0);
+            var c1 = countDict.GetValueOrDefault("C1", 0);
+            var c2 = countDict.GetValueOrDefault("C2", 0);
+            var unknown = countDict.GetValueOrDefault("-", 0);
+
+            return (a1, a2, b1, b2, c1, c2, unknown);
+        }
+
     }
 }
