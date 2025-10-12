@@ -104,18 +104,27 @@
                             <StackPanel Orientation="Horizontal">
                                 <Border CornerRadius="9.4,0,0,0" Style="{StaticResource 19}">
                                     <TextBlock Style="{StaticResource 20}" Text="Tiến độ" />
+                                    <Border.InputBindings>
+                                        <MouseBinding Command="{Binding ProgressCommand}" MouseAction="LeftClick" />
+                                    </Border.InputBindings>
                                 </Border>
                                 <Border BorderBrush="#121628"
                                         BorderThickness="2,0"
                                         Style="{StaticResource 19}">
                                     <TextBlock Style="{StaticResource 20}" Text="CEFR" />
+                                    <Border.InputBindings>
+                                        <MouseBinding Command="{Binding CefrCommand}" MouseAction="LeftClick" />
+                                    </Border.InputBindings>
                                 </Border>
                                 <Border CornerRadius="0,9.4,0,0" Style="{StaticResource 19}">
                                     <TextBlock Style="{StaticResource 20}" Text="Loại từ" />
+                                    <Border.InputBindings>
+                                        <MouseBinding Command="{Binding TypeofWordCommand}" MouseAction="LeftClick" />
+                                    </Border.InputBindings>
                                 </Border>
                             </StackPanel>
                             <!--  content  -->
-
+                            <ContentControl Content="{Binding CurrentContentView}" />
 
                         </StackPanel>
                     </Border>

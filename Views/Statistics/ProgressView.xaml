@@ -7,7 +7,7 @@
              d:DesignHeight="348"
              d:DesignWidth="370"
              mc:Ignorable="d">
-    <Grid>
+    <Grid Height="348">
         <TextBlock HorizontalAlignment="Center"
                    VerticalAlignment="Center"
                    Foreground="Red"
