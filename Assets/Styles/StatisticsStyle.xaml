@@ -195,7 +195,7 @@
         <Setter Property="BorderThickness" Value="1" />
     </Style>
 
-    <!--  19  -->
+    <!--  19 Base  -->
     <Style x:Key="19" TargetType="Border">
         <Setter Property="Height" Value="30" />
         <Setter Property="Width" Value="122.7" />
@@ -203,13 +203,79 @@
         <Setter Property="Cursor" Value="Hand" />
     </Style>
 
-    <!--  20  -->
+    <!--  19 Progress  -->
+    <Style x:Key="19Progress"
+           BasedOn="{StaticResource 19}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedTab}" Value="Progress">
+                <Setter Property="Background" Value="#470DCF" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  19 Cefr  -->
+    <Style x:Key="19Cefr"
+           BasedOn="{StaticResource 19}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedTab}" Value="Cefr">
+                <Setter Property="Background" Value="#470DCF" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  19 TypeofWord  -->
+    <Style x:Key="19TypeofWord"
+           BasedOn="{StaticResource 19}"
+           TargetType="Border">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedTab}" Value="TypeofWord">
+                <Setter Property="Background" Value="#470DCF" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  20 Base  -->
     <Style x:Key="20" TargetType="TextBlock">
         <Setter Property="FontSize" Value="20" />
         <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Foreground" Value="#9CA3AF" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!--  20 Progress  -->
+    <Style x:Key="20Progress"
+           BasedOn="{StaticResource 20}"
+           TargetType="TextBlock">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedTab}" Value="Progress">
+                <Setter Property="Foreground" Value="#FFFFFF" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  20 Cefr  -->
+    <Style x:Key="20Cefr"
+           BasedOn="{StaticResource 20}"
+           TargetType="TextBlock">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedTab}" Value="Cefr">
+                <Setter Property="Foreground" Value="#FFFFFF" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--  20 TypeofWord  -->
+    <Style x:Key="20TypeofWord"
+           BasedOn="{StaticResource 20}"
+           TargetType="TextBlock">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedTab}" Value="TypeofWord">
+                <Setter Property="Foreground" Value="#FFFFFF" />
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
     
