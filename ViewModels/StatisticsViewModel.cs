@@ -78,6 +78,7 @@ namespace Bingoly.ViewModels
         {
             SelectedTab = "Progress";
             CurrentContentView = new ProgressView();
+            ProgressChart();
         }
 
         [RelayCommand]
