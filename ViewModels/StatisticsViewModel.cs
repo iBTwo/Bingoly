@@ -37,9 +37,31 @@ namespace Bingoly.ViewModels
         public int NonProficientVocabularyCount { get; private set; }
         public double NonProficiencyPercentage { get; private set; }
 
+        public ISeries[] CefrSeries { get; private set; } = [];
+        public LiveChartsCore.Kernel.Sketches.ICartesianAxis[] CefrXAxes { get; private set; } = [new Axis { IsVisible = false, MinLimit = 0 }];
+        public LiveChartsCore.Kernel.Sketches.ICartesianAxis[] CefrYAxes { get; private set; } = [new Axis { IsVisible = false }];
+
         public StatisticsViewModel(IStatisticService statisticService)
         {
             _statisticService = statisticService;
+        }
+
+        private void DisposePaintObjects(ISeries[] series)
+        {
+            if (series == null) return;
+
+            foreach (var s in series)
+            {
+                if (s is RowSeries<int> row)
+                {
+                    (row.Fill as IDisposable)?.Dispose();
+                    (row.DataLabelsPaint as IDisposable)?.Dispose();
+                }
+                else if (s is PieSeries<double> pie)
+                {
+                    (pie.Fill as IDisposable)?.Dispose();
+                }
+            }
         }
 
         [RelayCommand]
@@ -50,10 +72,11 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private void Cefr()
+        private async Task CefrAsync()
         {
             SelectedTab = "Cefr";
             CurrentContentView = new CefrView();
+            await LoadCefrDataAsync();
         }
 
         [RelayCommand]
@@ -85,12 +108,19 @@ namespace Bingoly.ViewModels
             GoalNonProficientWords = goalNonProficient;
             ActualNonProficientWords = actualNonProficient;
 
-            // fix cái này vì mỗi lần navigation đến thì đều gọi Progesschart mặc dù nó ko có hiển thị
-            ProgressChart();
+            if (SelectedTab == "Progress")
+            {
+                ProgressChart();
+            }
+            else if (SelectedTab == "Cefr")
+            {
+                await LoadCefrDataAsync();
+            }
         }
 
         private void ProgressChart()
         {
+            DisposePaintObjects(ProficiencySeries);
             NonProficientVocabularyCount = TotalVocabularyCount - ProficientVocabularyCount;
 
             if (TotalVocabularyCount > 0)
@@ -123,6 +153,120 @@ namespace Bingoly.ViewModels
             ];
         }
 
+        private async Task LoadCefrDataAsync()
+        {
+            DisposePaintObjects(CefrSeries);
+            var cefrStats = await _statisticService.GetCefrStatisticsAsync();
+
+            CefrSeries =
+            [
+                new RowSeries<int>
+                {
+                    Values = [cefrStats.A1],
+                    Fill = cefrStats.A1 > 0 ?
+                    new LinearGradientPaint(
+                        new SKColor[] { SKColor.Parse("#2962FF"), SKColor.Parse("#448AFF") },
+                        new SKPoint(0, 0.5f),
+                        new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsPaint = cefrStats.A1 > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    MaxBarWidth = 45,
+                    IsHoverable = false,
+                    Padding = 15
+                },
+                new RowSeries<int>
+                {
+                    Values = [cefrStats.A2],
+                    Fill = cefrStats.A2 > 0 ?
+                    new LinearGradientPaint(
+                        new SKColor[] { SKColor.Parse("#00BFA5"), SKColor.Parse("#1DE9B6") },
+                        new SKPoint(0, 0.5f),
+                        new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsPaint = cefrStats.A2 > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    MaxBarWidth = 45,
+                    IsHoverable = false,
+                    Padding = 15
+                },
+                new RowSeries<int>
+                {
+                    Values = [cefrStats.B1],
+                    Fill = cefrStats.B1 > 0 ?
+                    new LinearGradientPaint(
+                        new SKColor[] { SKColor.Parse("#AEEA00"), SKColor.Parse("#C6FF00") },
+                        new SKPoint(0, 0.5f),
+                        new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsPaint = cefrStats.B1 > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    MaxBarWidth = 45,
+                    IsHoverable = false,
+                    Padding = 15
+                },
+                new RowSeries<int>
+                {
+                    Values = [cefrStats.B2],
+                    Fill = cefrStats.B2 > 0 ?
+                    new LinearGradientPaint(
+                        new SKColor[] { SKColor.Parse("#FF6D00"), SKColor.Parse("#FF9100") },
+                        new SKPoint(0, 0.5f),
+                        new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsPaint = cefrStats.B2 > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    MaxBarWidth = 45,
+                    IsHoverable = false,
+                    Padding = 15
+                },
+                new RowSeries<int>
+                {
+                    Values = [cefrStats.C1],
+                    Fill = cefrStats.C1 > 0 ?
+                    new LinearGradientPaint(
+                        new SKColor[] { SKColor.Parse("#D500F9"), SKColor.Parse("#E040FB") },
+                        new SKPoint(0, 0.5f),
+                        new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsPaint = cefrStats.C1 > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    MaxBarWidth = 45,
+                    IsHoverable = false,
+                    Padding = 15
+                },
+                new RowSeries<int>
+                {
+                    Values = [cefrStats.C2],
+                    Fill = cefrStats.C2 > 0 ?
+                    new LinearGradientPaint(
+                        new SKColor[] { SKColor.Parse("#FF1744"), SKColor.Parse("#FF5252") },
+                        new SKPoint(0, 0.5f),
+                        new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsPaint = cefrStats.C2 > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    MaxBarWidth = 45,
+                    IsHoverable = false,
+                    Padding = 15
+                },
+                new RowSeries<int>
+                {
+                    Values = [cefrStats.Unknown],
+                    Fill = cefrStats.Unknown > 0 ?
+                    new LinearGradientPaint(
+                        new SKColor[] { SKColor.Parse("#607D8B"), SKColor.Parse("#90A4AE") },
+                        new SKPoint(0, 0.5f),
+                        new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsPaint = cefrStats.Unknown > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    MaxBarWidth = 45,
+                    IsHoverable = false,
+                    Padding = 15
+                }
+            ];
+        }
         public async Task CheckAndResetStreakAsync()
         {
             await _statisticService.CheckAndResetStreakAsync();

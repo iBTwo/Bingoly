@@ -3,15 +3,84 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Bingoly.Views.Statistics"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             xmlns:lvcore="clr-namespace:LiveChartsCore.SkiaSharpView;assembly=LiveChartsCore.SkiaSharpView"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              d:DesignHeight="348"
              d:DesignWidth="370"
              mc:Ignorable="d">
 
     <Grid Height="348">
-        <TextBlock HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   Foreground="Red"
-                   Text="Cefr" />
+        <Canvas>
+            <TextBlock Canvas.Left="20"
+                       Canvas.Top="48"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Top"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Foreground="White"
+                       Text="A1" />
+            <TextBlock Canvas.Left="20"
+                       Canvas.Top="87"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Top"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Foreground="White"
+                       Text="A2" />
+            <TextBlock Canvas.Left="20"
+                       Canvas.Top="126"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Top"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Foreground="White"
+                       Text="B1" />
+            <TextBlock Canvas.Left="20"
+                       Canvas.Top="166"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Top"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Foreground="White"
+                       Text="B2" />
+            <TextBlock Canvas.Left="20"
+                       Canvas.Top="205"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Foreground="White"
+                       Text="C1" />
+            <TextBlock Canvas.Left="20"
+                       Canvas.Top="245"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Foreground="White"
+                       Text="C2" />
+            <TextBlock Canvas.Left="13"
+                       Canvas.Top="284"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Top"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Foreground="White"
+                       Text="Null" />
+        </Canvas>
+
+        <Border Width="310"
+                Height="290"
+                Margin="40,30,0,25"
+                BorderBrush="#CCFFFFFF"
+                BorderThickness="1.5,0,0,1.5">
+            <lvc:CartesianChart Width="310"
+                                Height="290"
+                                Series="{Binding CefrSeries}"
+                                XAxes="{Binding CefrXAxes}"
+                                YAxes="{Binding CefrYAxes}" />
+        </Border>
+
     </Grid>
 </UserControl>
