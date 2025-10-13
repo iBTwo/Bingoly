@@ -78,6 +78,20 @@ namespace Bingoly.ViewModels
             _categoryService = categoryService;
         }
 
+        private void DisposeSeries()
+        {
+            if (Series == null) return;
+
+            foreach (var s in Series)
+            {
+                if (s is LiveChartsCore.SkiaSharpView.PieSeries<double> pie)
+                {
+                    (pie.Fill as IDisposable)?.Dispose();
+                    (pie.DataLabelsPaint as IDisposable)?.Dispose();
+                }
+            }
+        }
+
         private void SetSelected(VocabularyItemDTO item)
         {
             if (_lastSelectedItem != null)
@@ -351,6 +365,7 @@ namespace Bingoly.ViewModels
                 System.Diagnostics.Debug.WriteLine("VocabularyDetail already loaded.");
                 return;
             }
+            DisposeSeries();
             VocabularyDetail = await _vocabularyService.GetVocabularyByIdAsync(vocabularyId);
             Series = GaugeGenerator.BuildSolidGauge(
                    new GaugeItem(VocabularyDetail!.Proficient, series =>
@@ -454,6 +469,7 @@ namespace Bingoly.ViewModels
             isLoading = false;
             hasMoreData = true;
             IsInitialLoading = true; // Reset khi navigate
+            DisposeSeries();
             VocabularyDetail = null;
             Series = null;
             DialogOfVocabularyViewModel = null;
