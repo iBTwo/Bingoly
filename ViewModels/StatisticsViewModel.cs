@@ -3,6 +3,7 @@ using Bingoly.Views.Statistics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LiveChartsCore;
+using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
 using SkiaSharp;
@@ -38,12 +39,12 @@ namespace Bingoly.ViewModels
         public double NonProficiencyPercentage { get; private set; }
 
         public ISeries[] CefrSeries { get; private set; } = [];
-        public LiveChartsCore.Kernel.Sketches.ICartesianAxis[] CefrXAxes { get; private set; } = [new Axis { IsVisible = false, MinLimit = 0 }];
-        public LiveChartsCore.Kernel.Sketches.ICartesianAxis[] CefrYAxes { get; private set; } = [new Axis { IsVisible = false }];
+        public ICartesianAxis[] CefrXAxes { get; private set; } = [new Axis { IsVisible = false, MinLimit = 0 }];
+        public ICartesianAxis[] CefrYAxes { get; private set; } = [new Axis { IsVisible = false }];
 
         public ISeries[] WordTypeSeries { get; private set; } = [];
-        public LiveChartsCore.Kernel.Sketches.ICartesianAxis[] WordTypeXAxes { get; private set; } = [new Axis { IsVisible = false }];
-        public LiveChartsCore.Kernel.Sketches.ICartesianAxis[] WordTypeYAxes { get; private set; } = [new Axis { IsVisible = false, MinLimit = 0 }];
+        public ICartesianAxis[] WordTypeXAxes { get; private set; } = [new Axis { IsVisible = false }];
+        public ICartesianAxis[] WordTypeYAxes { get; private set; } = [new Axis { IsVisible = false, MinLimit = 0 }];
 
         public StatisticsViewModel(IStatisticService statisticService)
         {
