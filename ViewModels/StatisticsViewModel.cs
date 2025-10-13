@@ -41,6 +41,10 @@ namespace Bingoly.ViewModels
         public LiveChartsCore.Kernel.Sketches.ICartesianAxis[] CefrXAxes { get; private set; } = [new Axis { IsVisible = false, MinLimit = 0 }];
         public LiveChartsCore.Kernel.Sketches.ICartesianAxis[] CefrYAxes { get; private set; } = [new Axis { IsVisible = false }];
 
+        public ISeries[] WordTypeSeries { get; private set; } = [];
+        public LiveChartsCore.Kernel.Sketches.ICartesianAxis[] WordTypeXAxes { get; private set; } = [new Axis { IsVisible = false }];
+        public LiveChartsCore.Kernel.Sketches.ICartesianAxis[] WordTypeYAxes { get; private set; } = [new Axis { IsVisible = false, MinLimit = 0 }];
+
         public StatisticsViewModel(IStatisticService statisticService)
         {
             _statisticService = statisticService;
@@ -56,6 +60,11 @@ namespace Bingoly.ViewModels
                 {
                     (row.Fill as IDisposable)?.Dispose();
                     (row.DataLabelsPaint as IDisposable)?.Dispose();
+                }
+                else if (s is ColumnSeries<int> column)
+                {
+                    (column.Fill as IDisposable)?.Dispose();
+                    (column.DataLabelsPaint as IDisposable)?.Dispose();
                 }
                 else if (s is PieSeries<double> pie)
                 {
@@ -80,10 +89,11 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private void TypeofWord()
+        private async Task TypeofWordAsync()
         {
             SelectedTab = "TypeofWord";
             CurrentContentView = new TypeofWordView();
+            await LoadWordTypeDataAsync();
         }
 
         public async Task LoadStatisticsAsync()
@@ -115,6 +125,10 @@ namespace Bingoly.ViewModels
             else if (SelectedTab == "Cefr")
             {
                 await LoadCefrDataAsync();
+            }
+            else if (SelectedTab == "TypeofWord")
+            {
+                await LoadWordTypeDataAsync();
             }
         }
 
@@ -264,6 +278,91 @@ namespace Bingoly.ViewModels
                     MaxBarWidth = 45,
                     IsHoverable = false,
                     Padding = 15
+                }
+            ];
+        }
+
+        private async Task LoadWordTypeDataAsync()
+        {
+            DisposePaintObjects(WordTypeSeries);
+            var wordTypeStats = await _statisticService.GetWordTypeStatisticsAsync();
+
+            WordTypeSeries =
+            [
+                new ColumnSeries<int>
+                {
+                    Values = [wordTypeStats.Noun],
+                    Fill = wordTypeStats.Noun > 0 ?
+                    new LinearGradientPaint(
+                        new SKColor[] { SKColor.Parse("#0066FF"), SKColor.Parse("#3399FF") },
+                        new SKPoint(0.5f, 1),
+                        new SKPoint(0.5f, 0)) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsPaint = wordTypeStats.Noun > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.Top,
+                    MaxBarWidth = 80,
+                    IsHoverable = false,
+                    Padding = 25
+                },
+                new ColumnSeries<int>
+                {
+                    Values = [wordTypeStats.Verb],
+                    Fill = wordTypeStats.Verb > 0 ?
+                    new LinearGradientPaint(
+                        new SKColor[] { SKColor.Parse("#00B33C"), SKColor.Parse("#2EE066") },
+                        new SKPoint(0.5f, 1),
+                        new SKPoint(0.5f, 0)) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsPaint = wordTypeStats.Verb > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.Top,
+                    MaxBarWidth = 80,
+                    IsHoverable = false,
+                    Padding = 25
+                },
+                new ColumnSeries<int>
+                {
+                    Values = [wordTypeStats.Adjective],
+                    Fill = wordTypeStats.Adjective > 0 ?
+                    new LinearGradientPaint(
+                        new SKColor[] { SKColor.Parse("#AA00FF"), SKColor.Parse("#DD66FF") },
+                        new SKPoint(0.5f, 1),
+                        new SKPoint(0.5f, 0)) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsPaint = wordTypeStats.Adjective > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.Top,
+                    MaxBarWidth = 80,
+                    IsHoverable = false,
+                    Padding = 25
+                },
+                new ColumnSeries<int>
+                {
+                    Values = [wordTypeStats.Adverb],
+                    Fill = wordTypeStats.Adverb > 0 ?
+                    new LinearGradientPaint(
+                        new SKColor[] { SKColor.Parse("#E65C00"), SKColor.Parse("#FF8C29") },
+                        new SKPoint(0.5f, 1),
+                        new SKPoint(0.5f, 0)) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsPaint = wordTypeStats.Adverb > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.Top,
+                    MaxBarWidth = 80,
+                    IsHoverable = false,
+                    Padding = 25
+                },
+                new ColumnSeries<int>
+                {
+                    Values = [wordTypeStats.Unknown],
+                    Fill = wordTypeStats.Unknown > 0 ?
+                    new LinearGradientPaint(
+                        new SKColor[] { SKColor.Parse("#607D8B"), SKColor.Parse("#90A4AE") },
+                        new SKPoint(0.5f, 1),
+                        new SKPoint(0.5f, 0)) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsPaint = wordTypeStats.Unknown > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.Top,
+                    MaxBarWidth = 80,
+                    IsHoverable = false,
+                    Padding = 25
                 }
             ];
         }

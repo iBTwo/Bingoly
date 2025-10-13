@@ -3,14 +3,64 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Bingoly.Views.Statistics"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              d:DesignHeight="348"
              d:DesignWidth="370"
              mc:Ignorable="d">
     <Grid Height="348">
-        <TextBlock HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   Foreground="Red"
-                   Text="Type of word" />
+        <Border Width="335"
+                Height="250"
+                Margin="0,-30,0,0"
+                BorderBrush="#CCFFFFFF"
+                BorderThickness="1.5,0,0,1.5">
+            <lvc:CartesianChart Width="335"
+                                Height="250"
+                                Series="{Binding WordTypeSeries}"
+                                XAxes="{Binding WordTypeXAxes}"
+                                YAxes="{Binding WordTypeYAxes}" />
+        </Border>
+        <Canvas>
+            <TextBlock Canvas.Left="41"
+                       Canvas.Top="290"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Top"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="Noun" />
+            <TextBlock Canvas.Left="107"
+                       Canvas.Top="290"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Top"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="Verb" />
+            <TextBlock Canvas.Left="171"
+                       Canvas.Top="290"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="Adj" />
+            <TextBlock Canvas.Left="231"
+                       Canvas.Top="290"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="Adv" />
+            <TextBlock Canvas.Left="294"
+                       Canvas.Top="290"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Foreground="#FFFFFF"
+                       Text="Null" />
+        </Canvas>
     </Grid>
 </UserControl>
