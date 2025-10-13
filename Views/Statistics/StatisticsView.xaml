@@ -48,7 +48,7 @@
                             <TextBlock Style="{StaticResource 9}" Text="{Binding ProficientVocabularyCount, StringFormat=N0}" />
                             <TextBlock Style="{StaticResource 8}" Text="Từ" />
                         </StackPanel>
-                        <Image Source="/Assets/Images/Proficient.png" Style="{StaticResource 10}" />
+                        <Image Source="/Assets/Images/verify1.png" Style="{StaticResource 10}" />
                     </DockPanel>
                 </StackPanel>
             </Border>
