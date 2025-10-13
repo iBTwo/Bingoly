@@ -236,5 +236,27 @@ namespace Bingoly.Services.Implementations
             return (a1, a2, b1, b2, c1, c2, unknown);
         }
 
+        public async Task<(int Noun, int Verb, int Adjective, int Adverb, int Unknown)> GetWordTypeStatisticsAsync()
+        {
+            using var context = _contextFactory.CreateDbContext();
+
+            var stats = await context.Vocabularies
+                .AsNoTracking()
+                .GroupBy(_ => 1)
+                .Select(g => new
+                {
+                    Noun = g.Count(v => EF.Functions.Like(v.WordType, "%Noun%")),
+                    Verb = g.Count(v => v.WordType == "Verb" ||
+                                       v.WordType!.StartsWith("Verb,") ||
+                                       EF.Functions.Like(v.WordType, "%, Verb,%") ||
+                                       EF.Functions.Like(v.WordType, "%, Verb")),
+                    Adjective = g.Count(v => EF.Functions.Like(v.WordType, "%Adjective%")),
+                    Adverb = g.Count(v => EF.Functions.Like(v.WordType, "%Adverb%")),
+                    Unknown = g.Count(v => v.WordType == "-")
+                })
+                .FirstOrDefaultAsync();
+
+            return (stats?.Noun ?? 0, stats?.Verb ?? 0, stats?.Adjective ?? 0, stats?.Adverb ?? 0, stats?.Unknown ?? 0);
+        }
     }
 }

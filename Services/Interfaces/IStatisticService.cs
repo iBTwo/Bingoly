@@ -9,5 +9,6 @@ namespace Bingoly.Services.Interfaces
         Task UpdateDailyStudyRecordAsync(int correctCount, int wrongCount, TimeSpan duration);
         Task<(int GoalMinutes, double ActualMinutes, int GoalProficient, int ActualProficient, int GoalNonProficient, int ActualNonProficient)> GetDailyGoalProgressAsync();
         Task<(int A1, int A2, int B1, int B2, int C1, int C2, int Unknown)> GetCefrStatisticsAsync();
+        Task<(int Noun, int Verb, int Adjective, int Adverb, int Unknown)> GetWordTypeStatisticsAsync();
     }
 }
