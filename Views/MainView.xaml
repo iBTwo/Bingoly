@@ -89,7 +89,7 @@
                             <MouseBinding Command="{Binding EstablishViewCommand}" Gesture="LeftClick" />
                         </StackPanel.InputBindings>
                         <Image Style="{StaticResource 19}" />
-                        <TextBlock Style="{StaticResource 7}" Text="Thiếp lập" />
+                        <TextBlock Style="{StaticResource 7}" Text="Thiết lập" />
                     </StackPanel>
                 </StackPanel>
             </Grid>
