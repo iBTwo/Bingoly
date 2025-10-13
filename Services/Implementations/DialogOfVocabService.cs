@@ -401,6 +401,7 @@ namespace Bingoly.Services.Implementations
                     IsFavorite = updateVocabulary.IsFavorite,
                     TotalStudyCount = updateVocabulary.TotalStudyCount,
                     CreatedDate = updateVocabulary.CreatedDate,
+                    LastPracticedDate = updateVocabulary.LastPracticedDate,
                     CategoryName = await _CategoryService.GetCategoryNameByIdAsync(updateVocabulary.CategoryId) ?? "Unknown",
                     Note = updateVocabulary.Note,
                 };
