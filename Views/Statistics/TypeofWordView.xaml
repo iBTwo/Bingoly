@@ -27,7 +27,7 @@
                        VerticalAlignment="Top"
                        FontSize="16"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="Noun" />
             <TextBlock Canvas.Left="107"
                        Canvas.Top="290"
@@ -35,7 +35,7 @@
                        VerticalAlignment="Top"
                        FontSize="16"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="Verb" />
             <TextBlock Canvas.Left="171"
                        Canvas.Top="290"
@@ -43,7 +43,7 @@
                        VerticalAlignment="Center"
                        FontSize="16"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="Adj" />
             <TextBlock Canvas.Left="231"
                        Canvas.Top="290"
@@ -51,7 +51,7 @@
                        VerticalAlignment="Center"
                        FontSize="16"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="Adv" />
             <TextBlock Canvas.Left="294"
                        Canvas.Top="290"
@@ -59,7 +59,7 @@
                        VerticalAlignment="Center"
                        FontSize="16"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="Null" />
         </Canvas>
     </Grid>

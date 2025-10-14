@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LiveChartsCore;
 using LiveChartsCore.Kernel.Sketches;
+using LiveChartsCore.Measure;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
 using SkiaSharp;
@@ -46,6 +47,10 @@ namespace Bingoly.ViewModels
         public ICartesianAxis[] WordTypeXAxes { get; private set; } = [new Axis { IsVisible = false }];
         public ICartesianAxis[] WordTypeYAxes { get; private set; } = [new Axis { IsVisible = false, MinLimit = 0 }];
 
+        public ISeries[] SevenDaysSeries { get; private set; } = [];
+        public ICartesianAxis[] SevenDaysXAxes { get; private set; } = [];
+        public ICartesianAxis[] SevenDaysYAxes { get; private set; } = [];
+
         public StatisticsViewModel(IStatisticService statisticService)
         {
             _statisticService = statisticService;
@@ -70,6 +75,19 @@ namespace Bingoly.ViewModels
                 else if (s is PieSeries<double> pie)
                 {
                     (pie.Fill as IDisposable)?.Dispose();
+                }
+            }
+        }
+
+        private void DisposeAxesPaint(ICartesianAxis[] axes)
+        {
+            if (axes == null) return;
+
+            foreach (var axis in axes)
+            {
+                if (axis is Axis a)
+                {
+                    (a.LabelsPaint as IDisposable)?.Dispose();
                 }
             }
         }
@@ -132,6 +150,8 @@ namespace Bingoly.ViewModels
             {
                 await LoadWordTypeDataAsync();
             }
+
+            await Load7DaysDataAsync();
         }
 
         private void ProgressChart()
@@ -186,7 +206,7 @@ namespace Bingoly.ViewModels
                         new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsPaint = cefrStats.A1 > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsSize = 14,
-                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    DataLabelsPosition = DataLabelsPosition.End,
                     MaxBarWidth = 45,
                     IsHoverable = false,
                     Padding = 15
@@ -201,7 +221,7 @@ namespace Bingoly.ViewModels
                         new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsPaint = cefrStats.A2 > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsSize = 14,
-                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    DataLabelsPosition = DataLabelsPosition.End,
                     MaxBarWidth = 45,
                     IsHoverable = false,
                     Padding = 15
@@ -216,7 +236,7 @@ namespace Bingoly.ViewModels
                         new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsPaint = cefrStats.B1 > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsSize = 14,
-                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    DataLabelsPosition = DataLabelsPosition.End,
                     MaxBarWidth = 45,
                     IsHoverable = false,
                     Padding = 15
@@ -231,7 +251,7 @@ namespace Bingoly.ViewModels
                         new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsPaint = cefrStats.B2 > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsSize = 14,
-                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    DataLabelsPosition = DataLabelsPosition.End,
                     MaxBarWidth = 45,
                     IsHoverable = false,
                     Padding = 15
@@ -246,7 +266,7 @@ namespace Bingoly.ViewModels
                         new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsPaint = cefrStats.C1 > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsSize = 14,
-                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    DataLabelsPosition = DataLabelsPosition.End,
                     MaxBarWidth = 45,
                     IsHoverable = false,
                     Padding = 15
@@ -261,7 +281,7 @@ namespace Bingoly.ViewModels
                         new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsPaint = cefrStats.C2 > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsSize = 14,
-                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    DataLabelsPosition = DataLabelsPosition.End,
                     MaxBarWidth = 45,
                     IsHoverable = false,
                     Padding = 15
@@ -276,7 +296,7 @@ namespace Bingoly.ViewModels
                         new SKPoint(1, 0.5f)) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsPaint = cefrStats.Unknown > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsSize = 14,
-                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.End,
+                    DataLabelsPosition = DataLabelsPosition.End,
                     MaxBarWidth = 45,
                     IsHoverable = false,
                     Padding = 15
@@ -301,7 +321,7 @@ namespace Bingoly.ViewModels
                         new SKPoint(0.5f, 0)) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsPaint = wordTypeStats.Noun > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsSize = 14,
-                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.Top,
+                    DataLabelsPosition = DataLabelsPosition.Top,
                     MaxBarWidth = 80,
                     IsHoverable = false,
                     Padding = 25
@@ -316,7 +336,7 @@ namespace Bingoly.ViewModels
                         new SKPoint(0.5f, 0)) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsPaint = wordTypeStats.Verb > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsSize = 14,
-                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.Top,
+                    DataLabelsPosition = DataLabelsPosition.Top,
                     MaxBarWidth = 80,
                     IsHoverable = false,
                     Padding = 25
@@ -331,7 +351,7 @@ namespace Bingoly.ViewModels
                         new SKPoint(0.5f, 0)) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsPaint = wordTypeStats.Adjective > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsSize = 14,
-                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.Top,
+                    DataLabelsPosition = DataLabelsPosition.Top,
                     MaxBarWidth = 80,
                     IsHoverable = false,
                     Padding = 25
@@ -346,7 +366,7 @@ namespace Bingoly.ViewModels
                         new SKPoint(0.5f, 0)) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsPaint = wordTypeStats.Adverb > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsSize = 14,
-                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.Top,
+                    DataLabelsPosition = DataLabelsPosition.Top,
                     MaxBarWidth = 80,
                     IsHoverable = false,
                     Padding = 25
@@ -361,7 +381,7 @@ namespace Bingoly.ViewModels
                         new SKPoint(0.5f, 0)) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsPaint = wordTypeStats.Unknown > 0 ? new SolidColorPaint(SKColors.White) : new SolidColorPaint(SKColors.Transparent),
                     DataLabelsSize = 14,
-                    DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.Top,
+                    DataLabelsPosition = DataLabelsPosition.Top,
                     MaxBarWidth = 80,
                     IsHoverable = false,
                     Padding = 25
@@ -371,6 +391,54 @@ namespace Bingoly.ViewModels
         public async Task CheckAndResetStreakAsync()
         {
             await _statisticService.CheckAndResetStreakAsync();
+        }
+
+        private async Task Load7DaysDataAsync()
+        {
+            DisposePaintObjects(SevenDaysSeries);
+            DisposeAxesPaint(SevenDaysXAxes);
+            var data = await _statisticService.GetLast7DaysVocabularyAdditionsAsync();
+
+            var dates = data.Select(d => d.Date.ToString("d/M/yy")).ToArray();
+            var counts = data.Select(d => d.Count).ToArray();
+
+            SevenDaysSeries =
+            [
+                new ColumnSeries<int>
+                {
+                    Values = counts,
+                    Fill = new LinearGradientPaint(
+                        [SKColor.Parse("#0091D0"), SKColor.Parse("#00E5FF")],
+                        new SKPoint(0.5f, 1),
+                        new SKPoint(0.5f, 0)),
+                    DataLabelsPaint = new SolidColorPaint(SKColors.White),
+                    DataLabelsSize = 14,
+                    DataLabelsPosition = DataLabelsPosition.Top,
+                    MaxBarWidth = 60,
+                    IsHoverable = false,
+                    Padding = 12
+                }
+            ];
+
+            SevenDaysXAxes =
+            [
+                new Axis
+                {
+                    Labels = dates,
+                    LabelsRotation = 0,
+                    TextSize = 12,
+                    LabelsPaint = new SolidColorPaint(SKColors.White)
+                }
+            ];
+
+            SevenDaysYAxes =
+            [
+                new Axis
+                {
+                    IsVisible = false,
+                    MinLimit = 0
+                }
+            ];
         }
     }
 }

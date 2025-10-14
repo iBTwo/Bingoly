@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Bingoly.Views"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              d:DesignHeight="770"
              d:DesignWidth="1100"
@@ -130,7 +131,28 @@
                     </Border>
 
                     <Border Style="{StaticResource 18}">
-
+                        <StackPanel>
+                            <TextBlock Margin="20,15"
+                                       FontSize="20"
+                                       FontWeight="Medium"
+                                       Foreground="#FFFFFF"
+                                       Text="Biểu đồ thêm từ vựng gần đây" />
+                            <Grid Width="520" Margin="20,8">
+                                <lvc:CartesianChart Width="520"
+                                                    Height="288"
+                                                    Series="{Binding SevenDaysSeries}"
+                                                    XAxes="{Binding SevenDaysXAxes}"
+                                                    YAxes="{Binding SevenDaysYAxes}" />
+                                <Canvas>
+                                    <Border Width="520"
+                                            Height="250"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            BorderBrush="#CCFFFFFF"
+                                            BorderThickness="1.5,0,0,1.5" />
+                                </Canvas>
+                            </Grid>
+                        </StackPanel>
                     </Border>
                 </StackPanel>
             </StackPanel>

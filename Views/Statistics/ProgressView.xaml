@@ -22,13 +22,13 @@
                            VerticalAlignment="Center"
                            FontSize="32"
                            FontWeight="Bold"
-                           Foreground="#FFFFFF"
+                           Foreground="#CCFFFFFF"
                            Text="{Binding ProficiencyPercentage, StringFormat={}{0:0.#}%}" />
                 <TextBlock HorizontalAlignment="Center"
                            VerticalAlignment="Center"
                            FontSize="16"
                            FontWeight="Regular"
-                           Foreground="#FFFFFF"
+                           Foreground="#CCFFFFFF"
                            Text="Hoàn thành" />
             </StackPanel>
         </Grid>
@@ -55,23 +55,23 @@
             <TextBlock Margin="5,0,0,0"
                        FontSize="13"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="Thành thạo: " />
             <TextBlock FontSize="13"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="{Binding ProficientVocabularyCount, StringFormat=N0}" />
             <TextBlock FontSize="13"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text=" (" />
             <TextBlock FontSize="13"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="{Binding ProficiencyPercentage, StringFormat=0.#}" />
             <TextBlock FontSize="13"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="%)" />
         </StackPanel>
 
@@ -84,23 +84,23 @@
             <TextBlock Margin="5,0,0,0"
                        FontSize="13"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="Đang học: " />
             <TextBlock FontSize="13"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="{Binding NonProficientVocabularyCount, StringFormat=N0}" />
             <TextBlock FontSize="13"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text=" (" />
             <TextBlock FontSize="13"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="{Binding NonProficiencyPercentage, StringFormat=0.#}" />
             <TextBlock FontSize="13"
                        FontWeight="Medium"
-                       Foreground="#FFFFFF"
+                       Foreground="#CCFFFFFF"
                        Text="%)" />
         </StackPanel>
     </StackPanel>

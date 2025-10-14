@@ -18,7 +18,7 @@
                        VerticalAlignment="Top"
                        FontSize="16"
                        FontWeight="Medium"
-                       Foreground="White"
+                       Foreground="#CCFFFFFF"
                        Text="A1" />
             <TextBlock Canvas.Left="20"
                        Canvas.Top="87"
@@ -26,7 +26,7 @@
                        VerticalAlignment="Top"
                        FontSize="16"
                        FontWeight="Medium"
-                       Foreground="White"
+                       Foreground="#CCFFFFFF"
                        Text="A2" />
             <TextBlock Canvas.Left="20"
                        Canvas.Top="126"
@@ -34,7 +34,7 @@
                        VerticalAlignment="Top"
                        FontSize="16"
                        FontWeight="Medium"
-                       Foreground="White"
+                       Foreground="#CCFFFFFF"
                        Text="B1" />
             <TextBlock Canvas.Left="20"
                        Canvas.Top="166"
@@ -42,7 +42,7 @@
                        VerticalAlignment="Top"
                        FontSize="16"
                        FontWeight="Medium"
-                       Foreground="White"
+                       Foreground="#CCFFFFFF"
                        Text="B2" />
             <TextBlock Canvas.Left="20"
                        Canvas.Top="205"
@@ -50,7 +50,7 @@
                        VerticalAlignment="Center"
                        FontSize="16"
                        FontWeight="Medium"
-                       Foreground="White"
+                       Foreground="#CCFFFFFF"
                        Text="C1" />
             <TextBlock Canvas.Left="20"
                        Canvas.Top="245"
@@ -58,7 +58,7 @@
                        VerticalAlignment="Center"
                        FontSize="16"
                        FontWeight="Medium"
-                       Foreground="White"
+                       Foreground="#CCFFFFFF"
                        Text="C2" />
             <TextBlock Canvas.Left="13"
                        Canvas.Top="284"
@@ -66,7 +66,7 @@
                        VerticalAlignment="Top"
                        FontSize="16"
                        FontWeight="Medium"
-                       Foreground="White"
+                       Foreground="#CCFFFFFF"
                        Text="Null" />
         </Canvas>
 
