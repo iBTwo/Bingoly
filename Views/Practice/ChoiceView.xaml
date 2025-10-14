@@ -14,14 +14,30 @@
 
     <UserControl.InputBindings>
         <KeyBinding Key="Tab" Command="{Binding SoundCommand}" />
-        <KeyBinding Key="D1" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice1}" />
-        <KeyBinding Key="D2" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice2}" />
-        <KeyBinding Key="D3" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice3}" />
-        <KeyBinding Key="D4" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice4}" />
-        <KeyBinding Key="NumPad1" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice1}" />
-        <KeyBinding Key="NumPad2" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice2}" />
-        <KeyBinding Key="NumPad3" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice3}" />
-        <KeyBinding Key="NumPad4" Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice4}" />
+        <KeyBinding Key="D1"
+                    Command="{Binding SelectChoiceCommand}"
+                    CommandParameter="{Binding Choice1}" />
+        <KeyBinding Key="D2"
+                    Command="{Binding SelectChoiceCommand}"
+                    CommandParameter="{Binding Choice2}" />
+        <KeyBinding Key="D3"
+                    Command="{Binding SelectChoiceCommand}"
+                    CommandParameter="{Binding Choice3}" />
+        <KeyBinding Key="D4"
+                    Command="{Binding SelectChoiceCommand}"
+                    CommandParameter="{Binding Choice4}" />
+        <KeyBinding Key="NumPad1"
+                    Command="{Binding SelectChoiceCommand}"
+                    CommandParameter="{Binding Choice1}" />
+        <KeyBinding Key="NumPad2"
+                    Command="{Binding SelectChoiceCommand}"
+                    CommandParameter="{Binding Choice2}" />
+        <KeyBinding Key="NumPad3"
+                    Command="{Binding SelectChoiceCommand}"
+                    CommandParameter="{Binding Choice3}" />
+        <KeyBinding Key="NumPad4"
+                    Command="{Binding SelectChoiceCommand}"
+                    CommandParameter="{Binding Choice4}" />
     </UserControl.InputBindings>
 
     <i:Interaction.Behaviors>
@@ -82,11 +98,11 @@
                                        Style="{StaticResource 33}"
                                        Text="{Binding Choice1}" />
                         </Grid>
-                        <Border.InputBindings>
-                            <MouseBinding Command="{Binding SelectChoiceCommand}"
-                                          CommandParameter="{Binding Choice1}"
-                                          MouseAction="LeftClick" />
-                        </Border.InputBindings>
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonUp">
+                                <i:InvokeCommandAction Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice1}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
                     </Border>
                     <Border Style="{StaticResource 32b}">
                         <Grid>
@@ -103,11 +119,11 @@
                                        Style="{StaticResource 33}"
                                        Text="{Binding Choice2}" />
                         </Grid>
-                        <Border.InputBindings>
-                            <MouseBinding Command="{Binding SelectChoiceCommand}"
-                                          CommandParameter="{Binding Choice2}"
-                                          MouseAction="LeftClick" />
-                        </Border.InputBindings>
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonUp">
+                                <i:InvokeCommandAction Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice2}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
                     </Border>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
@@ -126,11 +142,11 @@
                                        Style="{StaticResource 33}"
                                        Text="{Binding Choice3}" />
                         </Grid>
-                        <Border.InputBindings>
-                            <MouseBinding Command="{Binding SelectChoiceCommand}"
-                                          CommandParameter="{Binding Choice3}"
-                                          MouseAction="LeftClick" />
-                        </Border.InputBindings>
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonUp">
+                                <i:InvokeCommandAction Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice3}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
                     </Border>
                     <Border Style="{StaticResource 32d}">
                         <Grid>
@@ -147,11 +163,11 @@
                                        Style="{StaticResource 33}"
                                        Text="{Binding Choice4}" />
                         </Grid>
-                        <Border.InputBindings>
-                            <MouseBinding Command="{Binding SelectChoiceCommand}"
-                                          CommandParameter="{Binding Choice4}"
-                                          MouseAction="LeftClick" />
-                        </Border.InputBindings>
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonUp">
+                                <i:InvokeCommandAction Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice4}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
                     </Border>
                 </StackPanel>
 
