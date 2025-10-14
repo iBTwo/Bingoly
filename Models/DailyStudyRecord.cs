@@ -22,9 +22,6 @@ namespace Bingoly.Models
         [Required]
         public int WrongCount { get; set; } = 0;
 
-        [NotMapped]
-        public double AccuracyRate => CorrectCount + WrongCount == 0 ? 0 : (double)CorrectCount / (CorrectCount + WrongCount) * 100;
-
         [Required]
         public int ProficientWordsCount { get; set; } = 0;
 
