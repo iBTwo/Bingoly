@@ -23,10 +23,48 @@ namespace Bingoly.ViewModels
         public string FireImage { get; private set; } = string.Empty;
         public int GoalStudyMinutes { get; private set; }
         public double ActualStudyMinutes { get; private set; }
+        public string ActualStudyTimeText
+        {
+            get
+            {
+                var hours = (int)(ActualStudyMinutes / 60);
+                var minutes = (int)(ActualStudyMinutes % 60);
+
+                if (ActualStudyMinutes < 60)
+                    return $"{minutes} phút";
+
+                if (minutes == 0)
+                    return $"{hours} giờ";
+
+                return $"{hours} giờ {minutes} phút";
+            }
+        }
+        public string TodayDateText => DateTime.Today.ToString("d/M/yyyy");
         public int GoalProficientWords { get; private set; }
         public int ActualProficientWords { get; private set; }
+        public string ProficientProgressText => $"{ActualProficientWords}/{GoalProficientWords} từ";
+        public string RemainingProficientWordsText => ActualProficientWords >= GoalProficientWords
+            ? "Đã hoàn thành"
+            : $"Còn {GoalProficientWords - ActualProficientWords} từ";
         public int GoalNonProficientWords { get; private set; }
         public int ActualNonProficientWords { get; private set; }
+        public string NonProficientProgressText => $"{ActualNonProficientWords}/{GoalNonProficientWords} từ";
+        public string RemainingNonProficientWordsText => ActualNonProficientWords >= GoalNonProficientWords
+            ? "Đã hoàn thành"
+            : $"Còn {GoalNonProficientWords - ActualNonProficientWords} từ";
+        public int CorrectCount { get; private set; }
+        public int WrongCount { get; private set; }
+        public string AccuracyText
+        {
+            get
+            {
+                var total = CorrectCount + WrongCount;
+                if (total == 0) return "0%";
+                var accuracy = (double)CorrectCount / total * 100;
+                return $"{accuracy:F1}%";
+            }
+        }
+        public string CorrectTotalText => $"{CorrectCount}/{CorrectCount + WrongCount}";
 
         [ObservableProperty]
         private object _currentContentView = new ProgressView();
@@ -130,13 +168,15 @@ namespace Bingoly.ViewModels
             var hasStudiedToday = await _statisticService.HasStudiedTodayAsync();
             FireImage = hasStudiedToday ? "/Assets/Images/fire.png" : "/Assets/Images/no-fire.png";
 
-            var (goalMinutes, actualMinutes, goalProficient, actualProficient, goalNonProficient, actualNonProficient) = await _statisticService.GetDailyGoalProgressAsync();
+            var (goalMinutes, actualMinutes, goalProficient, actualProficient, goalNonProficient, actualNonProficient, correctCount, wrongCount) = await _statisticService.GetDailyGoalProgressAsync();
             GoalStudyMinutes = goalMinutes;
             ActualStudyMinutes = actualMinutes;
             GoalProficientWords = goalProficient;
             ActualProficientWords = actualProficient;
             GoalNonProficientWords = goalNonProficient;
             ActualNonProficientWords = actualNonProficient;
+            CorrectCount = correctCount;
+            WrongCount = wrongCount;
 
             if (SelectedTab == "Progress")
             {
