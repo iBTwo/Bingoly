@@ -5,7 +5,7 @@
              xmlns:local="clr-namespace:Bingoly.Views"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             d:DesignHeight="770"
+             d:DesignHeight="1100"
              d:DesignWidth="1100"
              mc:Ignorable="d">
 
@@ -97,65 +97,113 @@
         </Border>
 
         <Border Grid.Row="2" Style="{StaticResource 15}">
-            <StackPanel>
-                <TextBlock Style="{StaticResource 16}" Text="Thống kê học tập" />
-                <StackPanel Orientation="Horizontal">
-                    <Border Style="{StaticResource 17}">
-                        <StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <Border CornerRadius="9.4,0,0,0" Style="{StaticResource 19Progress}">
-                                    <TextBlock Style="{StaticResource 20Progress}" Text="Tiến độ" />
-                                    <Border.InputBindings>
-                                        <MouseBinding Command="{Binding ProgressCommand}" MouseAction="LeftClick" />
-                                    </Border.InputBindings>
-                                </Border>
-                                <Border BorderBrush="#121628"
-                                        BorderThickness="2,0"
-                                        Style="{StaticResource 19Cefr}">
-                                    <TextBlock Style="{StaticResource 20Cefr}" Text="CEFR" />
-                                    <Border.InputBindings>
-                                        <MouseBinding Command="{Binding CefrCommand}" MouseAction="LeftClick" />
-                                    </Border.InputBindings>
-                                </Border>
-                                <Border CornerRadius="0,9.4,0,0" Style="{StaticResource 19TypeofWord}">
-                                    <TextBlock Style="{StaticResource 20TypeofWord}" Text="Loại từ" />
-                                    <Border.InputBindings>
-                                        <MouseBinding Command="{Binding TypeofWordCommand}" MouseAction="LeftClick" />
-                                    </Border.InputBindings>
-                                </Border>
+            <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource 16}" Text="Thống kê học tập" />
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource 17}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border CornerRadius="9.4,0,0,0" Style="{StaticResource 19Progress}">
+                                        <TextBlock Style="{StaticResource 20Progress}" Text="Tiến độ" />
+                                        <Border.InputBindings>
+                                            <MouseBinding Command="{Binding ProgressCommand}" MouseAction="LeftClick" />
+                                        </Border.InputBindings>
+                                    </Border>
+                                    <Border BorderBrush="#121628"
+                                            BorderThickness="2,0"
+                                            Style="{StaticResource 19Cefr}">
+                                        <TextBlock Style="{StaticResource 20Cefr}" Text="CEFR" />
+                                        <Border.InputBindings>
+                                            <MouseBinding Command="{Binding CefrCommand}" MouseAction="LeftClick" />
+                                        </Border.InputBindings>
+                                    </Border>
+                                    <Border CornerRadius="0,9.4,0,0" Style="{StaticResource 19TypeofWord}">
+                                        <TextBlock Style="{StaticResource 20TypeofWord}" Text="Loại từ" />
+                                        <Border.InputBindings>
+                                            <MouseBinding Command="{Binding TypeofWordCommand}" MouseAction="LeftClick" />
+                                        </Border.InputBindings>
+                                    </Border>
+                                </StackPanel>
+                                <!--  content  -->
+                                <ContentControl Content="{Binding CurrentContentView}" />
+
                             </StackPanel>
-                            <!--  content  -->
-                            <ContentControl Content="{Binding CurrentContentView}" />
+                        </Border>
 
-                        </StackPanel>
-                    </Border>
+                        <Border Style="{StaticResource 18}">
+                            <StackPanel>
+                                <TextBlock Margin="20,15"
+                                           FontSize="20"
+                                           FontWeight="Medium"
+                                           Foreground="#FFFFFF"
+                                           Text="Biểu đồ thêm từ vựng gần đây" />
+                                <Grid Width="520" Margin="20,8">
+                                    <lvc:CartesianChart Width="520"
+                                                        Height="288"
+                                                        Series="{Binding SevenDaysSeries}"
+                                                        XAxes="{Binding SevenDaysXAxes}"
+                                                        YAxes="{Binding SevenDaysYAxes}" />
+                                    <Canvas>
+                                        <Border Width="520"
+                                                Height="250"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                BorderBrush="#CCFFFFFF"
+                                                BorderThickness="1.5,0,0,1.5" />
+                                    </Canvas>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
 
-                    <Border Style="{StaticResource 18}">
-                        <StackPanel>
-                            <TextBlock Margin="20,15"
-                                       FontSize="20"
-                                       FontWeight="Medium"
-                                       Foreground="#FFFFFF"
-                                       Text="Biểu đồ thêm từ vựng gần đây" />
-                            <Grid Width="520" Margin="20,8">
-                                <lvc:CartesianChart Width="520"
-                                                    Height="288"
-                                                    Series="{Binding SevenDaysSeries}"
-                                                    XAxes="{Binding SevenDaysXAxes}"
-                                                    YAxes="{Binding SevenDaysYAxes}" />
-                                <Canvas>
-                                    <Border Width="520"
-                                            Height="250"
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
-                                            BorderBrush="#CCFFFFFF"
-                                            BorderThickness="1.5,0,0,1.5" />
-                                </Canvas>
-                            </Grid>
-                        </StackPanel>
-                    </Border>
+                    <StackPanel Style="{StaticResource 21}">
+                        <Border Style="{StaticResource 22}">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/Assets/Images/Goal2.png" Style="{StaticResource 23}" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource 25}" Text="Mục tiêu hôm nay" />
+                                    <TextBlock Style="{StaticResource 24}" Text="194/500 từ" />
+                                    <TextBlock Style="{StaticResource 25}" Text="Còn 306 từ" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource 22}">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/Assets/Images/Repeat1.png" Style="{StaticResource 23}" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource 25}" Text="Kiểm tra thành thạo" />
+                                    <TextBlock Style="{StaticResource 24}" Text="7/200 từ" />
+                                    <TextBlock Style="{StaticResource 25}" Text="Còn 193 từ" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource 22}">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/Assets/Images/clock4.png" Style="{StaticResource 23}" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource 25}" Text="Thời gian đã học" />
+                                    <TextBlock Style="{StaticResource 24}" Text="43 phút" />
+                                    <TextBlock Style="{StaticResource 25}" Text="36/10/2025" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource 22}">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/Assets/Images/shield (2).png" Style="{StaticResource 23}" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource 25}" Text="Độ chính xác" />
+                                    <TextBlock Style="{StaticResource 24}" Text="75%" />
+                                    <TextBlock Style="{StaticResource 25}" Text="201/280" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
                 </StackPanel>
-            </StackPanel>
+            </ScrollViewer>
         </Border>
 
     </Grid>
