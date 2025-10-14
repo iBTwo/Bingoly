@@ -98,11 +98,9 @@
                                        Style="{StaticResource 33}"
                                        Text="{Binding Choice1}" />
                         </Grid>
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="MouseLeftButtonUp">
-                                <i:InvokeCommandAction Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice1}" />
-                            </i:EventTrigger>
-                        </i:Interaction.Triggers>
+                        <i:Interaction.Behaviors>
+                            <behaviors:ClickCommandBehavior Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice1}" />
+                        </i:Interaction.Behaviors>
                     </Border>
                     <Border Style="{StaticResource 32b}">
                         <Grid>
@@ -119,11 +117,9 @@
                                        Style="{StaticResource 33}"
                                        Text="{Binding Choice2}" />
                         </Grid>
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="MouseLeftButtonUp">
-                                <i:InvokeCommandAction Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice2}" />
-                            </i:EventTrigger>
-                        </i:Interaction.Triggers>
+                        <i:Interaction.Behaviors>
+                            <behaviors:ClickCommandBehavior Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice2}" />
+                        </i:Interaction.Behaviors>
                     </Border>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
@@ -142,11 +138,9 @@
                                        Style="{StaticResource 33}"
                                        Text="{Binding Choice3}" />
                         </Grid>
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="MouseLeftButtonUp">
-                                <i:InvokeCommandAction Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice3}" />
-                            </i:EventTrigger>
-                        </i:Interaction.Triggers>
+                        <i:Interaction.Behaviors>
+                            <behaviors:ClickCommandBehavior Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice3}" />
+                        </i:Interaction.Behaviors>
                     </Border>
                     <Border Style="{StaticResource 32d}">
                         <Grid>
@@ -163,11 +157,9 @@
                                        Style="{StaticResource 33}"
                                        Text="{Binding Choice4}" />
                         </Grid>
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="MouseLeftButtonUp">
-                                <i:InvokeCommandAction Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice4}" />
-                            </i:EventTrigger>
-                        </i:Interaction.Triggers>
+                        <i:Interaction.Behaviors>
+                            <behaviors:ClickCommandBehavior Command="{Binding SelectChoiceCommand}" CommandParameter="{Binding Choice4}" />
+                        </i:Interaction.Behaviors>
                     </Border>
                 </StackPanel>
 
