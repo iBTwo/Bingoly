@@ -64,7 +64,7 @@ namespace Bingoly.ViewModels
                 return $"{accuracy:F1}%";
             }
         }
-        public string CorrectTotalText => $"{CorrectCount}/{CorrectCount + WrongCount}";
+        public string CorrectTotalText => $"{CorrectCount}/{CorrectCount + WrongCount} câu";
 
         [ObservableProperty]
         private object _currentContentView = new ProgressView();
