@@ -169,7 +169,7 @@ namespace Bingoly.Services.Implementations
             await context.SaveChangesAsync();
         }
 
-        public async Task<(int GoalMinutes, double ActualMinutes, int GoalProficient, int ActualProficient, int GoalNonProficient, int ActualNonProficient)> GetDailyGoalProgressAsync()
+        public async Task<(int GoalMinutes, double ActualMinutes, int GoalProficient, int ActualProficient, int GoalNonProficient, int ActualNonProficient, int CorrectCount, int WrongCount)> GetDailyGoalProgressAsync()
         {
             using var context = _contextFactory.CreateDbContext();
 
@@ -183,7 +183,9 @@ namespace Bingoly.Services.Implementations
                     r.GoalProficientWords,
                     r.ProficientWordsCount,
                     r.GoalNonProficientWords,
-                    r.NonProficientWordsCount
+                    r.NonProficientWordsCount,
+                    r.CorrectCount,
+                    r.WrongCount
                 })
                 .FirstOrDefaultAsync();
 
@@ -199,6 +201,8 @@ namespace Bingoly.Services.Implementations
                     userProfile.ProficientWords,
                     0,
                     userProfile.NonProficientWords,
+                    0,
+                    0,
                     0
                 );
             }
@@ -209,7 +213,9 @@ namespace Bingoly.Services.Implementations
                 todayRecord.GoalProficientWords,
                 todayRecord.ProficientWordsCount,
                 todayRecord.GoalNonProficientWords,
-                todayRecord.NonProficientWordsCount
+                todayRecord.NonProficientWordsCount,
+                todayRecord.CorrectCount,
+                todayRecord.WrongCount
             );
         }
 
