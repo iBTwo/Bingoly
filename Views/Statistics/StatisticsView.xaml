@@ -163,8 +163,8 @@
                                 <Image Source="/Assets/Images/Goal2.png" Style="{StaticResource 23}" />
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource 25}" Text="Mục tiêu hôm nay" />
-                                    <TextBlock Style="{StaticResource 24}" Text="194/500 từ" />
-                                    <TextBlock Style="{StaticResource 25}" Text="Còn 306 từ" />
+                                    <TextBlock Style="{StaticResource 24}" Text="{Binding NonProficientProgressText}" />
+                                    <TextBlock Style="{StaticResource 25}" Text="{Binding RemainingNonProficientWordsText}" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -174,8 +174,8 @@
                                 <Image Source="/Assets/Images/Repeat1.png" Style="{StaticResource 23}" />
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource 25}" Text="Kiểm tra thành thạo" />
-                                    <TextBlock Style="{StaticResource 24}" Text="7/200 từ" />
-                                    <TextBlock Style="{StaticResource 25}" Text="Còn 193 từ" />
+                                    <TextBlock Style="{StaticResource 24}" Text="{Binding ProficientProgressText}" />
+                                    <TextBlock Style="{StaticResource 25}" Text="{Binding RemainingProficientWordsText}" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -185,8 +185,8 @@
                                 <Image Source="/Assets/Images/clock4.png" Style="{StaticResource 23}" />
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource 25}" Text="Thời gian đã học" />
-                                    <TextBlock Style="{StaticResource 24}" Text="43 phút" />
-                                    <TextBlock Style="{StaticResource 25}" Text="36/10/2025" />
+                                    <TextBlock Style="{StaticResource 24}" Text="{Binding ActualStudyTimeText}" />
+                                    <TextBlock Style="{StaticResource 25}" Text="{Binding TodayDateText}" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -196,8 +196,8 @@
                                 <Image Source="/Assets/Images/shield (2).png" Style="{StaticResource 23}" />
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource 25}" Text="Độ chính xác" />
-                                    <TextBlock Style="{StaticResource 24}" Text="75%" />
-                                    <TextBlock Style="{StaticResource 25}" Text="201/280" />
+                                    <TextBlock Style="{StaticResource 24}" Text="{Binding AccuracyText}" />
+                                    <TextBlock Style="{StaticResource 25}" Text="{Binding CorrectTotalText}" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
