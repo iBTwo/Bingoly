@@ -258,5 +258,22 @@ namespace Bingoly.Services.Implementations
 
             return (stats?.Noun ?? 0, stats?.Verb ?? 0, stats?.Adjective ?? 0, stats?.Adverb ?? 0, stats?.Unknown ?? 0);
         }
+
+        public async Task<IEnumerable<(DateTime Date, int Count)>> GetLast7DaysVocabularyAdditionsAsync()
+        {
+            using var context = _contextFactory.CreateDbContext();
+
+            var data = await context.Vocabularies
+                .AsNoTracking()
+                .Where(v => v.CreatedDate.Date < DateTime.Today)
+                .GroupBy(v => v.CreatedDate.Date)
+                .Select(g => new { Date = g.Key, Count = g.Count() })
+                .OrderByDescending(x => x.Date)
+                .Take(7)
+                .OrderBy(x => x.Date)
+                .ToListAsync();
+
+            return data.Select(x => (x.Date, x.Count));
+        }
     }
 }
