@@ -89,16 +89,40 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private async Task Get_Pronunciation_TypeOfWord_CEFR()
         {
-            System.Diagnostics.Debug.WriteLine("call api ....");
             var trimmedWord = EnglishWord.Trim().ToLowerInvariant();
             if (string.IsNullOrWhiteSpace(trimmedWord) || trimmedWord.Equals(CacheEnglishWord, StringComparison.OrdinalIgnoreCase))
             {
-                System.Diagnostics.Debug.WriteLine("không chạy");
                 return;
             }
-            System.Diagnostics.Debug.WriteLine("chạy");
             CacheEnglishWord = trimmedWord;
 
+            // 1. Call JSON first (CEFR level)
+            if (_establishViewModel.AutoFillCefrLevel)
+            {
+                foreach (var xuanly in CefrList)
+                {
+                    xuanly.IsSelected = false;
+                }
+                SelectedCefr = null;
+
+                var (cefr, isJsonError) = _DialogOfVocab.CallJson(trimmedWord);
+
+                if (isJsonError)
+                {
+                    Note = "Error in JSON autofill file for CEFR";
+                    return;
+                }
+
+                if (!string.IsNullOrEmpty(cefr))
+                {
+                    var CerfrItem = CefrList.FirstOrDefault(xuanly => xuanly.CEFR!.Equals(cefr));
+
+                    CerfrItem!.IsSelected = true;
+                    SelectedCefr = CerfrItem.CEFR;
+                }
+            }
+
+            // 2. Call API second (pronunciation and type of words)
             if (_establishViewModel.AutoFillPronunciation || _establishViewModel.AutoFillWordType)
             {
                 var (pronunciation, typeOfWords, isNetworkError) = await _DialogOfVocab.CallAPI(trimmedWord);
@@ -134,31 +158,6 @@ namespace Bingoly.ViewModels
                             }
                         }
                     }
-                }
-            }
-
-            if (_establishViewModel.AutoFillCefrLevel)
-            {
-                foreach (var xuanly in CefrList)
-                {
-                    xuanly.IsSelected = false;
-                }
-                SelectedCefr = null;
-
-                var (cefr, isJsonError) = _DialogOfVocab.CallJson(trimmedWord);
-
-                if (isJsonError)
-                {
-                    Note = "Error in JSON autofill file for CEFR";
-                    return;
-                }
-
-                if (!string.IsNullOrEmpty(cefr))
-                {
-                    var CerfrItem = CefrList.FirstOrDefault(xuanly => xuanly.CEFR!.Equals(cefr));
-
-                    CerfrItem!.IsSelected = true;
-                    SelectedCefr = CerfrItem.CEFR;
                 }
             }
         }
