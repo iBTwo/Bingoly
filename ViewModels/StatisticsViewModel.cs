@@ -61,7 +61,7 @@ namespace Bingoly.ViewModels
                 var total = CorrectCount + WrongCount;
                 if (total == 0) return "0%";
                 var accuracy = (double)CorrectCount / total * 100;
-                return $"{accuracy:F1}%";
+                return accuracy % 1 == 0 ? $"{accuracy:F0}%" : $"{accuracy:F1}%";
             }
         }
         public string CorrectTotalText => $"{CorrectCount}/{CorrectCount + WrongCount} câu";
