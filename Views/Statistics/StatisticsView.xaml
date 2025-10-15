@@ -224,7 +224,7 @@
                                                Height="8"
                                                Margin="14,0,4,0"
                                                Fill="#FFFF00" />
-                                    <TextBlock Style="{StaticResource 31}" Text="Trung bình (56%)" />
+                                    <TextBlock Style="{StaticResource 31}" Text="{Binding AverageAccuracyText, StringFormat='Trung bình ({0})'}" />
                                 </StackPanel>
 
                                 <Grid Width="750" Height="236.4">

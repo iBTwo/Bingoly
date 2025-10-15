@@ -7,6 +7,7 @@ using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.Measure;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
+using LiveChartsCore.SkiaSharpView.Painting.Effects;
 using SkiaSharp;
 
 namespace Bingoly.ViewModels
@@ -92,6 +93,7 @@ namespace Bingoly.ViewModels
         public ISeries[] AccuracyAreaSeries { get; private set; } = [];
         public ICartesianAxis[] AccuracyXAxes { get; private set; } = [new Axis { IsVisible = false }];
         public ICartesianAxis[] AccuracyYAxes { get; private set; } = [];
+        public string AverageAccuracyText { get; private set; } = string.Empty;
 
         public StatisticsViewModel(IStatisticService statisticService)
         {
@@ -121,7 +123,11 @@ namespace Bingoly.ViewModels
                 else if (s is LineSeries<double> line)
                 {
                     (line.Fill as IDisposable)?.Dispose();
-                    (line.Stroke as IDisposable)?.Dispose();
+                    if (line.Stroke is SolidColorPaint stroke)
+                    {
+                        (stroke.PathEffect as IDisposable)?.Dispose();
+                        stroke.Dispose();
+                    }
                 }
             }
         }
@@ -499,6 +505,10 @@ namespace Bingoly.ViewModels
 
             var accuracyRates = await _statisticService.GetAllAccuracyRatesAsync();
 
+            var average = accuracyRates.Any() ? accuracyRates.Average() : 0;
+            var averageLine = Enumerable.Repeat(average, accuracyRates.Count()).ToArray();
+            AverageAccuracyText = average % 1 == 0 ? $"{average:F0}%" : $"{average:F1}%";
+
             AccuracyAreaSeries =
             [
                 new LineSeries<double>
@@ -509,6 +519,21 @@ namespace Bingoly.ViewModels
                         [SKColor.Parse("#66A020F0"), SKColor.Parse("#0DA020F0")],
                         new SKPoint(0.5f, 0),
                         new SKPoint(0.5f, 1)),
+                    GeometrySize = 0,
+                    LineSmoothness = 0,
+                    IsHoverable = false,
+                    EnableNullSplitting = false,
+                    AnimationsSpeed = TimeSpan.Zero
+                },
+                new LineSeries<double>
+                {
+                    Values = averageLine,
+                    Stroke = new SolidColorPaint(SKColor.Parse("#FFFF00"))
+                    {
+                        StrokeThickness = 1,
+                        PathEffect = new DashEffect([2f, 2f])
+                    },
+                    Fill = null,
                     GeometrySize = 0,
                     LineSmoothness = 0,
                     IsHoverable = false,
