@@ -465,7 +465,11 @@ namespace Bingoly.ViewModels
                 {
                     Values = counts,
                     Fill = new LinearGradientPaint(
-                        [SKColor.Parse("#0091D0"), SKColor.Parse("#00E5FF")],
+                         new SKColor[] {
+                            SKColor.Parse("#0091EA"),  
+                            SKColor.Parse("#00BBF4"),  
+                            SKColor.Parse("#00E5FF")   
+                        },
                         new SKPoint(0.5f, 1),
                         new SKPoint(0.5f, 0)),
                     DataLabelsPaint = new SolidColorPaint(SKColors.White),
