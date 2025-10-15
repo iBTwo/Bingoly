@@ -5,7 +5,7 @@
              xmlns:local="clr-namespace:Bingoly.Views"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             d:DesignHeight="1100"
+             d:DesignHeight="1200"
              d:DesignWidth="1100"
              mc:Ignorable="d">
 
@@ -200,6 +200,20 @@
                                     <TextBlock Style="{StaticResource 25}" Text="{Binding CorrectTotalText}" />
                                 </StackPanel>
                             </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Style="{StaticResource 27}">
+                        <Border Style="{StaticResource 26}">
+                            <StackPanel>
+                                <Border Style="{StaticResource 28}">
+                                    <TextBlock Style="{StaticResource 29}" Text="Nhật ký học tập" />
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource 30}">
+                            <!--  làm biểu đồ area ở đây  -->
                         </Border>
                     </StackPanel>
                 </StackPanel>
