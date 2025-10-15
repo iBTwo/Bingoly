@@ -11,6 +11,6 @@ namespace Bingoly.Services.Interfaces
         Task<(int A1, int A2, int B1, int B2, int C1, int C2, int Unknown)> GetCefrStatisticsAsync();
         Task<(int Noun, int Verb, int Adjective, int Adverb, int Unknown)> GetWordTypeStatisticsAsync();
         Task<IEnumerable<(DateTime Date, int Count)>> GetLast7DaysVocabularyAdditionsAsync();
-        Task<IEnumerable<(DateTime Date, double AccuracyRate)>> GetAccuracyDataAsync(int days);
+        Task<IEnumerable<(DateTime Date, double AccuracyRate)>> GetAllAccuracyDataAsync();
     }
 }

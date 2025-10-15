@@ -282,27 +282,19 @@ namespace Bingoly.Services.Implementations
             return data.Select(x => (x.Date, x.Count));
         }
 
-        public async Task<IEnumerable<(DateTime Date, double AccuracyRate)>> GetAccuracyDataAsync(int days)
+        public async Task<IEnumerable<(DateTime Date, double AccuracyRate)>> GetAllAccuracyDataAsync()
         {
             using var context = _contextFactory.CreateDbContext();
 
             var endDate = DateTime.Today.AddDays(-1);
-            DateTime startDate;
 
-            if (days > 0)
-            {
-                startDate = endDate.AddDays(-(days - 1));
-            }
-            else
-            {
-                var firstRecord = await context.DailyStudyRecords
-                    .AsNoTracking()
-                    .OrderBy(r => r.StudyDate)
-                    .Select(r => r.StudyDate)
-                    .FirstOrDefaultAsync();
+            var firstRecord = await context.DailyStudyRecords
+                .AsNoTracking()
+                .OrderBy(r => r.StudyDate)
+                .Select(r => r.StudyDate)
+                .FirstOrDefaultAsync();
 
-                startDate = firstRecord != default ? firstRecord.Date : endDate;
-            }
+            var startDate = firstRecord != default ? firstRecord.Date : endDate;
 
             var records = await context.DailyStudyRecords
                 .AsNoTracking()
