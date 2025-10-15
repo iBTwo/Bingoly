@@ -89,6 +89,10 @@ namespace Bingoly.ViewModels
         public ICartesianAxis[] SevenDaysXAxes { get; private set; } = [];
         public ICartesianAxis[] SevenDaysYAxes { get; private set; } = [];
 
+        public ISeries[] AccuracyAreaSeries { get; private set; } = [];
+        public ICartesianAxis[] AccuracyXAxes { get; private set; } = [new Axis { IsVisible = false }];
+        public ICartesianAxis[] AccuracyYAxes { get; private set; } = [];
+
         public StatisticsViewModel(IStatisticService statisticService)
         {
             _statisticService = statisticService;
@@ -114,6 +118,11 @@ namespace Bingoly.ViewModels
                 {
                     (pie.Fill as IDisposable)?.Dispose();
                 }
+                else if (s is LineSeries<double> line)
+                {
+                    (line.Fill as IDisposable)?.Dispose();
+                    (line.Stroke as IDisposable)?.Dispose();
+                }
             }
         }
 
@@ -126,6 +135,7 @@ namespace Bingoly.ViewModels
                 if (axis is Axis a)
                 {
                     (a.LabelsPaint as IDisposable)?.Dispose();
+                    (a.SeparatorsPaint as IDisposable)?.Dispose();
                 }
             }
         }
@@ -192,6 +202,7 @@ namespace Bingoly.ViewModels
             }
 
             await Load7DaysDataAsync();
+            await LoadAccuracyDataAsync();
         }
 
         private void ProgressChart()
@@ -477,6 +488,46 @@ namespace Bingoly.ViewModels
                 {
                     IsVisible = false,
                     MinLimit = 0
+                }
+            ];
+        }
+
+        private async Task LoadAccuracyDataAsync()
+        {
+            DisposePaintObjects(AccuracyAreaSeries);
+            DisposeAxesPaint(AccuracyYAxes);
+
+            var accuracyRates = await _statisticService.GetAllAccuracyRatesAsync();
+
+            AccuracyAreaSeries =
+            [
+                new LineSeries<double>
+                {
+                    Values = accuracyRates,
+                    Stroke = new SolidColorPaint(SKColor.Parse("#F600FF")) { StrokeThickness = 2 },
+                    Fill = new LinearGradientPaint(
+                        [SKColor.Parse("#66A020F0"), SKColor.Parse("#0DA020F0")],
+                        new SKPoint(0.5f, 0),
+                        new SKPoint(0.5f, 1)),
+                    GeometrySize = 0,
+                    LineSmoothness = 0,
+                    IsHoverable = false,
+                    EnableNullSplitting = false,
+                    AnimationsSpeed = TimeSpan.Zero
+                }
+            ];
+
+            AccuracyYAxes =
+            [
+                new Axis
+                {
+                    MinLimit = 0,
+                    MaxLimit = 100,
+                    MinStep = 25,
+                    SeparatorsPaint = new SolidColorPaint(SKColor.Parse("#CC3E659F")),
+                    LabelsPaint = new SolidColorPaint(SKColors.White),
+                    TextSize = 12,
+                    Labeler = value => value == 0 ? string.Empty : value.ToString("F0")
                 }
             ];
         }
