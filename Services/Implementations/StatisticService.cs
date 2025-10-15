@@ -281,5 +281,54 @@ namespace Bingoly.Services.Implementations
 
             return data.Select(x => (x.Date, x.Count));
         }
+
+        public async Task<IEnumerable<(DateTime Date, double AccuracyRate)>> GetAccuracyDataAsync(int days)
+        {
+            using var context = _contextFactory.CreateDbContext();
+
+            var endDate = DateTime.Today.AddDays(-1);
+            DateTime startDate;
+
+            if (days > 0)
+            {
+                startDate = endDate.AddDays(-(days - 1));
+            }
+            else
+            {
+                var firstRecord = await context.DailyStudyRecords
+                    .AsNoTracking()
+                    .OrderBy(r => r.StudyDate)
+                    .Select(r => r.StudyDate)
+                    .FirstOrDefaultAsync();
+
+                startDate = firstRecord != default ? firstRecord.Date : endDate;
+            }
+
+            var records = await context.DailyStudyRecords
+                .AsNoTracking()
+                .Where(r => r.StudyDate.Date >= startDate && r.StudyDate.Date <= endDate)
+                .Select(r => new { r.StudyDate, r.CorrectCount, r.WrongCount })
+                .ToListAsync();
+
+            var recordDict = records.ToDictionary(r => r.StudyDate.Date);
+
+            var result = new List<(DateTime Date, double AccuracyRate)>();
+
+            for (var date = startDate; date <= endDate; date = date.AddDays(1))
+            {
+                if (recordDict.TryGetValue(date, out var record))
+                {
+                    var total = record.CorrectCount + record.WrongCount;
+                    var accuracyRate = total == 0 ? 0 : (double)record.CorrectCount / total * 100;
+                    result.Add((date, accuracyRate));
+                }
+                else
+                {
+                    result.Add((date, 0));
+                }
+            }
+
+            return result;
+        }
     }
 }
