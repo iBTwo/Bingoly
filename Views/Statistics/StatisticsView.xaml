@@ -214,7 +214,7 @@
 
                         <Border Style="{StaticResource 30}">
                             <StackPanel>
-                                <StackPanel Margin="44,10" Orientation="Horizontal">
+                                <StackPanel Margin="44,10,44,18" Orientation="Horizontal">
                                     <Rectangle Width="8"
                                                Height="8"
                                                Margin="0,0,4,0"
@@ -227,6 +227,13 @@
                                     <TextBlock Style="{StaticResource 31}" Text="Trung bình (56%)" />
                                 </StackPanel>
 
+                                <Grid Width="750" Height="236.4">
+                                    <lvc:CartesianChart Width="750"
+                                                        Height="255"
+                                                        Series="{Binding AccuracyAreaSeries}"
+                                                        XAxes="{Binding AccuracyXAxes}"
+                                                        YAxes="{Binding AccuracyYAxes}" />
+                                </Grid>
 
                             </StackPanel>
                         </Border>
