@@ -366,6 +366,13 @@
         <Setter Property="Margin" Value="7.5,0" />
     </Style>
 
+    <!--  31  -->
+    <Style x:Key="31" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="#E6FFFFFF" />
+    </Style>
+
 
 
 </ResourceDictionary>

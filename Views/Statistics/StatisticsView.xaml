@@ -213,7 +213,22 @@
                         </Border>
 
                         <Border Style="{StaticResource 30}">
-                            <!--  làm biểu đồ area ở đây  -->
+                            <StackPanel>
+                                <StackPanel Margin="44,10" Orientation="Horizontal">
+                                    <Rectangle Width="8"
+                                               Height="8"
+                                               Margin="0,0,4,0"
+                                               Fill="#F600FF" />
+                                    <TextBlock Style="{StaticResource 31}" Text="Độ chính xác" />
+                                    <Rectangle Width="8"
+                                               Height="8"
+                                               Margin="14,0,4,0"
+                                               Fill="#FFFF00" />
+                                    <TextBlock Style="{StaticResource 31}" Text="Trung bình (56%)" />
+                                </StackPanel>
+
+
+                            </StackPanel>
                         </Border>
                     </StackPanel>
                 </StackPanel>
