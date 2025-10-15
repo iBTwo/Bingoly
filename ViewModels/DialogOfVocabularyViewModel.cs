@@ -90,18 +90,18 @@ namespace Bingoly.ViewModels
         private async Task Get_Pronunciation_TypeOfWord_CEFR()
         {
             System.Diagnostics.Debug.WriteLine("call api ....");
-            EnglishWord = EnglishWord.Trim();
-            if (string.IsNullOrWhiteSpace(EnglishWord) || EnglishWord.Equals(CacheEnglishWord, StringComparison.OrdinalIgnoreCase))
+            var trimmedWord = EnglishWord.Trim().ToLowerInvariant();
+            if (string.IsNullOrWhiteSpace(trimmedWord) || trimmedWord.Equals(CacheEnglishWord, StringComparison.OrdinalIgnoreCase))
             {
                 System.Diagnostics.Debug.WriteLine("không chạy");
                 return;
             }
             System.Diagnostics.Debug.WriteLine("chạy");
-            CacheEnglishWord = EnglishWord;
+            CacheEnglishWord = trimmedWord;
 
             if (_establishViewModel.AutoFillPronunciation || _establishViewModel.AutoFillWordType)
             {
-                var (pronunciation, typeOfWords, isNetworkError) = await _DialogOfVocab.CallAPI(EnglishWord);
+                var (pronunciation, typeOfWords, isNetworkError) = await _DialogOfVocab.CallAPI(trimmedWord);
 
                 if (isNetworkError)
                 {
@@ -145,7 +145,7 @@ namespace Bingoly.ViewModels
                 }
                 SelectedCefr = null;
 
-                var (cefr, isJsonError) = _DialogOfVocab.CallJson(EnglishWord);
+                var (cefr, isJsonError) = _DialogOfVocab.CallJson(trimmedWord);
 
                 if (isJsonError)
                 {
