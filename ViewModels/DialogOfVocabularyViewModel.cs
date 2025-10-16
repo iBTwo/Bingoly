@@ -153,7 +153,7 @@ namespace Bingoly.ViewModels
 
                     if (isNetworkError)
                     {
-                        MessageBox.Show("Internet connection required for autofill pronunciation and Type of Word", "Network Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show("Internet connection required for autofill pronunciation or Type of Word", "Network Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                     }
 
                     if (_establishViewModel.AutoFillPronunciation && !string.IsNullOrEmpty(pronunciation))
