@@ -163,13 +163,13 @@
                     </StackPanel>
                     <Border Style="{StaticResource 24}">
                         <DockPanel>
-                            <TextBlock Style="{StaticResource 20}" Text="Phiên âm" />
+                            <TextBlock Style="{StaticResource 20}" Text="Phiên âm (nếu có)" />
                             <CheckBox IsChecked="{Binding AutoFillPronunciation}" Style="{StaticResource 21}" />
                         </DockPanel>
                     </Border>
                     <Border Style="{StaticResource 24}">
                         <DockPanel>
-                            <TextBlock Style="{StaticResource 20}" Text="Loại từ" />
+                            <TextBlock Style="{StaticResource 20}" Text="Loại từ (nếu có)" />
                             <CheckBox IsChecked="{Binding AutoFillWordType}" Style="{StaticResource 21}" />
                         </DockPanel>
                     </Border>
