@@ -158,17 +158,17 @@ namespace Bingoly.Services.Implementations
             }
         }
 
-        public async Task<(string?, string?, bool)> CallAPI(string englishWord)
+        public async Task<(string?, string?, bool)> CallAPI(string englishWord, CancellationToken cancellationToken = default)
         {
             string? pronunciation = null;
             string? typeOfWords = null;
             bool isNetworkError = false;
             try
             {
-                var response = await _httpClient.GetAsync($"https://api.dictionaryapi.dev/api/v2/entries/en/{englishWord}");
+                var response = await _httpClient.GetAsync($"https://api.dictionaryapi.dev/api/v2/entries/en/{englishWord}", cancellationToken);
                 if (response.IsSuccessStatusCode)
                 {
-                    var content = await response.Content.ReadAsStringAsync();
+                    var content = await response.Content.ReadAsStringAsync(cancellationToken);
 
                     using var json = JsonDocument.Parse(content);
 
@@ -213,6 +213,11 @@ namespace Bingoly.Services.Implementations
                         typeOfWords = string.Join(", ", partOfSpeechList);
                     }
                 }
+            }
+            catch (OperationCanceledException)
+            {
+                // Request was cancelled, rethrow to let caller handle
+                throw;
             }
             catch (Exception ex)
             {

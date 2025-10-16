@@ -4,6 +4,7 @@ using Bingoly.Services.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using System.Windows;
 
 
 namespace Bingoly.ViewModels
@@ -12,6 +13,7 @@ namespace Bingoly.ViewModels
     {
         private Action<VocabularyItemDetailDTO?> _callback;
         private CancellationTokenSource? _debounce;
+        private CancellationTokenSource? _apiCancellation;
 
         private readonly IDialogOfVocabService _DialogOfVocab;
         private readonly IShowDialogService _ShowDialogService;
@@ -86,7 +88,7 @@ namespace Bingoly.ViewModels
         }
 
 
-        [RelayCommand]
+        [RelayCommand(AllowConcurrentExecutions = true)]
         private async Task Get_Pronunciation_TypeOfWord_CEFR()
         {
             var trimmedWord = EnglishWord.Trim().ToLowerInvariant();
@@ -94,6 +96,7 @@ namespace Bingoly.ViewModels
             {
                 return;
             }
+
             CacheEnglishWord = trimmedWord;
 
             // 1. Call JSON first (CEFR level)
@@ -107,12 +110,6 @@ namespace Bingoly.ViewModels
 
                 var (cefr, isJsonError) = _DialogOfVocab.CallJson(trimmedWord);
 
-                if (isJsonError)
-                {
-                    Note = "Error in JSON autofill file for CEFR";
-                    return;
-                }
-
                 if (!string.IsNullOrEmpty(cefr))
                 {
                     var CerfrItem = CefrList.FirstOrDefault(xuanly => xuanly.CEFR!.Equals(cefr));
@@ -120,21 +117,24 @@ namespace Bingoly.ViewModels
                     CerfrItem!.IsSelected = true;
                     SelectedCefr = CerfrItem.CEFR;
                 }
+                else if (isJsonError)
+                {
+                    MessageBox.Show("Error in JSON autofill file for CEFR", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
 
             // 2. Call API second (pronunciation and type of words)
             if (_establishViewModel.AutoFillPronunciation || _establishViewModel.AutoFillWordType)
             {
-                var (pronunciation, typeOfWords, isNetworkError) = await _DialogOfVocab.CallAPI(trimmedWord);
+                // Cancel previous API call
+                _apiCancellation?.Cancel();
+                _apiCancellation?.Dispose();
+                _apiCancellation = new CancellationTokenSource();
 
-                if (isNetworkError)
-                {
-                    Note = "Internet connection required for autofill pronunciation and Type of Word";
-                }
-
+                // Clear old values before calling API
                 if (_establishViewModel.AutoFillPronunciation)
                 {
-                    Pronunciation = pronunciation;
+                    Pronunciation = null;
                 }
 
                 if (_establishViewModel.AutoFillWordType)
@@ -145,8 +145,23 @@ namespace Bingoly.ViewModels
                     }
                     selectedTypeSet.Clear();
                     SelectedTypeOfWords = null;
+                }
 
-                    if (!string.IsNullOrEmpty(typeOfWords))
+                try
+                {
+                    var (pronunciation, typeOfWords, isNetworkError) = await _DialogOfVocab.CallAPI(trimmedWord, _apiCancellation.Token);
+
+                    if (isNetworkError)
+                    {
+                        MessageBox.Show("Internet connection required for autofill pronunciation and Type of Word", "Network Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    }
+
+                    if (_establishViewModel.AutoFillPronunciation && !string.IsNullOrEmpty(pronunciation))
+                    {
+                        Pronunciation = pronunciation;
+                    }
+
+                    if (_establishViewModel.AutoFillWordType && !string.IsNullOrEmpty(typeOfWords))
                     {
                         var parts = typeOfWords.Split(", ", StringSplitOptions.RemoveEmptyEntries);
                         foreach (var part in parts)
@@ -158,6 +173,10 @@ namespace Bingoly.ViewModels
                             }
                         }
                     }
+                }
+                catch (OperationCanceledException)
+                {
+                    // API call was cancelled, do nothing
                 }
             }
         }
@@ -186,12 +205,19 @@ namespace Bingoly.ViewModels
                 _debounce?.Cancel();
                 _debounce?.Dispose();
                 _debounce = null;
+                _apiCancellation?.Cancel();
+                _apiCancellation?.Dispose();
+                _apiCancellation = null;
             }
         }
 
         [RelayCommand]
         private void ClearFormVocab()
         {
+            _apiCancellation?.Cancel();
+            _apiCancellation?.Dispose();
+            _apiCancellation = null;
+
             EnglishWord = string.Empty;
             VietnameseWord = string.Empty;
             Pronunciation = null;
@@ -356,6 +382,9 @@ namespace Bingoly.ViewModels
             _debounce?.Cancel();
             _debounce?.Dispose();
             _debounce = null;
+            _apiCancellation?.Cancel();
+            _apiCancellation?.Dispose();
+            _apiCancellation = null;
             _callback?.Invoke(null);
             _callback = null!;
         }
