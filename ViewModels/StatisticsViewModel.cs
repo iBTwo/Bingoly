@@ -81,8 +81,7 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private int _selectedYear;
 
-        [ObservableProperty]
-        private int _selectedMonth;
+        private int SelectedMonth;
 
         private int _selectedYearForMonth;
 

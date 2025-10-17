@@ -611,10 +611,10 @@
         <Setter Property="BorderThickness" Value="1.3" />
         <Setter Property="Cursor" Value="Hand" />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True">
-                <Setter Property="Background" Value="#1542D8" />
-                <Setter Property="BorderBrush" Value="#5082F8" />
-            </DataTrigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#660E62FF" />
+                <Setter Property="BorderBrush" Value="#0E62FF" />
+            </Trigger>
         </Style.Triggers>
     </Style>
 
