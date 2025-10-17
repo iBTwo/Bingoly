@@ -247,7 +247,8 @@
                                                     Height="25"
                                                     Margin="2.5"
                                                     Background="{Binding BackgroundColor}"
-                                                    CornerRadius="6">
+                                                    CornerRadius="6"
+                                                    Cursor="Help">
                                                 <TextBlock HorizontalAlignment="Center"
                                                            VerticalAlignment="Center"
                                                            FontSize="13"
