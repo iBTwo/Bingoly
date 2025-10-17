@@ -26,52 +26,216 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="auto" />
                         </Grid.ColumnDefinitions>
-                        <Image Grid.Column="0" Style="{StaticResource 38}" />
+                        <Image Grid.Column="0" Style="{StaticResource 38}">
+                            <Image.InputBindings>
+                                <MouseBinding Command="{Binding PreviousYearCommand}" MouseAction="LeftClick" />
+                            </Image.InputBindings>
+                        </Image>
                         <TextBlock Grid.Column="1"
                                    Style="{StaticResource 39}"
-                                   Text="2025" />
-                        <Image Grid.Column="2" Style="{StaticResource 40}" />
+                                   Text="{Binding SelectedYear}" />
+                        <Image Grid.Column="2" Style="{StaticResource 40}">
+                            <Image.InputBindings>
+                                <MouseBinding Command="{Binding NextYearCommand}" MouseAction="LeftClick" />
+                            </Image.InputBindings>
+                        </Image>
                     </Grid>
                 </Border>
 
                 <UniformGrid Margin="10,11"
                              Columns="3"
                              Rows="4">
-                    <Border Style="{StaticResource 41}">
+                    <Border Tag="1">
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource 41}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="1">
+                                        <Setter Property="Background" Value="#1542D8" />
+                                        <Setter Property="BorderBrush" Value="#5082F8" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <TextBlock Style="{StaticResource 42}" Text="Tháng 1" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectMonthCommand}" CommandParameter="1" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 41}">
+                    <Border Tag="2">
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource 41}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="2">
+                                        <Setter Property="Background" Value="#1542D8" />
+                                        <Setter Property="BorderBrush" Value="#5082F8" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <TextBlock Style="{StaticResource 42}" Text="Tháng 2" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectMonthCommand}" CommandParameter="2" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 41}">
+                    <Border Tag="3">
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource 41}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="3">
+                                        <Setter Property="Background" Value="#1542D8" />
+                                        <Setter Property="BorderBrush" Value="#5082F8" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <TextBlock Style="{StaticResource 42}" Text="Tháng 3" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectMonthCommand}" CommandParameter="3" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 41}">
+                    <Border Tag="4">
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource 41}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="4">
+                                        <Setter Property="Background" Value="#1542D8" />
+                                        <Setter Property="BorderBrush" Value="#5082F8" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <TextBlock Style="{StaticResource 42}" Text="Tháng 4" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectMonthCommand}" CommandParameter="4" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 41}">
+                    <Border Tag="5">
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource 41}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="5">
+                                        <Setter Property="Background" Value="#1542D8" />
+                                        <Setter Property="BorderBrush" Value="#5082F8" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <TextBlock Style="{StaticResource 42}" Text="Tháng 5" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectMonthCommand}" CommandParameter="5" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 41}">
+                    <Border Tag="6">
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource 41}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="6">
+                                        <Setter Property="Background" Value="#1542D8" />
+                                        <Setter Property="BorderBrush" Value="#5082F8" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <TextBlock Style="{StaticResource 42}" Text="Tháng 6" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectMonthCommand}" CommandParameter="6" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 41}">
+                    <Border Tag="7">
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource 41}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="7">
+                                        <Setter Property="Background" Value="#1542D8" />
+                                        <Setter Property="BorderBrush" Value="#5082F8" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <TextBlock Style="{StaticResource 42}" Text="Tháng 7" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectMonthCommand}" CommandParameter="7" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 41}">
+                    <Border Tag="8">
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource 41}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="8">
+                                        <Setter Property="Background" Value="#1542D8" />
+                                        <Setter Property="BorderBrush" Value="#5082F8" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <TextBlock Style="{StaticResource 42}" Text="Tháng 8" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectMonthCommand}" CommandParameter="8" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 41}">
+                    <Border Tag="9">
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource 41}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="9">
+                                        <Setter Property="Background" Value="#1542D8" />
+                                        <Setter Property="BorderBrush" Value="#5082F8" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <TextBlock Style="{StaticResource 42}" Text="Tháng 9" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectMonthCommand}" CommandParameter="9" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 41}">
+                    <Border Tag="10">
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource 41}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="10">
+                                        <Setter Property="Background" Value="#1542D8" />
+                                        <Setter Property="BorderBrush" Value="#5082F8" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <TextBlock Style="{StaticResource 42}" Text="Tháng 10" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectMonthCommand}" CommandParameter="10" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 41}">
+                    <Border Tag="11">
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource 41}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="11">
+                                        <Setter Property="Background" Value="#1542D8" />
+                                        <Setter Property="BorderBrush" Value="#5082F8" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <TextBlock Style="{StaticResource 42}" Text="Tháng 11" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectMonthCommand}" CommandParameter="11" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
-                    <Border Style="{StaticResource 41}">
+                    <Border Tag="12">
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource 41}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="12">
+                                        <Setter Property="Background" Value="#1542D8" />
+                                        <Setter Property="BorderBrush" Value="#5082F8" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <TextBlock Style="{StaticResource 42}" Text="Tháng 12" />
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding SelectMonthCommand}" CommandParameter="12" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                     </Border>
                 </UniformGrid>
 
