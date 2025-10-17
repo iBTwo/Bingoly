@@ -216,6 +216,9 @@
                                             <Image Style="{StaticResource 34}" />
                                             <TextBlock Style="{StaticResource 35}" Text="Tháng 7/2025" />
                                         </StackPanel>
+                                        <Border.InputBindings>
+                                            <MouseBinding Command="{Binding OpenMonthYearPickerCommand}" MouseAction="LeftClick" />
+                                        </Border.InputBindings>
                                     </Border>
                                 </DockPanel>
 
@@ -287,6 +290,8 @@
                 </StackPanel>
             </ScrollViewer>
         </Border>
+
+        <ContentControl Grid.RowSpan="3" Content="{Binding MonthYearPickerViewModel}" />
 
     </Grid>
 

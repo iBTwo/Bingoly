@@ -75,6 +75,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private string _selectedTab = "Progress";
 
+        [ObservableProperty]
+        private object? _monthYearPickerViewModel;
+
         public ISeries[] ProficiencySeries { get; private set; } = [];
         public double ProficiencyPercentage { get; private set; }
         public int NonProficientVocabularyCount { get; private set; }
@@ -598,6 +601,12 @@ namespace Bingoly.ViewModels
                 CalendarDays[index].DayNumber = day.ToString();
                 CalendarDays[index].BackgroundColor = "#354862";
             }
+        }
+
+        [RelayCommand]
+        private void OpenMonthYearPicker()
+        {
+            MonthYearPickerViewModel = new MonthYearPickerView();
         }
     }
 }
