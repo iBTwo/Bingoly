@@ -9,5 +9,8 @@ namespace Bingoly.Assets
 
         [ObservableProperty]
         private string _backgroundColor = "#354862";
+
+        [ObservableProperty]
+        private string _textColor = "#9CA3AF";
     }
 }
