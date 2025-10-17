@@ -1,3 +1,5 @@
+using Bingoly.Models;
+
 namespace Bingoly.Services.Interfaces
 {
     public interface IStatisticService
@@ -12,5 +14,6 @@ namespace Bingoly.Services.Interfaces
         Task<(int Noun, int Verb, int Adjective, int Adverb, int Unknown)> GetWordTypeStatisticsAsync();
         Task<IEnumerable<(DateTime Date, int Count)>> GetLast7DaysVocabularyAdditionsAsync();
         Task<double[]> GetAllAccuracyRatesAsync();
+        Task<Dictionary<int, DailyStudyRecord>> GetMonthlyStudyRecordsAsync(int year, int month);
     }
 }

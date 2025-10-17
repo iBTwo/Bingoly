@@ -324,5 +324,15 @@ namespace Bingoly.Services.Implementations
 
             return result;
         }
+
+        public async Task<Dictionary<int, DailyStudyRecord>> GetMonthlyStudyRecordsAsync(int year, int month)
+        {
+            using var context = _contextFactory.CreateDbContext();
+
+            return await context.DailyStudyRecords
+                .AsNoTracking()
+                .Where(r => r.StudyDate.Year == year && r.StudyDate.Month == month)
+                .ToDictionaryAsync(r => r.StudyDate.Day);
+        }
     }
 }
