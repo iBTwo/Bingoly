@@ -1,4 +1,5 @@
 ﻿using Bingoly.Assets;
+using Bingoly.Models;
 using Bingoly.Services.Interfaces;
 using Bingoly.Views.Statistics;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -586,7 +587,7 @@ namespace Bingoly.ViewModels
             ];
         }
 
-        private void LoadCalendarData(int? month = null, int? year = null)
+        private async void LoadCalendarData(int? month = null, int? year = null)
         {
             var today = DateTime.Today;
             var targetMonth = month ?? today.Month;
@@ -604,16 +605,56 @@ namespace Bingoly.ViewModels
 
             var startColumn = firstDayOfWeek == 0 ? 6 : firstDayOfWeek - 1;
 
+            Dictionary<int, DailyStudyRecord> monthlyRecords;
+            try
+            {
+                monthlyRecords = await _statisticService.GetMonthlyStudyRecordsAsync(targetYear, targetMonth);
+            }
+            catch
+            {
+                monthlyRecords = [];
+            }
+
             for (var i = 0; i < 42; i++)
             {
                 CalendarDays[i].DayNumber = string.Empty;
                 CalendarDays[i].BackgroundColor = "#354862";
+                CalendarDays[i].TextColor = "#9CA3AF";
             }
 
             for (var day = 1; day <= daysInMonth; day++)
             {
                 var index = startColumn + day - 1;
                 CalendarDays[index].DayNumber = day.ToString();
+
+                if (monthlyRecords.TryGetValue(day, out var record))
+                {
+                    var goalsCompleted = 0;
+
+                    if (record.TotalStudyDuration.TotalMinutes >= record.GoalStudyMinutes)
+                    {
+                        goalsCompleted++;
+                    }
+
+                    if (record.ProficientWordsCount >= record.GoalProficientWords)
+                    {
+                        goalsCompleted++;
+                    }
+
+                    if (record.NonProficientWordsCount >= record.GoalNonProficientWords)
+                    {
+                        goalsCompleted++;
+                    }
+
+                    CalendarDays[index].BackgroundColor = goalsCompleted switch
+                    {
+                        3 => "#10BC16",
+                        2 => "#4CAF50",
+                        1 => "#81C784",
+                        _ => "#A5D6A7"
+                    };
+                    CalendarDays[index].TextColor = "#FFFFFF";
+                }
             }
         }
 
