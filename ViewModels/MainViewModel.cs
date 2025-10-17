@@ -47,6 +47,10 @@ namespace Bingoly.ViewModels
             {
                 practiceClean.OnNavigatedFrom();
             }
+            if (CurrentViewModel is StatisticsViewModel statisticsClean)
+            {
+                statisticsClean.OnNavigatedFrom();
+            }
             if (CurrentViewModel is EstablishViewModel establishSave)
             {
                 establishSave.OnNavigatedFrom();
@@ -61,6 +65,10 @@ namespace Bingoly.ViewModels
             if (CurrentViewModel is VocabularyViewModel clean)
             {
                 clean.OnNavigatedFrom();
+            }
+            if (CurrentViewModel is StatisticsViewModel statisticsClean)
+            {
+                statisticsClean.OnNavigatedFrom();
             }
             if (CurrentViewModel is EstablishViewModel establishSave)
             {
@@ -101,6 +109,10 @@ namespace Bingoly.ViewModels
             if (CurrentViewModel is PracticeViewModel practiceClean)
             {
                 practiceClean.OnNavigatedFrom();
+            }
+            if (CurrentViewModel is StatisticsViewModel statisticsClean)
+            {
+                statisticsClean.OnNavigatedFrom();
             }
             CurrentViewModel = _establishViewModel;
             SelectedMenu = MenuType.EstablishView.ToString();

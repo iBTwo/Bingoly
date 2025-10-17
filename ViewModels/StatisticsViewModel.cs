@@ -608,5 +608,16 @@ namespace Bingoly.ViewModels
         {
             MonthYearPickerViewModel = new MonthYearPickerView();
         }
+
+        [RelayCommand]
+        private void CloseMonthYearPicker()
+        {
+            MonthYearPickerViewModel = null;
+        }
+
+        public void OnNavigatedFrom()
+        {
+            MonthYearPickerViewModel = null;
+        }
     }
 }
