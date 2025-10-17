@@ -214,7 +214,7 @@
                                     <Border Style="{StaticResource 33}">
                                         <StackPanel Orientation="Horizontal">
                                             <Image Style="{StaticResource 34}" />
-                                            <TextBlock Style="{StaticResource 35}" Text="Tháng 7/2025" />
+                                            <TextBlock Style="{StaticResource 35}" Text="{Binding SelectedMonthYearText}" />
                                         </StackPanel>
                                         <Border.InputBindings>
                                             <MouseBinding Command="{Binding OpenMonthYearPickerCommand}" MouseAction="LeftClick" />
