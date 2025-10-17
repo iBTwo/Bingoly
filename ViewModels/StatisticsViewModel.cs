@@ -84,6 +84,10 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private int _selectedMonth;
 
+        private int _selectedYearForMonth;
+
+        public int HighlightMonth => SelectedYear == _selectedYearForMonth ? SelectedMonth : 0;
+
         public string SelectedMonthYearText => $"Tháng {SelectedMonth}/{SelectedYear}";
 
         public ISeries[] ProficiencySeries { get; private set; } = [];
@@ -591,6 +595,7 @@ namespace Bingoly.ViewModels
 
             SelectedMonth = targetMonth;
             SelectedYear = targetYear;
+            _selectedYearForMonth = targetYear;
             OnPropertyChanged(nameof(SelectedMonthYearText));
 
             var firstDayOfMonth = new DateTime(targetYear, targetMonth, 1);
@@ -629,12 +634,14 @@ namespace Bingoly.ViewModels
         private void PreviousYear()
         {
             SelectedYear--;
+            OnPropertyChanged(nameof(HighlightMonth));
         }
 
         [RelayCommand]
         private void NextYear()
         {
             SelectedYear++;
+            OnPropertyChanged(nameof(HighlightMonth));
         }
 
         [RelayCommand]

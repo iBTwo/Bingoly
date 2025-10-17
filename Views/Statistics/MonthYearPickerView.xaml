@@ -49,7 +49,7 @@
                         <Border.Style>
                             <Style BasedOn="{StaticResource 41}" TargetType="Border">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="1">
+                                    <DataTrigger Binding="{Binding HighlightMonth}" Value="1">
                                         <Setter Property="Background" Value="#1542D8" />
                                         <Setter Property="BorderBrush" Value="#5082F8" />
                                     </DataTrigger>
@@ -65,7 +65,7 @@
                         <Border.Style>
                             <Style BasedOn="{StaticResource 41}" TargetType="Border">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="2">
+                                    <DataTrigger Binding="{Binding HighlightMonth}" Value="2">
                                         <Setter Property="Background" Value="#1542D8" />
                                         <Setter Property="BorderBrush" Value="#5082F8" />
                                     </DataTrigger>
@@ -81,7 +81,7 @@
                         <Border.Style>
                             <Style BasedOn="{StaticResource 41}" TargetType="Border">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="3">
+                                    <DataTrigger Binding="{Binding HighlightMonth}" Value="3">
                                         <Setter Property="Background" Value="#1542D8" />
                                         <Setter Property="BorderBrush" Value="#5082F8" />
                                     </DataTrigger>
@@ -97,7 +97,7 @@
                         <Border.Style>
                             <Style BasedOn="{StaticResource 41}" TargetType="Border">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="4">
+                                    <DataTrigger Binding="{Binding HighlightMonth}" Value="4">
                                         <Setter Property="Background" Value="#1542D8" />
                                         <Setter Property="BorderBrush" Value="#5082F8" />
                                     </DataTrigger>
@@ -113,7 +113,7 @@
                         <Border.Style>
                             <Style BasedOn="{StaticResource 41}" TargetType="Border">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="5">
+                                    <DataTrigger Binding="{Binding HighlightMonth}" Value="5">
                                         <Setter Property="Background" Value="#1542D8" />
                                         <Setter Property="BorderBrush" Value="#5082F8" />
                                     </DataTrigger>
@@ -129,7 +129,7 @@
                         <Border.Style>
                             <Style BasedOn="{StaticResource 41}" TargetType="Border">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="6">
+                                    <DataTrigger Binding="{Binding HighlightMonth}" Value="6">
                                         <Setter Property="Background" Value="#1542D8" />
                                         <Setter Property="BorderBrush" Value="#5082F8" />
                                     </DataTrigger>
@@ -145,7 +145,7 @@
                         <Border.Style>
                             <Style BasedOn="{StaticResource 41}" TargetType="Border">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="7">
+                                    <DataTrigger Binding="{Binding HighlightMonth}" Value="7">
                                         <Setter Property="Background" Value="#1542D8" />
                                         <Setter Property="BorderBrush" Value="#5082F8" />
                                     </DataTrigger>
@@ -161,7 +161,7 @@
                         <Border.Style>
                             <Style BasedOn="{StaticResource 41}" TargetType="Border">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="8">
+                                    <DataTrigger Binding="{Binding HighlightMonth}" Value="8">
                                         <Setter Property="Background" Value="#1542D8" />
                                         <Setter Property="BorderBrush" Value="#5082F8" />
                                     </DataTrigger>
@@ -177,7 +177,7 @@
                         <Border.Style>
                             <Style BasedOn="{StaticResource 41}" TargetType="Border">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="9">
+                                    <DataTrigger Binding="{Binding HighlightMonth}" Value="9">
                                         <Setter Property="Background" Value="#1542D8" />
                                         <Setter Property="BorderBrush" Value="#5082F8" />
                                     </DataTrigger>
@@ -193,7 +193,7 @@
                         <Border.Style>
                             <Style BasedOn="{StaticResource 41}" TargetType="Border">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="10">
+                                    <DataTrigger Binding="{Binding HighlightMonth}" Value="10">
                                         <Setter Property="Background" Value="#1542D8" />
                                         <Setter Property="BorderBrush" Value="#5082F8" />
                                     </DataTrigger>
@@ -209,7 +209,7 @@
                         <Border.Style>
                             <Style BasedOn="{StaticResource 41}" TargetType="Border">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="11">
+                                    <DataTrigger Binding="{Binding HighlightMonth}" Value="11">
                                         <Setter Property="Background" Value="#1542D8" />
                                         <Setter Property="BorderBrush" Value="#5082F8" />
                                     </DataTrigger>
@@ -225,7 +225,7 @@
                         <Border.Style>
                             <Style BasedOn="{StaticResource 41}" TargetType="Border">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SelectedMonth}" Value="12">
+                                    <DataTrigger Binding="{Binding HighlightMonth}" Value="12">
                                         <Setter Property="Background" Value="#1542D8" />
                                         <Setter Property="BorderBrush" Value="#5082F8" />
                                     </DataTrigger>
