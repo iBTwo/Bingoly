@@ -253,7 +253,7 @@
                                                            VerticalAlignment="Center"
                                                            FontSize="13"
                                                            FontWeight="Medium"
-                                                           Foreground="#9CA3AF"
+                                                           Foreground="{Binding TextColor}"
                                                            Text="{Binding DayNumber}" />
                                             </Border>
                                         </DataTemplate>
