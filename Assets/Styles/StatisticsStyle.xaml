@@ -320,7 +320,7 @@
     <!--  26  -->
     <Style x:Key="26" TargetType="Border">
         <Setter Property="Width" Value="240" />
-        <Setter Property="Height" Value="280" />
+        <Setter Property="Height" Value="305" />
         <Setter Property="Margin" Value="7.5,0" />
         <Setter Property="BorderBrush" Value="#3E659F" />
         <Setter Property="BorderThickness" Value="1" />
@@ -329,7 +329,7 @@
 
     <!--  27  -->
     <Style x:Key="27" TargetType="StackPanel">
-        <Setter Property="Margin" Value="12.5,0,12.5,74" />
+        <Setter Property="Margin" Value="12.5,0,12.5,50" />
         <Setter Property="Orientation" Value="Horizontal" />
     </Style>
 
@@ -359,7 +359,7 @@
     <!--  30  -->
     <Style x:Key="30" TargetType="Border">
         <Setter Property="Width" Value="750" />
-        <Setter Property="Height" Value="280" />
+        <Setter Property="Height" Value="305" />
         <Setter Property="BorderBrush" Value="#3E659F" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="10" />
