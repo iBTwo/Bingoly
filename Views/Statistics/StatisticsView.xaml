@@ -209,6 +209,52 @@
                                 <Border Style="{StaticResource 28}">
                                     <TextBlock Style="{StaticResource 29}" Text="Nhật ký học tập" />
                                 </Border>
+
+                                <DockPanel Margin="16,14">
+                                    <Border Style="{StaticResource 33}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Style="{StaticResource 34}" />
+                                            <TextBlock Style="{StaticResource 35}" Text="Tháng 7/2025" />
+                                        </StackPanel>
+                                    </Border>
+                                </DockPanel>
+
+
+                                <!--  Weekday Headers  -->
+                                <UniformGrid Margin="14,0" Columns="7">
+                                    <TextBlock Style="{StaticResource 32}" Text="T2" />
+                                    <TextBlock Style="{StaticResource 32}" Text="T3" />
+                                    <TextBlock Style="{StaticResource 32}" Text="T4" />
+                                    <TextBlock Style="{StaticResource 32}" Text="T5" />
+                                    <TextBlock Style="{StaticResource 32}" Text="T6" />
+                                    <TextBlock Style="{StaticResource 32}" Text="T7" />
+                                    <TextBlock Style="{StaticResource 32}" Text="CN" />
+                                </UniformGrid>
+
+                                <!--  Heat Map Calendar  -->
+                                <ItemsControl Margin="14,5" ItemsSource="{Binding CalendarDays}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Columns="7" Rows="5" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Width="25"
+                                                    Height="25"
+                                                    Margin="2.5"
+                                                    Background="{Binding BackgroundColor}"
+                                                    CornerRadius="6">
+                                                <TextBlock HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           FontSize="13"
+                                                           FontWeight="Medium"
+                                                           Foreground="#9CA3AF"
+                                                           Text="{Binding DayNumber}" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
                             </StackPanel>
                         </Border>
 

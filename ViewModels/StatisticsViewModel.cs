@@ -1,4 +1,5 @@
-﻿using Bingoly.Services.Interfaces;
+﻿using Bingoly.Assets;
+using Bingoly.Services.Interfaces;
 using Bingoly.Views.Statistics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -9,6 +10,7 @@ using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.SkiaSharpView.Painting.Effects;
 using SkiaSharp;
+using System.Collections.ObjectModel;
 
 namespace Bingoly.ViewModels
 {
@@ -95,9 +97,17 @@ namespace Bingoly.ViewModels
         public ICartesianAxis[] AccuracyYAxes { get; private set; } = [];
         public string AverageAccuracyText { get; private set; } = string.Empty;
 
+        public ObservableCollection<CalendarDay> CalendarDays { get; private set; } = [];
+
         public StatisticsViewModel(IStatisticService statisticService)
         {
             _statisticService = statisticService;
+
+            // Tạo sẵn 35 ô cố định 1 lần duy nhất
+            for (var i = 0; i < 35; i++)
+            {
+                CalendarDays.Add(new CalendarDay());
+            }
         }
 
         private void DisposePaintObjects(ISeries[] series)
@@ -209,6 +219,7 @@ namespace Bingoly.ViewModels
 
             await Load7DaysDataAsync();
             await LoadAccuracyDataAsync();
+            LoadCalendarData();
         }
 
         private void ProgressChart()
@@ -559,6 +570,34 @@ namespace Bingoly.ViewModels
                     Labeler = value => value == 0 ? string.Empty : value.ToString("F0")
                 }
             ];
+        }
+
+        private void LoadCalendarData()
+        {
+            var today = DateTime.Today;
+            var firstDayOfMonth = new DateTime(today.Year, today.Month, 1);
+            var daysInMonth = DateTime.DaysInMonth(today.Year, today.Month);
+
+            // Tính ngày đầu tiên của tháng (0 = Sunday, 1 = Monday, ..., 6 = Saturday)
+            var firstDayOfWeek = (int)firstDayOfMonth.DayOfWeek;
+
+            // Chuyển đổi: Sunday (0) -> 6, Monday (1) -> 0, ..., Saturday (6) -> 5
+            var startColumn = firstDayOfWeek == 0 ? 6 : firstDayOfWeek - 1;
+
+            // Reset tất cả 35 ô về trạng thái rỗng
+            for (var i = 0; i < 35; i++)
+            {
+                CalendarDays[i].DayNumber = string.Empty;
+                CalendarDays[i].BackgroundColor = "#354862";
+            }
+
+            // Fill số ngày vào các ô tương ứng
+            for (var day = 1; day <= daysInMonth; day++)
+            {
+                var index = startColumn + day - 1;
+                CalendarDays[index].DayNumber = day.ToString();
+                CalendarDays[index].BackgroundColor = "#354862";
+            }
         }
     }
 }
