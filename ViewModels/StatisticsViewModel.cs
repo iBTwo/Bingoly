@@ -78,6 +78,14 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private object? _monthYearPickerViewModel;
 
+        [ObservableProperty]
+        private int _selectedYear;
+
+        [ObservableProperty]
+        private int _selectedMonth;
+
+        public string SelectedMonthYearText => $"Tháng {SelectedMonth}/{SelectedYear}";
+
         public ISeries[] ProficiencySeries { get; private set; } = [];
         public double ProficiencyPercentage { get; private set; }
         public int NonProficientVocabularyCount { get; private set; }
@@ -106,8 +114,8 @@ namespace Bingoly.ViewModels
         {
             _statisticService = statisticService;
 
-            // Tạo sẵn 35 ô cố định 1 lần duy nhất
-            for (var i = 0; i < 35; i++)
+            // Tạo sẵn 42 ô cố định 1 lần duy nhất
+            for (var i = 0; i < 42; i++)
             {
                 CalendarDays.Add(new CalendarDay());
             }
@@ -575,31 +583,33 @@ namespace Bingoly.ViewModels
             ];
         }
 
-        private void LoadCalendarData()
+        private void LoadCalendarData(int? month = null, int? year = null)
         {
             var today = DateTime.Today;
-            var firstDayOfMonth = new DateTime(today.Year, today.Month, 1);
-            var daysInMonth = DateTime.DaysInMonth(today.Year, today.Month);
+            var targetMonth = month ?? today.Month;
+            var targetYear = year ?? today.Year;
 
-            // Tính ngày đầu tiên của tháng (0 = Sunday, 1 = Monday, ..., 6 = Saturday)
+            SelectedMonth = targetMonth;
+            SelectedYear = targetYear;
+            OnPropertyChanged(nameof(SelectedMonthYearText));
+
+            var firstDayOfMonth = new DateTime(targetYear, targetMonth, 1);
+            var daysInMonth = DateTime.DaysInMonth(targetYear, targetMonth);
+
             var firstDayOfWeek = (int)firstDayOfMonth.DayOfWeek;
 
-            // Chuyển đổi: Sunday (0) -> 6, Monday (1) -> 0, ..., Saturday (6) -> 5
             var startColumn = firstDayOfWeek == 0 ? 6 : firstDayOfWeek - 1;
 
-            // Reset tất cả 35 ô về trạng thái rỗng
-            for (var i = 0; i < 35; i++)
+            for (var i = 0; i < 42; i++)
             {
                 CalendarDays[i].DayNumber = string.Empty;
                 CalendarDays[i].BackgroundColor = "#354862";
             }
 
-            // Fill số ngày vào các ô tương ứng
             for (var day = 1; day <= daysInMonth; day++)
             {
                 var index = startColumn + day - 1;
                 CalendarDays[index].DayNumber = day.ToString();
-                CalendarDays[index].BackgroundColor = "#354862";
             }
         }
 
@@ -613,6 +623,28 @@ namespace Bingoly.ViewModels
         private void CloseMonthYearPicker()
         {
             MonthYearPickerViewModel = null;
+        }
+
+        [RelayCommand]
+        private void PreviousYear()
+        {
+            SelectedYear--;
+        }
+
+        [RelayCommand]
+        private void NextYear()
+        {
+            SelectedYear++;
+        }
+
+        [RelayCommand]
+        private void SelectMonth(object parameter)
+        {
+            if (parameter is string monthStr && int.TryParse(monthStr, out var month))
+            {
+                MonthYearPickerViewModel = null;
+                LoadCalendarData(month, SelectedYear);
+            }
         }
 
         public void OnNavigatedFrom()
