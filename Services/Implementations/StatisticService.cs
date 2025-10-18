@@ -152,6 +152,8 @@ namespace Bingoly.Services.Implementations
                 todayRecord.WrongCount += wrongCount;
             }
 
+            todayRecord.PracticeSessionsCount++;
+
             var counts = await context.Vocabularies
                 .AsNoTracking()
                 .Where(v => v.LastPracticedDate.Date == today)

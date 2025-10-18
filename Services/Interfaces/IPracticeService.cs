@@ -9,13 +9,13 @@ namespace Bingoly.Services.Interfaces
         int Proficient,
         int NewToday,
         int Wrong,
-        int PracticedToday
+        int SessionsToday
     );
 
     public interface IPracticeService
     {
         Task<PracticeStatistics> GetPracticeStatisticsAsync();
-        Task<(int BelowProficient, int Proficient, int Wrong, int PracticedToday)> GetPracticeCountUpdateAsync();
+        Task<(int BelowProficient, int Proficient, int Wrong, int SessionsToday)> GetPracticeCountUpdateAsync();
         Task<IEnumerable<WordDTO>> Case1(int quantity);
         Task<IEnumerable<WordDTO>> Case2(int quantity);
         Task<IEnumerable<WordDTO>> Case3(int quantity);

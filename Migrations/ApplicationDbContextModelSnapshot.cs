@@ -57,6 +57,9 @@ namespace Bingoly.Migrations
                     b.Property<int>("NonProficientWordsCount")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("PracticeSessionsCount")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("ProficientWordsCount")
                         .HasColumnType("INTEGER");
 

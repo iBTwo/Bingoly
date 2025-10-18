@@ -29,7 +29,7 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private int totalVocabularyWrong;
         [ObservableProperty]
-        private int totalVocabularyPracticedToday;
+        private int totalPracticeSessionsToday;
 
         [ObservableProperty]
         private string? selectedVoice;
@@ -167,7 +167,7 @@ namespace Bingoly.ViewModels
                 TotalVocabulary = count.BelowProficient;
                 TotalVocabularyProficient = count.Proficient;
                 TotalVocabularyWrong = count.Wrong;
-                TotalVocabularyPracticedToday = count.PracticedToday;
+                TotalPracticeSessionsToday = count.SessionsToday;
                 OnPropertyChanged(nameof(CanStartPractice));
             };
             practiceWindow.Show();
@@ -182,7 +182,7 @@ namespace Bingoly.ViewModels
             TotalVocabularyProficient = count.Proficient;
             TotalVocabularyNew = count.NewToday;
             TotalVocabularyWrong = count.Wrong;
-            TotalVocabularyPracticedToday = count.PracticedToday;
+            TotalPracticeSessionsToday = count.SessionsToday;
             OnPropertyChanged(nameof(CanStartPractice));
         }
 

@@ -33,12 +33,17 @@ namespace Bingoly.Services.Implementations
                         Wrong = g.Count(v => (v.CorrectCount + v.WrongCount) >= 10
                             && v.WrongCount * 10 >= (v.CorrectCount + v.WrongCount) * 3
                             && v.Proficient < 80
-                            && v.CorrectTracking < 4),
-                        PracticedToday = g.Count(v => v.LastPracticedDate.Date == today)
+                            && v.CorrectTracking < 4)
                     })
                     .FirstOrDefaultAsync();
 
                 var categoryCount = await context.Categories.AsNoTracking().CountAsync();
+
+                var sessionsToday = await context.DailyStudyRecords
+                    .AsNoTracking()
+                    .Where(r => r.StudyDate.Date == today)
+                    .Select(r => r.PracticeSessionsCount)
+                    .FirstOrDefaultAsync();
 
                 return new PracticeStatistics(
                     vocabStats?.BelowProficient ?? 0,
@@ -47,7 +52,7 @@ namespace Bingoly.Services.Implementations
                     vocabStats?.Proficient ?? 0,
                     vocabStats?.NewToday ?? 0,
                     vocabStats?.Wrong ?? 0,
-                    vocabStats?.PracticedToday ?? 0
+                    sessionsToday
                 );
             }
             catch
@@ -56,7 +61,7 @@ namespace Bingoly.Services.Implementations
             }
         }
 
-        public async Task<(int BelowProficient, int Proficient, int Wrong, int PracticedToday)> GetPracticeCountUpdateAsync()
+        public async Task<(int BelowProficient, int Proficient, int Wrong, int SessionsToday)> GetPracticeCountUpdateAsync()
         {
             try
             {
@@ -73,16 +78,21 @@ namespace Bingoly.Services.Implementations
                         Wrong = g.Count(v => (v.CorrectCount + v.WrongCount) >= 10
                             && v.WrongCount * 10 >= (v.CorrectCount + v.WrongCount) * 3
                             && v.Proficient < 80
-                            && v.CorrectTracking < 4),
-                        PracticedToday = g.Count(v => v.LastPracticedDate.Date == today)
+                            && v.CorrectTracking < 4)
                     })
+                    .FirstOrDefaultAsync();
+
+                var sessionsToday = await context.DailyStudyRecords
+                    .AsNoTracking()
+                    .Where(r => r.StudyDate.Date == today)
+                    .Select(r => r.PracticeSessionsCount)
                     .FirstOrDefaultAsync();
 
                 return (
                     counts?.BelowProficient ?? 0,
                     counts?.Proficient ?? 0,
                     counts?.Wrong ?? 0,
-                    counts?.PracticedToday ?? 0
+                    sessionsToday
                 );
             }
             catch
