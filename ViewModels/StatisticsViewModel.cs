@@ -646,12 +646,16 @@ namespace Bingoly.ViewModels
                         goalsCompleted++;
                     }
 
+                    var total = record.CorrectCount + record.WrongCount;
+                    var accuracy = total > 0 ? (double)record.CorrectCount / total * 100 : 0;
+
                     CalendarDays[index].BackgroundColor = goalsCompleted switch
                     {
-                        3 => "#10BC16",
-                        2 => "#4CAF50",
-                        1 => "#81C784",
-                        _ => "#A5D6A7"
+                        3 when accuracy >= 80 => "#FF5900",
+                        3 => "#D918E906",
+                        2 => "#D917B409",
+                        1 => "#661BBE0D",
+                        _ => "#261BBE0D"
                     };
                     CalendarDays[index].TextColor = "#FFFFFF";
                 }
