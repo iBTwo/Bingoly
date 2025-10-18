@@ -24,6 +24,14 @@ namespace Bingoly
 
             Builder = services.BuildServiceProvider();
 
+            // Tự động tạo tables nếu chưa có
+            using (var scope = Builder.CreateScope())
+            {
+                var contextFactory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<ApplicationDbContext>>();
+                using var context = contextFactory.CreateDbContext();
+                context.Database.EnsureCreated();
+            }
+
             base.OnStartup(e);
 
             var mainWindow = new MainView
