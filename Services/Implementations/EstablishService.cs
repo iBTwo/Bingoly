@@ -70,11 +70,13 @@ namespace Bingoly.Services.Implementations
             if (sizeInBytes < 1024 * 1024)
             {
                 var sizeInKb = sizeInBytes / 1024.0;
-                return Task.FromResult($"{sizeInKb:F2} KB");
+                var formatted = sizeInKb % 1 == 0 ? $"{sizeInKb:F0}" : $"{sizeInKb:F2}";
+                return Task.FromResult($"{formatted} KB");
             }
 
             var sizeInMb = sizeInBytes / (1024.0 * 1024.0);
-            return Task.FromResult($"{sizeInMb:F2} MB");
+            var formattedMb = sizeInMb % 1 == 0 ? $"{sizeInMb:F0}" : $"{sizeInMb:F2}";
+            return Task.FromResult($"{formattedMb} MB");
         }
     }
 }
