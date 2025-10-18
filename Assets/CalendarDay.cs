@@ -12,5 +12,8 @@ namespace Bingoly.Assets
 
         [ObservableProperty]
         private string _textColor = "#9CA3AF";
+
+        [ObservableProperty]
+        private string? _toolTip;
     }
 }
