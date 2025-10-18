@@ -620,6 +620,7 @@ namespace Bingoly.ViewModels
                 CalendarDays[i].DayNumber = string.Empty;
                 CalendarDays[i].BackgroundColor = "#354862";
                 CalendarDays[i].TextColor = "#9CA3AF";
+                CalendarDays[i].ToolTip = null;
             }
 
             for (var day = 1; day <= daysInMonth; day++)
@@ -658,6 +659,33 @@ namespace Bingoly.ViewModels
                         _ => "#261BBE0D"
                     };
                     CalendarDays[index].TextColor = "#FFFFFF";
+
+                    var dateText = new DateTime(targetYear, targetMonth, day).ToString("d/M/yyyy");
+
+                    var studyHours = (int)record.TotalStudyDuration.TotalHours;
+                    var studyMinutes = record.TotalStudyDuration.Minutes;
+                    var studyTimeText = studyHours > 0
+                        ? (studyMinutes > 0 ? $"{studyHours} giờ {studyMinutes} phút" : $"{studyHours} giờ")
+                        : $"{studyMinutes} phút";
+
+                    var goalHours = record.GoalStudyMinutes / 60;
+                    var goalMinutes = record.GoalStudyMinutes % 60;
+                    var goalTimeText = goalHours > 0
+                        ? (goalMinutes > 0 ? $"{goalHours} giờ {goalMinutes} phút" : $"{goalHours} giờ")
+                        : $"{goalMinutes} phút";
+
+                    var accuracyText = accuracy % 1 == 0 ? $"{accuracy:F0}%" : $"{accuracy:F1}%";
+                    var totalWords = record.ProficientWordsCount + record.NonProficientWordsCount;
+
+                    CalendarDays[index].ToolTip = $"Ngày: {dateText}\n" +
+                                                   $"Tổng số từ đã làm: {totalWords}\n" +
+                                                   $"Tổng số lần làm: {total}\n" +
+                                                   $"Số lần đúng: {record.CorrectCount}\n" +
+                                                   $"Số lần sai: {record.WrongCount}\n" +
+                                                   $"Từ chưa thành thạo: {record.NonProficientWordsCount} / {record.GoalNonProficientWords}\n" +
+                                                   $"Từ đã thành thạo: {record.ProficientWordsCount} / {record.GoalProficientWords}\n" +
+                                                   $"Thời gian: {studyTimeText} / {goalTimeText}\n" +
+                                                   $"Độ chính xác: {accuracyText}";
                 }
             }
         }

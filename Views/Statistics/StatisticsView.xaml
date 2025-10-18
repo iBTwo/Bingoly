@@ -248,7 +248,43 @@
                                                     Margin="2.5"
                                                     Background="{Binding BackgroundColor}"
                                                     CornerRadius="6"
-                                                    Cursor="Help">
+                                                    Cursor="Help"
+                                                    ToolTipService.InitialShowDelay="0">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding ToolTip}" Value="{x:Null}">
+                                                                <Setter Property="ToolTip" Value="{x:Null}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                        <Setter Property="ToolTip">
+                                                            <Setter.Value>
+                                                                <ToolTip Background="Transparent"
+                                                                         BorderThickness="0"
+                                                                         HasDropShadow="True"
+                                                                         Placement="Top">
+                                                                    <Border Padding="10"
+                                                                            Background="#2C3E50"
+                                                                            BorderBrush="#00E5FF"
+                                                                            BorderThickness="1.3"
+                                                                            CornerRadius="6">
+                                                                        <Border.Effect>
+                                                                            <DropShadowEffect BlurRadius="20"
+                                                                                              Direction="270"
+                                                                                              Opacity="0.6"
+                                                                                              ShadowDepth="5"
+                                                                                              Color="#00E5FF" />
+                                                                        </Border.Effect>
+                                                                        <TextBlock FontSize="13"
+                                                                                   FontWeight="SemiBold"
+                                                                                   Foreground="#ECF0F1"
+                                                                                   Text="{Binding ToolTip}" />
+                                                                    </Border>
+                                                                </ToolTip>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Style>
+                                                </Border.Style>
                                                 <TextBlock HorizontalAlignment="Center"
                                                            VerticalAlignment="Center"
                                                            FontSize="13"
