@@ -685,8 +685,8 @@ namespace Bingoly.ViewModels
                                                    $"Tổng số lần làm: {total}\n" +
                                                    $"Số lần đúng: {record.CorrectCount}\n" +
                                                    $"Số lần sai: {record.WrongCount}\n" +
-                                                   $"Mục tiêu học: {record.NonProficientWordsCount} / {record.GoalNonProficientWords} từ\n" +
-                                                   $"Kiểm tra thành thạo: {record.ProficientWordsCount} / {record.GoalProficientWords} từ\n" +
+                                                   $"Mục tiêu học: {record.NonProficientWordsCount}/{record.GoalNonProficientWords} từ\n" +
+                                                   $"Kiểm tra thành thạo: {record.ProficientWordsCount}/{record.GoalProficientWords} từ\n" +
                                                    $"Thời gian học: {studyTimeText} / {goalTimeText}\n" +
                                                    $"Độ chính xác: {accuracyText}";
                 }
