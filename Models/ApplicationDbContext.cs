@@ -16,8 +16,9 @@ namespace Bingoly.Models
             // Chỉ cấu hình khi chưa được config (cho migration)
             if (!optionsBuilder.IsConfigured)
             {
-                string folderPath = @"C:\Workspace\Sqlite\Database";
-                string dbPath = Path.Combine(folderPath, "demo.db");
+                string appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+                string folderPath = Path.Combine(appDataPath, "Bingoly");
+                string dbPath = Path.Combine(folderPath, "bingoly.db");
                 Directory.CreateDirectory(folderPath);
                 optionsBuilder.UseSqlite($"Data Source={dbPath}");
             }

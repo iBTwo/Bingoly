@@ -56,7 +56,8 @@ namespace Bingoly.Services.Implementations
 
         public Task<string> GetDatabaseSizeAsync()
         {
-            const string dbPath = @"C:\Workspace\Sqlite\Database\demo.db";
+            var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            var dbPath = Path.Combine(appDataPath, "Bingoly", "bingoly.db");
 
             if (!File.Exists(dbPath))
                 return Task.FromResult("0 KB");
