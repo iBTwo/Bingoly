@@ -16,6 +16,9 @@ namespace Bingoly.ViewModels
         }
 
         [ObservableProperty]
+        private string databaseSize = "Đang tính...";
+
+        [ObservableProperty]
         private int dailyStudyTime = 5;
 
         [ObservableProperty]
@@ -76,7 +79,14 @@ namespace Bingoly.ViewModels
             AutoFillWordType = profile.AutoFillWordType;
             AutoFillCefrLevel = profile.AutoFillCefrLevel;
 
+            await LoadDatabaseSizeAsync();
+
             _isDirty = false;
+        }
+
+        public async Task LoadDatabaseSizeAsync()
+        {
+            DatabaseSize = await _establishService.GetDatabaseSizeAsync();
         }
 
         public async void OnNavigatedFrom()

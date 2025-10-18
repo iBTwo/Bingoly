@@ -100,7 +100,7 @@ namespace Bingoly.ViewModels
         }
 
         [RelayCommand]
-        private void EstablishView()
+        private async Task EstablishView()
         {
             if (CurrentViewModel is VocabularyViewModel clean)
             {
@@ -114,6 +114,7 @@ namespace Bingoly.ViewModels
             {
                 statisticsClean.OnNavigatedFrom();
             }
+            await _establishViewModel.LoadDatabaseSizeAsync();
             CurrentViewModel = _establishViewModel;
             SelectedMenu = MenuType.EstablishView.ToString();
         }
