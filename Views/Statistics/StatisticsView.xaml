@@ -220,6 +220,116 @@
                                             <MouseBinding Command="{Binding OpenMonthYearPickerCommand}" MouseAction="LeftClick" />
                                         </Border.InputBindings>
                                     </Border>
+
+                                    <CheckBox HorizontalAlignment="Right"
+                                              VerticalAlignment="Center"
+                                              Cursor="Hand">
+                                        <CheckBox.Template>
+                                            <ControlTemplate TargetType="CheckBox">
+                                                <Border x:Name="ToggleBackground"
+                                                        Width="50"
+                                                        Height="22"
+                                                        BorderBrush="#3E659F"
+                                                        BorderThickness="1.2"
+                                                        CornerRadius="10">
+                                                    <Border.Background>
+                                                        <SolidColorBrush x:Name="BackgroundBrush" Color="#41546D" />
+                                                    </Border.Background>
+                                                    <Grid>
+                                                        <TextBlock x:Name="OffText"
+                                                                   Margin="0,0,6,0"
+                                                                   HorizontalAlignment="Right"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="10"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="#FFFFFF"
+                                                                   Opacity="1"
+                                                                   Text="OFF" />
+                                                        <TextBlock x:Name="OnText"
+                                                                   Margin="6,0,0,0"
+                                                                   HorizontalAlignment="Left"
+                                                                   VerticalAlignment="Center"
+                                                                   FontSize="10"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="#FFFFFF"
+                                                                   Opacity="0"
+                                                                   Text="ON" />
+                                                        <Ellipse x:Name="ToggleThumb"
+                                                                 Width="18"
+                                                                 Height="18"
+                                                                 Margin="4,0,0,0"
+                                                                 HorizontalAlignment="Left"
+                                                                 VerticalAlignment="Center"
+                                                                 Fill="White">
+                                                            <Ellipse.RenderTransform>
+                                                                <TranslateTransform X="0" />
+                                                            </Ellipse.RenderTransform>
+                                                        </Ellipse>
+                                                    </Grid>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Trigger.EnterActions>
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <ColorAnimation Storyboard.TargetName="BackgroundBrush"
+                                                                                    Storyboard.TargetProperty="Color"
+                                                                                    To="#28D8C6"
+                                                                                    Duration="0:0:0.2" />
+                                                                    <DoubleAnimation Storyboard.TargetName="ToggleThumb"
+                                                                                     Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)"
+                                                                                     To="24"
+                                                                                     Duration="0:0:0.2">
+                                                                        <DoubleAnimation.EasingFunction>
+                                                                            <CubicEase EasingMode="EaseOut" />
+                                                                        </DoubleAnimation.EasingFunction>
+                                                                    </DoubleAnimation>
+                                                                    <DoubleAnimation Storyboard.TargetName="OffText"
+                                                                                     Storyboard.TargetProperty="Opacity"
+                                                                                     To="0"
+                                                                                     Duration="0:0:0.15" />
+                                                                    <DoubleAnimation Storyboard.TargetName="OnText"
+                                                                                     Storyboard.TargetProperty="Opacity"
+                                                                                     To="1"
+                                                                                     Duration="0:0:0.15" />
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </Trigger.EnterActions>
+                                                        <Trigger.ExitActions>
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <ColorAnimation Storyboard.TargetName="BackgroundBrush"
+                                                                                    Storyboard.TargetProperty="Color"
+                                                                                    To="#41546D"
+                                                                                    Duration="0:0:0.2" />
+                                                                    <DoubleAnimation Storyboard.TargetName="ToggleThumb"
+                                                                                     Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)"
+                                                                                     To="0"
+                                                                                     Duration="0:0:0.2">
+                                                                        <DoubleAnimation.EasingFunction>
+                                                                            <CubicEase EasingMode="EaseOut" />
+                                                                        </DoubleAnimation.EasingFunction>
+                                                                    </DoubleAnimation>
+                                                                    <DoubleAnimation Storyboard.TargetName="OffText"
+                                                                                     Storyboard.TargetProperty="Opacity"
+                                                                                     To="1"
+                                                                                     Duration="0:0:0.15" />
+                                                                    <DoubleAnimation Storyboard.TargetName="OnText"
+                                                                                     Storyboard.TargetProperty="Opacity"
+                                                                                     To="0"
+                                                                                     Duration="0:0:0.15" />
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </Trigger.ExitActions>
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ToggleBackground" Property="BorderBrush" Value="#28D8C6" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </CheckBox.Template>
+                                    </CheckBox>
+
                                 </DockPanel>
 
 
