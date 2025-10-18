@@ -6,5 +6,6 @@ namespace Bingoly.Services.Interfaces
     {
         Task<UserProfile> LoadSettingsAsync();
         Task SaveSettingsAsync(UserProfile profile);
+        Task<string> GetDatabaseSizeAsync();
     }
 }

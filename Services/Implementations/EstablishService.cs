@@ -1,6 +1,7 @@
 using Bingoly.Models;
 using Bingoly.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.IO;
 
 namespace Bingoly.Services.Implementations
 {
@@ -51,6 +52,29 @@ namespace Bingoly.Services.Implementations
 
                 await context.SaveChangesAsync();
             }
+        }
+
+        public Task<string> GetDatabaseSizeAsync()
+        {
+            const string dbPath = @"C:\Workspace\Sqlite\Database\demo.db";
+
+            if (!File.Exists(dbPath))
+                return Task.FromResult("0 KB");
+
+            var fileInfo = new FileInfo(dbPath);
+            var sizeInBytes = fileInfo.Length;
+
+            if (sizeInBytes < 1024)
+                return Task.FromResult($"{sizeInBytes} B");
+
+            if (sizeInBytes < 1024 * 1024)
+            {
+                var sizeInKb = sizeInBytes / 1024.0;
+                return Task.FromResult($"{sizeInKb:F2} KB");
+            }
+
+            var sizeInMb = sizeInBytes / (1024.0 * 1024.0);
+            return Task.FromResult($"{sizeInMb:F2} MB");
         }
     }
 }
