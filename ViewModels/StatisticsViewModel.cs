@@ -82,6 +82,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private int _selectedYear;
 
+        [ObservableProperty]
+        private bool _isTooltipEnabled = true;
+
         private int SelectedMonth;
 
         private int _selectedYearForMonth;

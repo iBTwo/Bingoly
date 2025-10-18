@@ -5,6 +5,7 @@
              xmlns:local="clr-namespace:Bingoly.Views"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Name="StatsView"
              d:DesignHeight="1200"
              d:DesignWidth="1100"
              mc:Ignorable="d">
@@ -223,7 +224,8 @@
 
                                     <CheckBox HorizontalAlignment="Right"
                                               VerticalAlignment="Center"
-                                              Cursor="Hand">
+                                              Cursor="Hand"
+                                              IsChecked="{Binding IsTooltipEnabled}">
                                         <CheckBox.Template>
                                             <ControlTemplate TargetType="CheckBox">
                                                 <Border x:Name="ToggleBackground"
@@ -358,7 +360,6 @@
                                                     Margin="2.5"
                                                     Background="{Binding BackgroundColor}"
                                                     CornerRadius="6"
-                                                    Cursor="Help"
                                                     ToolTipService.InitialShowDelay="0">
                                                 <Border.Style>
                                                     <Style TargetType="Border">
@@ -366,7 +367,12 @@
                                                             <DataTrigger Binding="{Binding ToolTip}" Value="{x:Null}">
                                                                 <Setter Property="ToolTip" Value="{x:Null}" />
                                                             </DataTrigger>
+                                                            <DataTrigger Binding="{Binding DataContext.IsTooltipEnabled, ElementName=StatsView}" Value="False">
+                                                                <Setter Property="ToolTip" Value="{x:Null}" />
+                                                                <Setter Property="Cursor" Value="Arrow" />
+                                                            </DataTrigger>
                                                         </Style.Triggers>
+                                                        <Setter Property="Cursor" Value="Help" />
                                                         <Setter Property="ToolTip">
                                                             <Setter.Value>
                                                                 <ToolTip Background="Transparent"
