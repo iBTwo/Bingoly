@@ -39,7 +39,7 @@
                     <Border Style="{StaticResource 4}">
                         <StackPanel>
                             <TextBlock Style="{StaticResource 5}" Text="Dung lượng dữ liệu" />
-                            <TextBlock Style="{StaticResource 6}" Text="2,3 MB" />
+                            <TextBlock Style="{StaticResource 6}" Text="{Binding DatabaseSize}" />
                         </StackPanel>
                     </Border>
                     <DockPanel Margin="20,15">
