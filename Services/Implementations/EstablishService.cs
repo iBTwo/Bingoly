@@ -127,7 +127,7 @@ namespace Bingoly.Services.Implementations
         {
             var openFileDialog = new OpenFileDialog
             {
-                Filter = "Database files (*.db)|*.db",
+                Filter = "Vocabulary files (*.db)|*.db",
                 DefaultExt = "db",
                 Title = "Chọn file backup để khôi phục"
             };
