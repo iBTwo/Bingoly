@@ -29,7 +29,17 @@ namespace Bingoly
             {
                 var contextFactory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<ApplicationDbContext>>();
                 using var context = contextFactory.CreateDbContext();
-                context.Database.EnsureCreated();
+
+                try
+                {
+                    // Try to query a table - if tables don't exist, this will throw
+                    var hasData = context.UserProfiles.Any();
+                }
+                catch
+                {
+                    // Tables don't exist, create them
+                    context.Database.EnsureCreated();
+                }
             }
 
             base.OnStartup(e);
