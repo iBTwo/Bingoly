@@ -1,6 +1,8 @@
 ﻿using Bingoly.Models;
 using Bingoly.Services.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Windows;
 
 namespace Bingoly.ViewModels
 {
@@ -113,6 +115,17 @@ namespace Bingoly.ViewModels
 
             await _establishService.SaveSettingsAsync(profile);
             _isDirty = false;
+        }
+
+        [RelayCommand]
+        private async Task ExportDataAsync()
+        {
+            var exportedPath = await _establishService.ExportDataAsync();
+
+            if (exportedPath != null)
+            {
+                MessageBox.Show($"Xuất dữ liệu thành công!\nĐường dẫn: {exportedPath}", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
         }
     }
 }

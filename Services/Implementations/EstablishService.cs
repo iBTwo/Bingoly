@@ -1,6 +1,7 @@
 using Bingoly.Models;
 using Bingoly.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Win32;
 using System.IO;
 
 namespace Bingoly.Services.Implementations
@@ -78,6 +79,29 @@ namespace Bingoly.Services.Implementations
             var sizeInMb = sizeInBytes / (1024.0 * 1024.0);
             var formattedMb = sizeInMb % 1 == 0 ? $"{sizeInMb:F0}" : $"{sizeInMb:F2}";
             return Task.FromResult($"{formattedMb} MB");
+        }
+
+        public async Task<string?> ExportDataAsync()
+        {
+            var saveFileDialog = new SaveFileDialog
+            {
+                Filter = "Database files (*.db)|*.db",
+                DefaultExt = "db",
+                FileName = $"Bingoly_Backup_{DateTime.Now:yyyyMMdd_HHmmss}.db"
+            };
+
+            if (saveFileDialog.ShowDialog() != true)
+                return null;
+
+            var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            var sourcePath = Path.Combine(appDataPath, "Bingoly", "bingoly.db");
+
+            if (!File.Exists(sourcePath))
+                return null;
+
+            await Task.Run(() => File.Copy(sourcePath, saveFileDialog.FileName, overwrite: true));
+
+            return saveFileDialog.FileName;
         }
     }
 }

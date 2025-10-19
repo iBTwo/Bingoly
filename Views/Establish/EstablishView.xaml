@@ -50,6 +50,9 @@
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource 8}">
+                            <Border.InputBindings>
+                                <MouseBinding Command="{Binding ExportDataCommand}" MouseAction="LeftClick" />
+                            </Border.InputBindings>
                             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                                 <Image Source="/Assets/Images/export.png" Style="{StaticResource 9}" />
                                 <TextBlock Style="{StaticResource 10}" Text="Export" />
