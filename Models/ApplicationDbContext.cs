@@ -20,7 +20,7 @@ namespace Bingoly.Models
                 string folderPath = Path.Combine(appDataPath, "Bingoly");
                 string dbPath = Path.Combine(folderPath, "bingoly.db");
                 Directory.CreateDirectory(folderPath);
-                optionsBuilder.UseSqlite($"Data Source={dbPath}");
+                optionsBuilder.UseSqlite($"Data Source={dbPath};Password=Bingoly_SecureKey_2025!@#");
             }
         }
         public DbSet<Category> Categories { get; set; }

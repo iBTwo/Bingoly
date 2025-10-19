@@ -1,9 +1,10 @@
-﻿using Bingoly.Models;
+using Bingoly.Models;
 using Bingoly.Services.Implementations;
 using Bingoly.Services.Interfaces;
 using Bingoly.ViewModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using SQLitePCL;
 using System.IO;
 using System.Windows;
 
@@ -17,6 +18,8 @@ namespace Bingoly
         public static IServiceProvider Builder { get; private set; } = null!;
         protected override void OnStartup(StartupEventArgs e)
         {
+            Batteries_V2.Init();
+
             var services = new ServiceCollection();
 
             // Đăng ký ViewModels
@@ -62,7 +65,7 @@ namespace Bingoly
                 string folderPath = Path.Combine(appDataPath, "Bingoly");
                 string dbPath = Path.Combine(folderPath, "bingoly.db");
                 Directory.CreateDirectory(folderPath);
-                options.UseSqlite($"Data Source={dbPath}");
+                options.UseSqlite($"Data Source={dbPath};Password=Bingoly_SecureKey_2025!@#");
             });
 
             // Đăng ký các menu ViewModels
