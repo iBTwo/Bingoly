@@ -44,6 +44,9 @@
                     </Border>
                     <DockPanel Margin="20,15">
                         <Border Style="{StaticResource 7}">
+                            <Border.InputBindings>
+                                <MouseBinding Command="{Binding ImportDataCommand}" MouseAction="LeftClick" />
+                            </Border.InputBindings>
                             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                                 <Image Source="/Assets/Images/import.png" Style="{StaticResource 9}" />
                                 <TextBlock Style="{StaticResource 10}" Text="Import" />

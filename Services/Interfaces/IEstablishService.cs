@@ -8,5 +8,6 @@ namespace Bingoly.Services.Interfaces
         Task SaveSettingsAsync(UserProfile profile);
         Task<string> GetDatabaseSizeAsync();
         Task<string?> ExportDataAsync();
+        Task<bool> ImportDataAsync();
     }
 }

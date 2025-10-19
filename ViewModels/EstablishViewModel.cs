@@ -134,5 +134,33 @@ namespace Bingoly.ViewModels
                 MessageBox.Show($"Lỗi khi xuất dữ liệu:\n{ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        [RelayCommand]
+        private async Task ImportDataAsync()
+        {
+            var result = MessageBox.Show(
+                "Khôi phục dữ liệu sẽ ghi đè toàn bộ dữ liệu hiện tại.\nBạn có chắc chắn muốn tiếp tục?",
+                "Xác nhận",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (result != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                var success = await _establishService.ImportDataAsync();
+
+                if (success)
+                {
+                    MessageBox.Show("Khôi phục dữ liệu thành công!\nVui lòng khởi động lại ứng dụng.", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
+                    Application.Current.Shutdown();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi khôi phục dữ liệu:\n{ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
     }
 }

@@ -122,5 +122,47 @@ namespace Bingoly.Services.Implementations
                 throw new IOException($"Lỗi khi sao chép file: {ex.Message}", ex);
             }
         }
+
+        public async Task<bool> ImportDataAsync()
+        {
+            var openFileDialog = new OpenFileDialog
+            {
+                Filter = "Database files (*.db)|*.db",
+                DefaultExt = "db",
+                Title = "Chọn file backup để khôi phục"
+            };
+
+            if (openFileDialog.ShowDialog() != true)
+                return false;
+
+            var sourcePath = openFileDialog.FileName;
+
+            if (!File.Exists(sourcePath))
+                throw new FileNotFoundException("Không tìm thấy file backup");
+
+            var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            var destPath = Path.Combine(appDataPath, "Bingoly", "bingoly.db");
+
+            try
+            {
+                var sourceFileInfo = new FileInfo(sourcePath);
+                var destDrive = new DriveInfo(Path.GetPathRoot(destPath)!);
+
+                if (destDrive.AvailableFreeSpace < sourceFileInfo.Length)
+                    throw new IOException("Không đủ dung lượng đĩa để khôi phục");
+
+                await Task.Run(() => File.Copy(sourcePath, destPath, overwrite: true));
+
+                return true;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                throw new UnauthorizedAccessException("Không có quyền ghi vào thư mục dữ liệu");
+            }
+            catch (IOException ex)
+            {
+                throw new IOException($"Lỗi khi khôi phục dữ liệu: {ex.Message}", ex);
+            }
+        }
     }
 }
