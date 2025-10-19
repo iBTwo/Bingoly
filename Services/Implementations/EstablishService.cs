@@ -97,11 +97,30 @@ namespace Bingoly.Services.Implementations
             var sourcePath = Path.Combine(appDataPath, "Bingoly", "bingoly.db");
 
             if (!File.Exists(sourcePath))
-                return null;
+                throw new FileNotFoundException("Không tìm thấy dữ liệu để backup");
 
-            await Task.Run(() => File.Copy(sourcePath, saveFileDialog.FileName, overwrite: true));
+            var destPath = saveFileDialog.FileName;
 
-            return saveFileDialog.FileName;
+            try
+            {
+                var sourceFileInfo = new FileInfo(sourcePath);
+                var destDrive = new DriveInfo(Path.GetPathRoot(destPath)!);
+
+                if (destDrive.AvailableFreeSpace < sourceFileInfo.Length)
+                    throw new IOException("Không đủ dung lượng đĩa để backup");
+
+                await Task.Run(() => File.Copy(sourcePath, destPath, overwrite: true));
+
+                return destPath;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                throw new UnauthorizedAccessException("Không có quyền ghi vào thư mục đã chọn");
+            }
+            catch (IOException ex)
+            {
+                throw new IOException($"Lỗi khi sao chép file: {ex.Message}", ex);
+            }
         }
     }
 }

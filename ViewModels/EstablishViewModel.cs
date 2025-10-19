@@ -120,11 +120,18 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private async Task ExportDataAsync()
         {
-            var exportedPath = await _establishService.ExportDataAsync();
-
-            if (exportedPath != null)
+            try
             {
-                MessageBox.Show($"Xuất dữ liệu thành công!\nĐường dẫn: {exportedPath}", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
+                var exportedPath = await _establishService.ExportDataAsync();
+
+                if (exportedPath != null)
+                {
+                    MessageBox.Show($"Xuất dữ liệu thành công!\nĐường dẫn: {exportedPath}", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi xuất dữ liệu:\n{ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }
