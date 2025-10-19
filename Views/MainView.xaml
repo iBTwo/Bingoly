@@ -10,6 +10,7 @@
         Width="1350"
         Height="800"
         Background="Black"
+        Icon="/Assets/Images/world-book-day.png"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None"
