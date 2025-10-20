@@ -25,9 +25,15 @@
                 <TextBlock Style="{StaticResource 4}" Text="Hãy xác nhận để tiếp tục phiên học!" />
                 <DockPanel Style="{StaticResource 5}">
                     <Border Style="{StaticResource 6}">
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding ExitFromInactivityCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                         <TextBlock Style="{StaticResource 7}" Text="Thoát" />
                     </Border>
                     <Border Style="{StaticResource 8}">
+                        <Border.InputBindings>
+                            <MouseBinding Command="{Binding ContinueFromInactivityCommand}" MouseAction="LeftClick" />
+                        </Border.InputBindings>
                         <TextBlock Style="{StaticResource 7}" Text="Tiếp tục" />
                     </Border>
                 </DockPanel>

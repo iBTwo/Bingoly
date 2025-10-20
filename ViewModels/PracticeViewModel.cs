@@ -100,7 +100,7 @@ namespace Bingoly.ViewModels
                 return;
             }
             _practiceWindowViewModel.WordsinSession!.Clear();
-            _practiceWindowViewModel.DialogConfirm3 = null;
+            _practiceWindowViewModel.DialogConfirm = null;
 
             var mainWindow = Application.Current.MainWindow;
             mainWindow.Hide();

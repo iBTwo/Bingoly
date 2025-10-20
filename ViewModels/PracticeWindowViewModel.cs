@@ -51,6 +51,9 @@ namespace Bingoly.ViewModels
         private Timer? timer;
         private int elapsedSeconds;
 
+        private Timer? inactivityTimer; 
+        private const int INACTIVITY_TIMEOUT_SECONDS = 180; 
+
         public object? CurrentViewPractice { get; set; }
 
         public void StartTimer()
@@ -84,16 +87,62 @@ namespace Bingoly.ViewModels
             timer = null;
         }
 
+        public void PauseTimer()
+        {
+            timer?.Stop();
+        }
+
+        public void ResumeTimer()
+        {
+            timer?.Start();
+        }
+
+        public void StartInactivityTimer()
+        {
+            StopInactivityTimer();
+            inactivityTimer = new Timer(INACTIVITY_TIMEOUT_SECONDS * 1000);
+            inactivityTimer.Elapsed += InactivityTimer_Elapsed;
+            inactivityTimer.AutoReset = false;
+            inactivityTimer.Start();
+        }
+
+        public void ResetInactivityTimer()
+        {
+            inactivityTimer?.Stop();
+            inactivityTimer?.Start();
+        }
+
+        public void StopInactivityTimer()
+        {
+            if (inactivityTimer != null)
+            {
+                inactivityTimer.Elapsed -= InactivityTimer_Elapsed;
+                inactivityTimer.Stop();
+                inactivityTimer.Dispose();
+                inactivityTimer = null;
+            }
+        }
+
+        private void InactivityTimer_Elapsed(object? sender, ElapsedEventArgs e)
+        {
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                StopInactivityTimer();
+                PauseTimer();
+                DialogConfirm = new DialogConfirmView5();
+            });
+        }
+
         [ObservableProperty]
         private DialogConfirm2ViewModel? dialogConfirmViewModel;
 
         [ObservableProperty]
-        private object? dialogConfirm3;
+        private object? dialogConfirm;
 
         [RelayCommand]
         private void ClosePracticeWindow()
         {
-            if (DialogConfirmViewModel != null || DialogConfirm3 != null)
+            if (DialogConfirmViewModel != null || DialogConfirm != null)
             {
                 return;
             }
@@ -104,6 +153,7 @@ namespace Bingoly.ViewModels
                 if (confirmed)
                 {
                     StopTimer();
+                    StopInactivityTimer();
                     Application.Current.Windows.OfType<PracticeWindow>().FirstOrDefault()!.Close();
                 }
             });
@@ -373,6 +423,7 @@ namespace Bingoly.ViewModels
         {
             if (ShowContinueButton) return;
 
+            ResetInactivityTimer();
             ShowResult = true;
             IsChoice1Selected = selectedAnswer == Choice1;
             IsChoice2Selected = selectedAnswer == Choice2;
@@ -435,6 +486,7 @@ namespace Bingoly.ViewModels
                 return;
             }
 
+            ResetInactivityTimer();
             // Calculate question completion time
             var completionTime = DateTime.Now - questionStartTime!.Value;
             QuestionCompletionTime = $"{completionTime.TotalSeconds:F1}s";
@@ -505,7 +557,7 @@ namespace Bingoly.ViewModels
         {
             _voiceService.CancelAllSounds();
 
-            if (DialogConfirmViewModel != null || DialogConfirm3 != null)
+            if (DialogConfirmViewModel != null || DialogConfirm != null)
             {
                 return;
             }
@@ -522,12 +574,14 @@ namespace Bingoly.ViewModels
                 else
                 {
                     StopTimer();
+                    StopInactivityTimer();
                     UniqueWordsCount = WordsinSession!.Select(w => w.EnglishWord).Distinct().Count();
-                    DialogConfirm3 = new DialogConfirmView3();
+                    DialogConfirm = new DialogConfirmView3();
                     return;
                 }
             }
             ShowContinueButton = false;
+            ResetInactivityTimer();
             CurrentVietnameseWord = WordsinSession[CurrentQuestionIndex].VietnameseWord;
             CurrentEnglishWord = WordsinSession[CurrentQuestionIndex].EnglishWord;
             questionStartTime = DateTime.Now;
@@ -559,6 +613,23 @@ namespace Bingoly.ViewModels
                 }
             }
         }
+      
+        [RelayCommand]
+        private void ContinueFromInactivity()
+        {
+            DialogConfirm = null;
+            ResumeTimer();
+            StartInactivityTimer();
+        }
+
+        [RelayCommand]
+        private void ExitFromInactivity()
+        {
+            DialogConfirm = null;
+            StopTimer();
+            StopInactivityTimer();
+            Application.Current.Windows.OfType<PracticeWindow>().FirstOrDefault()?.Close();
+        }
 
         private async Task UpdateDailyStudyRecordAsync()
         {
@@ -571,7 +642,9 @@ namespace Bingoly.ViewModels
         private async Task CloseConfirm3()
         {
             await UpdateDailyStudyRecordAsync();
-            DialogConfirm3 = null;
+            StopTimer();
+            StopInactivityTimer();
+            DialogConfirm = null;
             Application.Current.Windows.OfType<PracticeWindow>().FirstOrDefault()?.Close();
         }
 
@@ -579,7 +652,7 @@ namespace Bingoly.ViewModels
         private async Task Confirm()
         {
             await UpdateDailyStudyRecordAsync();
-            DialogConfirm3 = null;
+            DialogConfirm = null;
 
             switch (Mode)
             {
@@ -693,6 +766,7 @@ namespace Bingoly.ViewModels
             Accuracy = 100;
             ShowContinueButton = false;
             StartTimer();
+            StartInactivityTimer();
             CurrentVietnameseWord = WordsinSession[0].VietnameseWord;
             CurrentEnglishWord = WordsinSession[0].EnglishWord;
             questionStartTime = DateTime.Now;
