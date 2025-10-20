@@ -79,7 +79,7 @@ namespace Bingoly.Services.Implementations
             try
             {
                 _correctSoundPlayer.Play();
-                await Task.Delay(350, _currentSoundCancellation.Token);
+                await Task.Delay(300, _currentSoundCancellation.Token);
 
                 if (!_currentSoundCancellation.Token.IsCancellationRequested)
                 {
