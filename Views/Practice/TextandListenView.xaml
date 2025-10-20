@@ -44,6 +44,9 @@
             <Image Style="{StaticResource 28}" />
             <TextBlock Style="{StaticResource 29}" />
         </StackPanel>
+        <TextBlock Grid.Row="0"
+                   Style="{StaticResource 37}"
+                   Text="{Binding CurrentPronunciation}" />
 
         <Grid Grid.Row="1">
             <Grid.RowDefinitions>

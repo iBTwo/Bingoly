@@ -1072,6 +1072,16 @@
         <Setter Property="HorizontalAlignment" Value="Center" />
     </Style>
 
+    <!--  37  -->
+    <Style x:Key="37" TargetType="TextBlock">
+        <Setter Property="Margin" Value="10" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="#9CA3AF" />
+    </Style>
+
 
 
 </ResourceDictionary>

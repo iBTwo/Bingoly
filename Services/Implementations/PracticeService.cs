@@ -122,6 +122,7 @@ namespace Bingoly.Services.Implementations
                             VocabularyId = v.VocabularyId,
                             EnglishWord = v.EnglishWord,
                             VietnameseWord = v.VietnameseWord,
+                            Pronunciation = v.Pronunciation!,
                             Note = v.Note,
                             Proficient = v.Proficient,
                             CorrectTracking = v.CorrectTracking
@@ -165,6 +166,7 @@ namespace Bingoly.Services.Implementations
                             VocabularyId = v.VocabularyId,
                             EnglishWord = v.EnglishWord,
                             VietnameseWord = v.VietnameseWord,
+                            Pronunciation = v.Pronunciation!,
                             Note = v.Note,
                             Proficient = v.Proficient,
                             CorrectTracking = v.CorrectTracking
@@ -203,6 +205,7 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
+                        Pronunciation = v.Pronunciation!,
                         Note = v.Note,
                         Proficient = v.Proficient,
                         CorrectTracking = v.CorrectTracking
@@ -231,6 +234,7 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
+                        Pronunciation = v.Pronunciation!,
                         Note = v.Note,
                         Proficient = v.Proficient,
                         CorrectTracking = v.CorrectTracking
@@ -256,6 +260,7 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
+                        Pronunciation = v.Pronunciation!,
                         Note = v.Note,
                         Proficient = v.Proficient,
                         CorrectTracking = v.CorrectTracking
@@ -292,6 +297,7 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
+                        Pronunciation = v.Pronunciation!,
                         Note = v.Note,
                         Proficient = v.Proficient,
                         CorrectTracking = v.CorrectTracking
@@ -318,6 +324,7 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
+                        Pronunciation = v.Pronunciation!,
                         Note = v.Note,
                         Proficient = v.Proficient,
                         CorrectTracking = v.CorrectTracking
@@ -345,6 +352,7 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
+                        Pronunciation = v.Pronunciation!,
                         Note = v.Note,
                         Proficient = v.Proficient,
                         CorrectTracking = v.CorrectTracking
@@ -371,6 +379,7 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
+                        Pronunciation = v.Pronunciation!,
                         Note = v.Note,
                         Proficient = v.Proficient,
                         CorrectTracking = v.CorrectTracking
@@ -404,6 +413,7 @@ namespace Bingoly.Services.Implementations
                         VocabularyId = v.VocabularyId,
                         EnglishWord = v.EnglishWord,
                         VietnameseWord = v.VietnameseWord,
+                        Pronunciation = v.Pronunciation!,
                         Note = v.Note,
                         Proficient = v.Proficient,
                         CorrectTracking = v.CorrectTracking

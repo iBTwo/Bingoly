@@ -171,6 +171,9 @@ namespace Bingoly.ViewModels
         private string? currentEnglishWord;
 
         [ObservableProperty]
+        private string? currentPronunciation;
+
+        [ObservableProperty]
         private string? userAnswer;
 
         [ObservableProperty]
@@ -584,6 +587,7 @@ namespace Bingoly.ViewModels
             ResetInactivityTimer();
             CurrentVietnameseWord = WordsinSession[CurrentQuestionIndex].VietnameseWord;
             CurrentEnglishWord = WordsinSession[CurrentQuestionIndex].EnglishWord;
+            CurrentPronunciation = WordsinSession[CurrentQuestionIndex].Pronunciation;
             questionStartTime = DateTime.Now;
 
             if (Type == "Choice")
@@ -769,6 +773,7 @@ namespace Bingoly.ViewModels
             StartInactivityTimer();
             CurrentVietnameseWord = WordsinSession[0].VietnameseWord;
             CurrentEnglishWord = WordsinSession[0].EnglishWord;
+            CurrentPronunciation = WordsinSession[0].Pronunciation;
             questionStartTime = DateTime.Now;
 
             if (Type == "Choice")
