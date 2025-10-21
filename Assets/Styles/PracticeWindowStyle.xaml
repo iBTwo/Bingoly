@@ -1088,6 +1088,108 @@
         </Style.Triggers>
     </Style>
 
+    <!--  38  -->
+    <Style x:Key="38" TargetType="CheckBox">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Margin" Value="0,0,40,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Border x:Name="ToggleBackground"
+                            Width="60"
+                            Height="30"
+                            BorderBrush="#586372"
+                            BorderThickness="2"
+                            CornerRadius="15">
+                        <Border.Background>
+                            <SolidColorBrush x:Name="BackgroundBrush" Color="#1A1A2E" />
+                        </Border.Background>
+                        <Grid>
+                            <TextBlock x:Name="OffText"
+                                       Margin="0,0,10,0"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       FontSize="9"
+                                       FontWeight="Bold"
+                                       Foreground="#A2B3CC"
+                                       Opacity="0"
+                                       Text="OFF" />
+                            <TextBlock x:Name="OnText"
+                                       Margin="10,0,0,0"
+                                       HorizontalAlignment="Left"
+                                       VerticalAlignment="Center"
+                                       FontSize="9"
+                                       FontWeight="Bold"
+                                       Foreground="#00FF88"
+                                       Opacity="0"
+                                       Text="ON" />
+                            <Ellipse x:Name="ToggleThumb"
+                                     Width="22"
+                                     Height="22"
+                                     Margin="3,0,0,0"
+                                     HorizontalAlignment="Left"
+                                     VerticalAlignment="Center"
+                                     Fill="#798598">
+                                <Ellipse.RenderTransform>
+                                    <TranslateTransform X="0" />
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="False">
+                            <Setter TargetName="OffText" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="OnText" Property="Opacity" Value="1" />
+                            <Setter TargetName="ToggleThumb" Property="Fill" Value="#00FF88" />
+                            <Setter TargetName="ToggleBackground" Property="BorderBrush" Value="#00FF88" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="BackgroundBrush"
+                                                        Storyboard.TargetProperty="Color"
+                                                        To="#0D3D2E"
+                                                        Duration="0:0:0.25" />
+                                        <DoubleAnimation Storyboard.TargetName="ToggleThumb"
+                                                         Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)"
+                                                         To="30"
+                                                         Duration="0:0:0.25">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="BackgroundBrush"
+                                                        Storyboard.TargetProperty="Color"
+                                                        To="#1A1A2E"
+                                                        Duration="0:0:0.25" />
+                                        <DoubleAnimation Storyboard.TargetName="ToggleThumb"
+                                                         Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)"
+                                                         To="0"
+                                                         Duration="0:0:0.25">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ToggleBackground" Property="BorderBrush" Value="#00FFAA" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 
 
 </ResourceDictionary>
