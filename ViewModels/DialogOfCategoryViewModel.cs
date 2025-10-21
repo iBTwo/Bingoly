@@ -22,11 +22,6 @@ namespace Bingoly.ViewModels
         {
             _callback = callback;
             _categoryService = categoryService;
-            System.Diagnostics.Debug.WriteLine("----------------------Create DialogOfCategoryViewModel----------------------");
-        }
-        ~DialogOfCategoryViewModel()
-        {
-            System.Diagnostics.Debug.WriteLine("----------------------GC đã thu hồi DialogOfCategoryViewModel----------------------");
         }
 
         // 1. Close dialog

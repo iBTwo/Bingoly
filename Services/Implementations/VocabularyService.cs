@@ -156,7 +156,6 @@ namespace Bingoly.Services.Implementations
             }
             catch
             {
-                System.Diagnostics.Debug.WriteLine("Error retrieving vocabulary by ID.");
                 return null;
             }
         }
@@ -172,9 +171,8 @@ namespace Bingoly.Services.Implementations
 
                 return affected > 0 ? vocabularyId : -1;
             }
-            catch (Exception ex)
+            catch 
             {
-                System.Diagnostics.Debug.WriteLine($"Error deleting vocabulary: {ex.Message}");
                 return -1;
             }
         }

@@ -78,13 +78,6 @@ namespace Bingoly.ViewModels
 
             CefrList = new ObservableCollection<CefrItem>(_DialogOfVocab.GetCefr());
             TypeOfWord = new ObservableCollection<TypeOfWord>(_DialogOfVocab.GetTypeOfWord());
-
-            System.Diagnostics.Debug.WriteLine("----------------------Create DialogOfVocabularyViewModel----------------------");
-        }
-
-        ~DialogOfVocabularyViewModel()
-        {
-            System.Diagnostics.Debug.WriteLine("----------------------GC đã thu hồi DialogOfVocabularyViewModel----------------------");
         }
 
 
@@ -188,14 +181,10 @@ namespace Bingoly.ViewModels
 
             if (VocabularyId == 0)
             {
-                // Add new vocabulary
-                System.Diagnostics.Debug.WriteLine("Add new vocabulary");
                 result = await _DialogOfVocab.AddVocabularyAsync(EnglishWord, VietnameseWord, Pronunciation, SelectedCefr, SelectedTypeOfWords, Note, SearchText, Error);
             }
             else
             {
-                // Update existing vocabulary  
-                System.Diagnostics.Debug.WriteLine("update vocabulary id: " + VocabularyId);
                 result = await _DialogOfVocab.UpdateVocabularyAsync(VocabularyId, VietnameseWord, Pronunciation, SelectedCefr, SelectedTypeOfWords, Note, SearchText, Error);
             }
             if (result != null)
@@ -312,7 +301,7 @@ namespace Bingoly.ViewModels
             }
             catch
             {
-                System.Diagnostics.Debug.WriteLine("Error loading categories.");
+                
             }
             finally
             {

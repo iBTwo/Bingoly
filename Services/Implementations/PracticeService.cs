@@ -463,7 +463,6 @@ namespace Bingoly.Services.Implementations
             }
             catch
             {
-                System.Diagnostics.Debug.WriteLine("Error");
             }
         }
 

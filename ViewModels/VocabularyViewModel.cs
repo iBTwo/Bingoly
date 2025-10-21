@@ -70,8 +70,6 @@ namespace Bingoly.ViewModels
 
         public VocabularyViewModel(IShowDialogService showDialogService, IVocabularyService vocabularyService, IVoiceService voiceService, ICategoryService categoryService)
         {
-            System.Diagnostics.Debug.WriteLine("111111111111111111111111111_VocabularyViewModel1 created_111111111111111111111111111");
-
             _showDialogService = showDialogService;
             _vocabularyService = vocabularyService;
             _voiceService = voiceService;
@@ -221,7 +219,6 @@ namespace Bingoly.ViewModels
             }
             catch
             {
-                System.Diagnostics.Debug.WriteLine("Error loading categories.");
             }
             finally
             {
@@ -320,7 +317,6 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private void Delete()
         {
-            System.Diagnostics.Debug.WriteLine("Delete Vocabulary");
             DialogConfirmViewModel = _showDialogService.ShowDialogConfirm(
             (deleteVocab) =>
             {
@@ -362,7 +358,6 @@ namespace Bingoly.ViewModels
 
             if (VocabularyDetail?.VocabularyId == vocabularyId)
             {
-                System.Diagnostics.Debug.WriteLine("VocabularyDetail already loaded.");
                 return;
             }
             DisposeSeries();
@@ -451,7 +446,6 @@ namespace Bingoly.ViewModels
             }
             catch
             {
-                System.Diagnostics.Debug.WriteLine("Error loading Vocabularies.");
                 hasMoreData = false;
                 IsInitialLoading = false; // Load xong rồi
             }

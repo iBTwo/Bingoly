@@ -47,9 +47,9 @@ namespace Bingoly.Services.Implementations
                 _synthesizer.SpeakAsyncCancelAll();
                 _synthesizer.SpeakAsync(text);
             }
-            catch (Exception ex)
+            catch 
             {
-                System.Diagnostics.Debug.WriteLine($"Error in SpeakText: {ex.Message}");
+                
             }
         }
         public IReadOnlyList<string> GetAvailableVoices()
@@ -63,9 +63,9 @@ namespace Bingoly.Services.Implementations
             {
                 return _synthesizer.GetInstalledVoices().Where(voice => voice.Enabled).Select(voice => voice.VoiceInfo.Name).ToList();
             }
-            catch (Exception ex)
+            catch
             {
-                System.Diagnostics.Debug.WriteLine($"Error in GetAvailableVoices: {ex.Message}");
+               
                 return [];
             }
         }

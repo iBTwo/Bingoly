@@ -116,7 +116,6 @@ namespace Bingoly.Services.Implementations
 
         private static Dictionary<string, string> LoadCefrData()
         {
-            System.Diagnostics.Debug.WriteLine("Loading CEFR data from JSON file...");
             //Cách 1: var response = File.ReadAllText("c:\\users\\mc tech\\downloads\\data.json");
 
             // Cách 2: Đọc từ tài nguyên nhúng
@@ -151,9 +150,8 @@ namespace Bingoly.Services.Implementations
             {
                 return (_cefrDict.Value.TryGetValue(englishWord, out var cefrLevel) ? cefrLevel : null, false);
             }
-            catch (Exception ex)
+            catch 
             {
-                System.Diagnostics.Debug.WriteLine("Error reading CEFR data: " + ex.Message);
                 return (null, true);
             }
         }
@@ -219,9 +217,8 @@ namespace Bingoly.Services.Implementations
                 // Request was cancelled, rethrow to let caller handle
                 throw;
             }
-            catch (Exception ex)
+            catch 
             {
-                System.Diagnostics.Debug.WriteLine("Error calling API: " + ex.Message);
                 isNetworkError = true;
             }
             return (pronunciation, typeOfWords, isNetworkError);
@@ -328,7 +325,6 @@ namespace Bingoly.Services.Implementations
             }
             catch
             {
-                System.Diagnostics.Debug.WriteLine("Error adding vocabulary.");
                 return null;
             }
 
@@ -413,7 +409,6 @@ namespace Bingoly.Services.Implementations
             }
             catch
             {
-                System.Diagnostics.Debug.WriteLine("Error updating vocabulary.");
                 return null;
             }
         }
