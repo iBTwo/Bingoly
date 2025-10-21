@@ -15,9 +15,26 @@ namespace Bingoly
     /// </summary>
     public partial class App : Application
     {
+        private static Mutex? _mutex;
         public static IServiceProvider Builder { get; private set; } = null!;
+
         protected override void OnStartup(StartupEventArgs e)
         {
+            _mutex = new Mutex(true, "BingolyApp_SingleInstance", out bool isNewInstance);
+
+            if (!isNewInstance)
+            {
+                using var messageBoxMutex = new Mutex(true, "BingolyApp_MessageBox", out bool canShowMessage);
+
+                if (canShowMessage)
+                {
+                    MessageBox.Show("Ứng dụng đang chạy!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+
+                Shutdown();
+                return;
+            }
+
             Batteries_V2.Init();
 
             var services = new ServiceCollection();
