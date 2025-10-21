@@ -249,6 +249,9 @@ namespace Bingoly.ViewModels
         [ObservableProperty]
         private bool isChoice4Selected;
 
+        [ObservableProperty]
+        private bool showPronunciation = true;
+
         private double CalculateScoreChange(double proficient, int correctTracking, bool isCorrect, double completionTimeSeconds, string mode)
         {
             if (proficient == 100 && !IsReviewingWrongWords)

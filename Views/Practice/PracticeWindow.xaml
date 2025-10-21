@@ -107,7 +107,10 @@
                 </Border>
 
                 <!--  Toggle Switch Neon  -->
-                <CheckBox Grid.Column="1" Style="{StaticResource 38}" />
+                <CheckBox Grid.Column="1"
+                          Focusable="False"
+                          IsChecked="{Binding ShowPronunciation}"
+                          Style="{StaticResource 38}" />
 
                 <!--  Phần phải: Thoát button  -->
                 <Border Grid.Column="2" Style="{StaticResource 10}">

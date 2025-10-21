@@ -1082,9 +1082,13 @@
         <Setter Property="Foreground" Value="#9CA3AF" />
         <Setter Property="Visibility" Value="Collapsed" />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding ShowContinueButton}" Value="True">
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ShowContinueButton}" Value="True" />
+                    <Condition Binding="{Binding ShowPronunciation}" Value="True" />
+                </MultiDataTrigger.Conditions>
                 <Setter Property="Visibility" Value="Visible" />
-            </DataTrigger>
+            </MultiDataTrigger>
         </Style.Triggers>
     </Style>
 
