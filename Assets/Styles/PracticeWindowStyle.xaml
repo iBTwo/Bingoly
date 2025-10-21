@@ -1095,6 +1095,7 @@
     <!--  38  -->
     <Style x:Key="38" TargetType="CheckBox">
         <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Focusable" Value="False" />
         <Setter Property="Margin" Value="0,0,40,0" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">

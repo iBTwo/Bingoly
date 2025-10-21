@@ -108,7 +108,6 @@
 
                 <!--  Toggle Switch Neon  -->
                 <CheckBox Grid.Column="1"
-                          Focusable="False"
                           IsChecked="{Binding ShowPronunciation}"
                           Style="{StaticResource 38}" />
 
