@@ -32,126 +32,125 @@
     </i:Interaction.Behaviors>
 
     <Border Style="{StaticResource 1}">
-        <Grid Style="{StaticResource 2}">
+        <Grid>
+            <Grid Style="{StaticResource 2}">
 
-            <!--  Grid Layout  -->
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="250" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <!--  Left SideBar  -->
-            <Grid Grid.Column="0" Background="#121628">
-                <Grid.Effect>
-                    <DropShadowEffect BlurRadius="15"
-                                      Direction="0"
-                                      Opacity="0.5"
-                                      ShadowDepth="5"
-                                      Color="Black" />
-                </Grid.Effect>
-                <StackPanel>
-                    <!--  Logo  -->
-                    <StackPanel Height="70" Orientation="Horizontal">
-                        <Image Style="{StaticResource 3}" />
-                        <TextBlock Style="{StaticResource 4}" Text="Bingoly" />
-                    </StackPanel>
-                    <Rectangle Height="1" Fill="#262456" />
-                    <!--  Từ vựng  -->
-                    <StackPanel Style="{StaticResource 5}">
-                        <!--  Gán lệnh click  -->
-                        <StackPanel.InputBindings>
-                            <MouseBinding Command="{Binding VocabularyViewCommand}" Gesture="LeftClick" />
-                        </StackPanel.InputBindings>
-                        <Image Style="{StaticResource 6}" />
-                        <TextBlock Style="{StaticResource 7}" Text="Từ vựng" />
-                    </StackPanel>
-                    <!--  Luyện tập  -->
-                    <StackPanel Style="{StaticResource 16}">
-                        <!--  Gán lệnh click  -->
-                        <StackPanel.InputBindings>
-                            <MouseBinding Command="{Binding PracticeViewCommand}" Gesture="LeftClick" />
-                        </StackPanel.InputBindings>
-                        <Image Style="{StaticResource 8}" />
-                        <TextBlock Style="{StaticResource 7}" Text="Luyện tập" />
-                    </StackPanel>
-                    <!--  Thống kê  -->
-                    <StackPanel Style="{StaticResource 17}">
-                        <!--  Gán lệnh click  -->
-                        <StackPanel.InputBindings>
-                            <MouseBinding Command="{Binding StatisticsViewCommand}" Gesture="LeftClick" />
-                        </StackPanel.InputBindings>
-                        <Image Style="{StaticResource 9}" />
-                        <TextBlock Style="{StaticResource 7}" Text="Thống kê" />
-                    </StackPanel>
-                    <!--  Thiếp lập  -->
-                    <StackPanel Style="{StaticResource 18}">
-                        <!--  Gán lệnh click  -->
-                        <StackPanel.InputBindings>
-                            <MouseBinding Command="{Binding EstablishViewCommand}" Gesture="LeftClick" />
-                        </StackPanel.InputBindings>
-                        <Image Style="{StaticResource 19}" />
-                        <TextBlock Style="{StaticResource 7}" Text="Thiết lập" />
-                    </StackPanel>
-                </StackPanel>
-            </Grid>
-
-            <!--  Right content  -->
-            <Grid Grid.Column="1">
                 <!--  Grid Layout  -->
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="30" />
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
 
-                <!--  Title Bar close/max/min  -->
-                <Grid Grid.Row="0">
-                    <Border Style="{StaticResource 10}">
-                        <StackPanel Style="{StaticResource 11}">
-                            <Image Style="{StaticResource 12}">
-                                <Image.InputBindings>
-                                    <MouseBinding Command="{Binding MinimizeCommand}" Gesture="LeftClick" />
-                                </Image.InputBindings>
-                            </Image>
-                            <Image Style="{StaticResource 13}">
-                                <Image.InputBindings>
-                                    <MouseBinding Command="{Binding MaximizeCommand}" Gesture="LeftClick" />
-                                </Image.InputBindings>
-                            </Image>
-                            <Image Style="{StaticResource 14}">
-                                <Image.InputBindings>
-                                    <MouseBinding Command="{Binding CloseCommand}" Gesture="LeftClick" />
-                                </Image.InputBindings>
-                            </Image>
+                <!--  Left SideBar  -->
+                <Grid Grid.Column="0" Background="#121628">
+                    <Grid.Effect>
+                        <DropShadowEffect BlurRadius="15"
+                                          Direction="0"
+                                          Opacity="0.5"
+                                          ShadowDepth="5"
+                                          Color="Black" />
+                    </Grid.Effect>
+                    <StackPanel>
+                        <!--  Logo  -->
+                        <StackPanel Height="70" Orientation="Horizontal">
+                            <Image Style="{StaticResource 3}" />
+                            <TextBlock Style="{StaticResource 4}" Text="Bingoly" />
                         </StackPanel>
-                    </Border>
+                        <Rectangle Height="1" Fill="#262456" />
+                        <!--  Từ vựng  -->
+                        <StackPanel Style="{StaticResource 5}">
+                            <!--  Gán lệnh click  -->
+                            <StackPanel.InputBindings>
+                                <MouseBinding Command="{Binding VocabularyViewCommand}" Gesture="LeftClick" />
+                            </StackPanel.InputBindings>
+                            <Image Style="{StaticResource 6}" />
+                            <TextBlock Style="{StaticResource 7}" Text="Từ vựng" />
+                        </StackPanel>
+                        <!--  Luyện tập  -->
+                        <StackPanel Style="{StaticResource 16}">
+                            <!--  Gán lệnh click  -->
+                            <StackPanel.InputBindings>
+                                <MouseBinding Command="{Binding PracticeViewCommand}" Gesture="LeftClick" />
+                            </StackPanel.InputBindings>
+                            <Image Style="{StaticResource 8}" />
+                            <TextBlock Style="{StaticResource 7}" Text="Luyện tập" />
+                        </StackPanel>
+                        <!--  Thống kê  -->
+                        <StackPanel Style="{StaticResource 17}">
+                            <!--  Gán lệnh click  -->
+                            <StackPanel.InputBindings>
+                                <MouseBinding Command="{Binding StatisticsViewCommand}" Gesture="LeftClick" />
+                            </StackPanel.InputBindings>
+                            <Image Style="{StaticResource 9}" />
+                            <TextBlock Style="{StaticResource 7}" Text="Thống kê" />
+                        </StackPanel>
+                        <!--  Thiếp lập  -->
+                        <StackPanel Style="{StaticResource 18}">
+                            <!--  Gán lệnh click  -->
+                            <StackPanel.InputBindings>
+                                <MouseBinding Command="{Binding EstablishViewCommand}" Gesture="LeftClick" />
+                            </StackPanel.InputBindings>
+                            <Image Style="{StaticResource 19}" />
+                            <TextBlock Style="{StaticResource 7}" Text="Thiết lập" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <!--  Right content  -->
+                <Grid Grid.Column="1" Width="1100">
+                    <!--  Grid Layout  -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
 
                     <!--  Drag Move Window  -->
-                    <Border Style="{StaticResource 15}">
+                    <Border Grid.Row="0" Style="{StaticResource 15}">
                         <Border.InputBindings>
                             <MouseBinding Command="{Binding DragMoveCommand}" MouseAction="LeftClick" />
                         </Border.InputBindings>
                     </Border>
 
+                    <!--  Main Content  -->
+                    <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}">
+                        <ContentControl.Resources>
+                            <DataTemplate DataType="{x:Type vm:VocabularyViewModel}">
+                                <views:VocabularyView />
+                            </DataTemplate>
+                            <DataTemplate DataType="{x:Type vm:PracticeViewModel}">
+                                <views:PracticeView />
+                            </DataTemplate>
+                            <DataTemplate DataType="{x:Type vm:StatisticsViewModel}">
+                                <views:StatisticsView />
+                            </DataTemplate>
+                            <DataTemplate DataType="{x:Type vm:EstablishViewModel}">
+                                <views:EstablishView />
+                            </DataTemplate>
+                        </ContentControl.Resources>
+                    </ContentControl>
                 </Grid>
-
-                <!--  Main Content  -->
-                <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}">
-                    <ContentControl.Resources>
-                        <DataTemplate DataType="{x:Type vm:VocabularyViewModel}">
-                            <views:VocabularyView />
-                        </DataTemplate>
-                        <DataTemplate DataType="{x:Type vm:PracticeViewModel}">
-                            <views:PracticeView />
-                        </DataTemplate>
-                        <DataTemplate DataType="{x:Type vm:StatisticsViewModel}">
-                            <views:StatisticsView />
-                        </DataTemplate>
-                        <DataTemplate DataType="{x:Type vm:EstablishViewModel}">
-                            <views:EstablishView />
-                        </DataTemplate>
-                    </ContentControl.Resources>
-                </ContentControl>
             </Grid>
+
+            <!--  Title Bar close/max/min - Always on top right  -->
+            <Border Style="{StaticResource 10}">
+                <StackPanel Style="{StaticResource 11}">
+                    <Image Style="{StaticResource 12}">
+                        <Image.InputBindings>
+                            <MouseBinding Command="{Binding MinimizeCommand}" Gesture="LeftClick" />
+                        </Image.InputBindings>
+                    </Image>
+                    <Image Style="{StaticResource 13}">
+                        <Image.InputBindings>
+                            <MouseBinding Command="{Binding MaximizeCommand}" Gesture="LeftClick" />
+                        </Image.InputBindings>
+                    </Image>
+                    <Image Style="{StaticResource 14}">
+                        <Image.InputBindings>
+                            <MouseBinding Command="{Binding CloseCommand}" Gesture="LeftClick" />
+                        </Image.InputBindings>
+                    </Image>
+                </StackPanel>
+            </Border>
         </Grid>
     </Border>
 </Window>

@@ -2,7 +2,6 @@
 
     <!--  1  -->
     <Style x:Key="1" TargetType="Border">
-        <Setter Property="MaxWidth" Value="1350" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="#5E00FF" />
         <Style.Triggers>
