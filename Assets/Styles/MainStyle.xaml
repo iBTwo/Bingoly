@@ -6,7 +6,7 @@
         <Setter Property="BorderBrush" Value="#5E00FF" />
         <Style.Triggers>
             <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=WindowState}" Value="Maximized">
-                <Setter Property="BorderThickness" Value="1,0,1,0" />
+                <Setter Property="BorderThickness" Value="0" />
             </DataTrigger>
         </Style.Triggers>
     </Style>
