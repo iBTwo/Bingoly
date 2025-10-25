@@ -26,7 +26,7 @@ DisableProgramGroupPage=yes
 DisableDirPage=no
 ; HIỆN TẠI: Dùng quyền ADMIN (cài vào C:\Program Files\ cho tất cả user)
 ; NẾU MUỐN KHÔNG DÙNG QUYỀN ADMIN: Bỏ comment dòng dưới (xóa dấu ;)
-;PrivilegesRequired=lowest
+PrivilegesRequired=lowest
 OutputDir=C:\Users\Mc Tech\Downloads
 OutputBaseFilename=BingolySetup
 SetupIconFile=C:\Workspace\DA1\Bingoly\Assets\Images\world-book-day.ico
