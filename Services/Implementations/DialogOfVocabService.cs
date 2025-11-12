@@ -224,6 +224,31 @@ namespace Bingoly.Services.Implementations
             return (pronunciation, typeOfWords, isNetworkError);
         }
 
+        public async Task<string?> TranslateToVietnamese(string englishWord, CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"https://api.mymemory.translated.net/get?q={englishWord}&langpair=en|vi", cancellationToken);
+                if (!response.IsSuccessStatusCode)
+                {
+                    return null;
+                }
+
+                var content = await response.Content.ReadAsStringAsync(cancellationToken);
+                using var json = JsonDocument.Parse(content);
+
+                return json.RootElement.GetProperty("responseData").GetProperty("translatedText").GetString();
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
         private void ClearError(ValidateVocabulary error)
         {
             error.ErrorEnglish = null;

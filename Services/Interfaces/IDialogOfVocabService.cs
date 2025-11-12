@@ -14,5 +14,6 @@ namespace Bingoly.Services.Interfaces
         Task<(string?, string?, bool)> CallAPI(string englishWord, CancellationToken cancellationToken = default);
         (string?, bool) CallJson(string englishWord);
         Task<VocabularyItemDetailDTO?> UpdateVocabularyAsync(int vocabularyId, string vietnameseWord, string? pronunciation, string? cefr, string? typeOfWords, string? note, string? searhText, ValidateVocabulary error);
+        Task<string?> TranslateToVietnamese(string englishWord, CancellationToken cancellationToken = default);
     }
 }

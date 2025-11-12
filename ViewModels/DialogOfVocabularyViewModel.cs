@@ -92,6 +92,11 @@ namespace Bingoly.ViewModels
 
             CacheEnglishWord = trimmedWord;
 
+            // Cancel previous API calls
+            _apiCancellation?.Cancel();
+            _apiCancellation?.Dispose();
+            _apiCancellation = new CancellationTokenSource();
+
             // 1. Call JSON first (CEFR level)
             if (_establishViewModel.AutoFillCefrLevel)
             {
@@ -119,11 +124,6 @@ namespace Bingoly.ViewModels
             // 2. Call API second (pronunciation and type of words)
             if (_establishViewModel.AutoFillPronunciation || _establishViewModel.AutoFillWordType)
             {
-                // Cancel previous API call
-                _apiCancellation?.Cancel();
-                _apiCancellation?.Dispose();
-                _apiCancellation = new CancellationTokenSource();
-
                 // Clear old values before calling API
                 if (_establishViewModel.AutoFillPronunciation)
                 {
@@ -171,6 +171,21 @@ namespace Bingoly.ViewModels
                 {
                     // API call was cancelled, do nothing
                 }
+            }
+           
+            VietnameseWord = string.Empty;
+
+            try
+            {
+                var translation = await _DialogOfVocab.TranslateToVietnamese(trimmedWord, _apiCancellation.Token);
+                if (!string.IsNullOrEmpty(translation))
+                {
+                    VietnameseWord = translation;
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // Cancelled, do nothing
             }
         }
 
