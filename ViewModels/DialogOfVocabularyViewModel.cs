@@ -61,6 +61,9 @@ namespace Bingoly.ViewModels
 
         public ValidateVocabulary Error { get; } = new();
 
+        [ObservableProperty]
+        private bool hasSpellingError;
+
         public DialogOfVocabularyViewModel
         (
             Action<VocabularyItemDetailDTO?> callback,
@@ -192,6 +195,12 @@ namespace Bingoly.ViewModels
         [RelayCommand]
         private async Task SaveVocabulary()
         {
+            if (HasSpellingError && VocabularyId == 0)
+            {
+                Error.ErrorEnglish = "Từ tiếng anh không hợp lệ";
+                return;
+            }
+
             var result = new VocabularyItemDetailDTO();
 
             if (VocabularyId == 0)
