@@ -655,7 +655,7 @@ namespace Bingoly.ViewModels
 
                     CalendarDays[index].BackgroundColor = goalsCompleted switch
                     {
-                        3 when accuracy >= 90 => "#FF5900",
+                        3 when accuracy >= 90 => "#D918E906",
                         3 => "#D918E906",
                         2 => "#D917B409",
                         1 => "#661BBE0D",
